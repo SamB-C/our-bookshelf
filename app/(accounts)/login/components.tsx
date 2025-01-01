@@ -1,3 +1,5 @@
+'use client';
+
 // Create components for login page
 
 // Imports
@@ -7,7 +9,7 @@ import React, { useState } from "react";
 // Define types for Login's props
 type LoginProps = {
     submissionRequest: (username: String, password: String) => Promise<String>, 
-    getSaltRequest: () => String 
+    getSaltRequest: () => Promise<String> 
 };
 
 
@@ -26,7 +28,7 @@ export const Login: React.FC<LoginProps> = ({ submissionRequest, getSaltRequest 
     // Set state for username, password, and error message
     const [username, setUsername] = useState<String>("");
     const [password, setPassword] = useState<String>("");
-    const [errorMessage, setErrorMessage] = useState<String>("jkshfbg");
+    const [errorMessage, setErrorMessage] = useState<String>("");
 
     /**
      * Handles a change to the username input field by updating the username state
