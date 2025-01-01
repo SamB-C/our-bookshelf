@@ -224,16 +224,19 @@ describe("Create New User Component Tests", () => {
 
         const submitButton = screen.getByRole('button');
         const invalidEmails = [INVALID_EMAIL_NO_AT_OR_DOT, INVALID_EMAIL_NO_AT, INVALID_EMAIL_NO_DOT];
+        const emailInput = screen.getByPlaceholderText(EmailPlaceholder);
+        expect(emailInput).toBeInTheDocument();
         invalidEmails.forEach(async (email) => {
             // Input invalid email
-            fillInInput(user, email, EmailPlaceholder);
-            // Check for error message
-            const errorMessage = screen.getByText("Invalid email");
-            expect(errorMessage).toBeInTheDocument();
-            // Check if submit button is disabled
-            expect(submitButton).toBeDisabled();
+            user.type(emailInput, email);
+            waitFor(() => {
+                // Check for error message
+                const errorMessage = screen.getByText("Invalid email");
+                expect(errorMessage).toBeInTheDocument();
+                // Check if submit button is disabled
+                expect(submitButton).toBeDisabled();
+            })
             // Clear email input
-            const emailInput = screen.getByPlaceholderText(EmailPlaceholder);
             user.clear(emailInput);
             waitFor(() => expect(emailInput).toHaveValue(""));
         });
