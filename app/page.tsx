@@ -1,6 +1,11 @@
 import Image from "next/image";
 import styles from "./page.module.css";
 
+import { Login } from "./(accounts)/login/components";
+import { getUserSalt, loginAttempt } from "./(accounts)/login/requests";
+export default Login
+
+/*
 export default function Home() {
   return (
     <div className={styles.page}>
@@ -93,3 +98,4 @@ export default function Home() {
     </div>
   );
 }
+*/
