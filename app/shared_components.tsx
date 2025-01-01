@@ -1,3 +1,5 @@
+'use client';
+
 // Components that are shared across the app
 
 // Imports
@@ -18,3 +20,21 @@ export const Logo: React.FC = () => {
         </div>
     )
 }
+
+/**
+ * Component displaying the navigation options to a user. The user can navigate to: Home page,
+ * Library, Recommendations, Search, and Account Page.
+ * @returns Navbar component
+ */
+export const Navbar: React.FC = () => {
+    return (
+        <div id="Navbar">
+            <Logo />
+            <Link href="/">My Transactions</Link>
+            <Link href="/my-library">My Library</Link>
+            <Link href="/recommendations">Recommendations</Link>
+            <Link href="/search">Search</Link>
+            <Link href="/account-page">Profile</Link>
+        </div>
+    )
+};
