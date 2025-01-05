@@ -82,7 +82,7 @@ interface RecentRatingProps {
  * Displays a rating made by a user about another user. The compacted view displays the star rating and the expand button.
  * The expanded view also displays the specific requirements, whether they were met, and the comment.
  * @param recentRating - The recent rating object to display
- * @returns 
+ * @returns A React Component that displays details about a rating made of a user
  */
 export const RecentRating: React.FC<RecentRatingProps> = ({ recentRating }) => {
     // Set the state for the component
@@ -149,3 +149,23 @@ export const RecentRating: React.FC<RecentRatingProps> = ({ recentRating }) => {
         </div>
     )
 }
+
+
+// Define types for OverallRating's props
+interface OverallRatingProps {
+    overallRating: number
+};
+
+/**
+ * Displays the header 'Overall Rating' followed by a star rating component.
+ * @param overallRating The number of stars for the overall rating
+ * @returns A React Component that displays the overall rating of a user
+ */
+export const OverallRating: React.FC<OverallRatingProps> = ({ overallRating }) => {
+    return (
+        <div data-testid="overall-rating" id="OverallRating">
+            <h2>Overall Rating:</h2>
+            <StarRating stars={overallRating} />
+        </div>
+    )
+};
