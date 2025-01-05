@@ -1,7 +1,5 @@
 'use client';
 
-// Components that are shared across the app
-
 // Imports
 import Link from "next/link";
 import React, { JSX } from "react";
@@ -43,10 +41,10 @@ export const StarRating: React.FC<StarRatingProps> = ({
         for (let i = 1; i < 6; i++) {
             if (i <= parseFloat(stars.toFixed(0))) {
                 // Star should be yellow
-                starElements.push(<span data-testid="star" className="fa fa-star checked"></span>);
+                starElements.push(<span key={i} data-testid="star" className="fa fa-star checked"></span>);
             } else {
                 // Star should be empty
-                starElements.push(<span data-testid="star" className="fa fa-star"></span>);
+                starElements.push(<span key={i} data-testid="star" className="fa fa-star"></span>);
             }
         }
         return starElements;
