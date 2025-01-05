@@ -56,9 +56,96 @@ export const StarRating: React.FC<StarRatingProps> = ({
     };
 
     return (
-        <div id="StarRating">
+        <div data-testid="star-rating" id="StarRating">
             <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"></link>
             {createStarElements()}
         </div>
     );
+}
+
+
+// Define types for RecentRating's props
+interface RecentRatingProps {
+    recentRating: {
+        starRating: number,
+        specificRequirements: [
+            {
+                requirement: string,
+                met: boolean
+            }
+        ],
+        comment: string
+    }
+};
+
+/**
+ * Displays a rating made by a user about another user. The compacted view displays the star rating and the expand button.
+ * The expanded view also displays the specific requirements, whether they were met, and the comment.
+ * @param recentRating - The recent rating object to display
+ * @returns 
+ */
+export const RecentRating: React.FC<RecentRatingProps> = ({ recentRating }) => {
+    // Set the state for the component
+    const [expanded, setExpanded] = React.useState(false);
+    
+    /**
+     * Function to handle expanding or compacting the recent rating component.
+     * Achieves this by toggling the expanded state and changing the text of the expand/compact button.
+     * @returns void
+     */
+    const handleExpandOrCompact = () => {
+        // Toggle the expanded state
+        setExpanded(!expanded);
+        // Change the text of the expand/compact button
+        const button = document.getElementById("Expand-Compact-Button");
+        if (button) {
+            button.textContent = expanded ? "Expand v" : "Compact ^";
+        }
+    }
+
+    /**
+     * Function to create the specific requirements section of the expanded recent rating component.
+     * @returns An array of JSX elements representing the specific requirements and whether or not they were met
+     */
+    const createSpecificRequirements = () => {
+        // Check if there are no specific requirements
+        if (!recentRating.specificRequirements) {
+            return <p>No specific requirements</p>;
+        }
+        // Return the specfic requirements and the checks or crosses
+        return recentRating.specificRequirements.map((requirement, index) => {
+            // Create a check or cross element based on whether the requirement was met
+            let checkOrCross: JSX.Element | undefined;
+            if (requirement.met) {
+                checkOrCross = <span className="fa-solid fa-square-check" style={{color: "#e4fce1"}}></span>;
+            } else {
+                checkOrCross = <span className="fa-solid fa-square-xmark" style={{color: "#f45b69"}}></span>
+            }
+            // Return the requirement and the check or cross
+            return (
+                <div key={index}>
+                    <p>{requirement.requirement}</p>
+                    {checkOrCross}
+                </div>
+            );
+        });
+    };
+
+    return (
+        <div data-testid="recent-rating" id="RecentRating">
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"></link>
+            <div className="Compact">
+                <h2>Rating:</h2>
+                <StarRating stars={recentRating.starRating} />
+                <p onPointerUp={(e) => handleExpandOrCompact()} id="Expand-Compact-Button">Expand v</p>
+            </div>
+            <div className="Expanded" data-testid="expanded-view" style={{display: expanded ? 'block' : 'none'}}>
+                <h2>Specific Requirements</h2>
+                <h2>Met</h2>
+                {createSpecificRequirements()}
+                <h2>Comment</h2>
+                <p>{recentRating.comment ? recentRating.comment : 'No comment made'}</p>
+            </div>
+        </div>
+    )
 }

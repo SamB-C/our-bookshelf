@@ -70,7 +70,7 @@ describe("RecentRating Component Tests", () => {
         // Render the component
         render(<RecentRating recentRating={PASSED_REQUIREMENT} />);
         // Check if the rating header is rendered
-        const ratingHeader = screen.getByText("Rating");
+        const ratingHeader = screen.getByText("Rating:");
         expect(ratingHeader).toBeInTheDocument();
         // Check if the star rating component is rendered
         const starRating = screen.getByTestId("star-rating");
@@ -112,10 +112,9 @@ describe("RecentRating Component Tests", () => {
         waitFor(() => {
             const compactButton = screen.getByText("Compact ^");
             expect(compactButton).toBeInTheDocument();
+            // Compact the component
+            user.click(compactButton);
         });
-        // Compact the component
-        const compactButton = screen.getByText("Compact ^");
-        user.click(compactButton);
         waitFor(() => {
             // Check if container of expanded view is no longer visible
             const expandedView = screen.getByTestId("expanded-view");
@@ -138,6 +137,9 @@ describe("RecentRating Component Tests", () => {
         const expandButton = screen.getByText("Expand v");
         user.click(expandButton);
         waitFor(() => {
+            // Check if expanded content is visible
+            const expandedView = screen.getByTestId("expanded-view");
+            expect(expandedView).toBeVisible();
             // Get Specific Requirements Header
             const requirementsHeader = screen.getByText("Specific Requirements");
             expect(requirementsHeader).toHaveRole('heading');
