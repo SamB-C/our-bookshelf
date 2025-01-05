@@ -65,17 +65,18 @@ export const StarRating: React.FC<StarRatingProps> = ({
 
 
 // Define types for RecentRating's props
+interface RecentRatingObject {
+    starRating: number,
+    specificRequirements: [
+        {
+            requirement: string,
+            met: boolean
+        }
+    ],
+    comment: string
+}
 interface RecentRatingProps {
-    recentRating: {
-        starRating: number,
-        specificRequirements: [
-            {
-                requirement: string,
-                met: boolean
-            }
-        ],
-        comment: string
-    }
+    recentRating: RecentRatingObject
 };
 
 /**
@@ -166,6 +167,45 @@ export const OverallRating: React.FC<OverallRatingProps> = ({ overallRating }) =
         <div data-testid="overall-rating" id="OverallRating">
             <h2>Overall Rating:</h2>
             <StarRating stars={overallRating} />
+        </div>
+    )
+};
+
+// Define types for RecentRating's props
+interface IndividualRatingDisplayProps {
+    role: "Borrowing" | "Lending",
+    ratings: {
+        overallRating: number,
+        pastRatings: Array<RecentRatingObject>
+    }
+};
+
+/**
+ * Displays a user's overall rating and recent ratings for a given role.
+ * @param role The role of the user (borrowing or lending)
+ * @param ratings The ratings of the user for that role 
+ * @returns A React Component displaying the overall rating and recent ratings of a user for that role
+ */
+export const IndividualRatingsDisplay: React.FC<IndividualRatingDisplayProps> = ({ role, ratings }) => {
+    // Check if there are no past ratings
+    if (ratings.pastRatings.length === 0) {
+        // Return a simpler component with the role and a message saying there are no past ratings
+        return (
+            <div data-testid="individual-ratings-display" id="IndividualRatingsDisplay">
+                <h1>{role}</h1>
+                <p>No past ratings</p>
+            </div>
+        )
+    }
+
+    // Return the component with the role, overall rating, and recent ratings
+    return (
+        <div data-testid="individual-ratings-display" id="IndividualRatingsDisplay">
+            <h1>{role}</h1>
+            <OverallRating overallRating={ratings.overallRating} />
+            {ratings.pastRatings.map((rating, index) => {
+                return <RecentRating key={index} recentRating={rating} />
+            })}
         </div>
     )
 };
