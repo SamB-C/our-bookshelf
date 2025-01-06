@@ -1,5 +1,6 @@
 'use client';
 
+import { get } from "http";
 // Imports
 import Link from "next/link";
 import React, { JSX } from "react";
@@ -206,6 +207,64 @@ export const IndividualRatingsDisplay: React.FC<IndividualRatingDisplayProps> = 
             {ratings.pastRatings.map((rating, index) => {
                 return <RecentRating key={index} recentRating={rating} />
             })}
+        </div>
+    )
+};
+
+
+// Define types for CombinedRatingsDisplay's props
+interface CombinedRatingsDisplayProps {
+    getData: () => Array<IndividualRatingDisplayProps>;
+};
+
+/**
+ * Helper function to generate the default state for an individual rating display, while we wait for the data to load.
+ * @param role The role of the ratings to generate the default state for
+ * @returns An empty IndividualRatingDisplayProps
+ */
+const getDefaultIndividualState = (role: "Borrowing" | "Lending") => {
+    return {
+        role: role,
+        ratings: {
+            overallRating: 0,
+            pastRatings: []
+        }
+    }
+}
+
+/**
+ * Displays an IndividualRatingsDisplay for both borrowing and lending roles.
+ * @param getData The function to get the data to render the ratings
+ * @returns A React Component displaying two IndividualRatingsDisplay components.
+ */
+export const CombinedRatingsDisplay: React.FC<CombinedRatingsDisplayProps> = ({ getData }) => {
+    // Set the state for the lending and rating components
+    const [lendingRatings, setLendingRatings] = React.useState<IndividualRatingDisplayProps>(getDefaultIndividualState("Lending"));
+    const [borrowingRatings, setBorrowingRatings] = React.useState<IndividualRatingDisplayProps>(getDefaultIndividualState("Borrowing"));
+    // Set state recording whether the data has been loaded
+    // This prevents an infinite loop of setting the state and re-rendering
+    const [dataLoaded, setDataLoaded] = React.useState(false);
+
+    // Load the data if it hasn't been loaded yet
+    if (!dataLoaded) {
+        // Get data
+        const data = getData()
+        // Update setDataLoaded state
+        setDataLoaded(true);
+        // Set the lending and borrowing ratings states
+        data.forEach((individualData) => {
+            if (individualData.role === "Lending") {
+                setLendingRatings(individualData);
+            } else {
+                setBorrowingRatings(individualData);
+            }
+        });
+    }
+
+    return (
+        <div data-testid="combined-ratings-dispaly" id="CombinedRatingsDisplay">
+            <IndividualRatingsDisplay role="Borrowing" ratings={borrowingRatings.ratings} />
+            <IndividualRatingsDisplay role="Lending" ratings={lendingRatings.ratings} />
         </div>
     )
 };
