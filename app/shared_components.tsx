@@ -38,3 +38,14 @@ export const Navbar: React.FC = () => {
         </div>
     )
 };
+
+/**
+ * Displays a username and links to their account page.
+ * @param user Username of user to link to 
+ * @returns A React Component
+ */
+export const UsernameLink: React.FC<{user:string}> = ({ user }) => {
+    return (
+        <Link href="/account-page">{user}</Link>
+    )
+};
