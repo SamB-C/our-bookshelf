@@ -7,10 +7,10 @@ import { ChangeEmail } from "@/app/(accounts)/account-details/components";
 
 // Import testing functions
 import { waitFor } from "@testing-library/dom";
+import '@testing-library/jest-dom';
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe } from "node:test";
-import '@testing-library/jest-dom';
 
 // Define test data
 const USERNAME = 'User1';
@@ -108,13 +108,17 @@ describe("Change Email Component Tests", () => {
         // Input valid email
         const input = screen.getByPlaceholderText('New email');
         user.type(input, VALID_EMAIL);
+        // Get submit button
+        const button = screen.getByTestId('submit-button-change-email');
         waitFor(() => {
             // Check if submit button enabled
-            const button = screen.getByTestId('submit-button-change-email');
             expect(button).toBeEnabled();
+        });
+        user.click(button);
+        waitFor(() => {
             // Check for success message
             const successMessage = screen.getByText('Email successfully changed.');
             expect(successMessage).toBeInTheDocument();
-        });
+        })
     })
 });

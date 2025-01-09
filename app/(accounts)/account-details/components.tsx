@@ -101,3 +101,55 @@ export const ChangeEmail: React.FC<ChangeEmailProps> = ({ user, changeEmail }) =
         </div>
     )
 };
+
+
+// Define the type for ChangeLocation's Props
+interface ChangeLocationProps {
+    user: string;
+    changeLocation: (username: string, newLocation: string) => string;
+};
+
+/**
+ * Displays a form for a user to change their location.
+ * The submit button is not active until the field is not empty.
+ * @param user The current username
+ * @param changeLocation Request function to change the location 
+ * @returns A React Component that displays a form to change the location
+ */
+export const ChangeLocation: React.FC<ChangeLocationProps> = ({ user, changeLocation }) => {
+    // Define the state for the error/success message and the new location
+    const [message, setMessage] = useState<string>('');
+    const [newLocation, setNewLocation] = useState<string>('');
+
+    /**
+     * Handles the submit button click event. The new location is set and the response message is displayed.
+     * @param e The event object
+     */
+    const handleSubmit = (e: React.PointerEvent<HTMLButtonElement>) => {
+        // Prevent the default form submission of refreshing page
+        e.preventDefault();
+        // Change the location and set the message
+        changeLocation(user, newLocation);
+        setMessage('Location changed successfully.');
+    };
+
+    /**
+     * Handles a change in the location input field.
+     * @param e The event object
+     */
+    const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        // Update location in state
+        setNewLocation(e.target.value);
+        // Remove error message
+        setMessage('');
+    };
+
+    return (
+        <div id="ChangeLocation" data-testid="change-location">
+            <h4>Change Location:</h4>
+            <input type="text" placeholder="New location" onChange={handleInputChange}/>
+            <p id="message">{message}</p>
+            <button type="submit" data-testid="submit-button-change-location" disabled={newLocation ? false : true} onPointerUp={handleSubmit}>Submit</button>
+        </div>
+    )
+};
