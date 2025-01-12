@@ -288,3 +288,28 @@ export const CurrentExchangeLink: React.FC<CurrentExchangeLinkProps> = ({ user, 
         </div>
     )
 }
+
+// Define types for LocationDisplay's props
+interface LocationDisplayProps {
+    user: string,
+    otherUser: string
+    getLocation: (user: string, otherUser: string) => string
+};
+
+/**
+ * Displays the location of a user.
+ * @param user Logged in user
+ * @param otherUser The user to view the location of
+ * @param getLocation The function to get the location of the user
+ * @returns A react component displaying the location of a user
+ */
+export const LocationDisplay: React.FC<LocationDisplayProps> = ({ user, otherUser, getLocation }) => {
+    // Get the location to dispaly
+    const location  = getLocation(user, otherUser);
+
+    return (
+        <div id="LocationDisplay" data-testid="location-display">
+            <h4>Location: {location}</h4>
+        </div>
+    )
+};

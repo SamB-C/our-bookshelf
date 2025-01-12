@@ -33,3 +33,11 @@ export const getCombinedRatingHistory = () => {
         }
     ]
 }
+
+/**
+ * Mock function for getLocation request.
+ * @returns 'England'
+ */
+export const getLocation = () => {
+    return 'England'
+}
