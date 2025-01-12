@@ -153,3 +153,81 @@ export const ChangeLocation: React.FC<ChangeLocationProps> = ({ user, changeLoca
         </div>
     )
 };
+
+
+// Define the type for ChangePassword's Props
+interface ChangePasswordProps {
+    user: string;
+    changePassword: (username: string, oldPassword: string, newPassword: string, salt: string) => string;
+};
+
+/**
+ * Displays a form for a user to change their password. The submit button remains inactive until
+ * all fields are filled and the new password matches the confirm password. If the confirm 
+ * and new password don't match, a message will be displayed. If the old password is incorrect, a 
+ * message will be displayed on submission. If the server changes the password successfully, this message
+ * is passed back and displayed.
+ * @param user The current user's username
+ * @param changePassword Request function to change the password 
+ * @returns A React Component with the functionality described above
+ */
+export const ChangePassword: React.FC<ChangePasswordProps> = ({ user, changePassword }) => {
+    // Set state for error/success message
+    const [message, setMessage] = useState<string>('');
+    // Set state for old password, new password, and confirm password input fields
+    const [oldPassword, setOldPassword] = useState<string>('');
+    const [newPassword, setNewPassword] = useState<string>('');
+    const [confirmPassword, setConfirmPassword] = useState<string>('');
+
+    // Check if new password and confirm password match
+    if (newPassword !== confirmPassword) {
+        // Condition to prevent infinite render loop
+        if (message !== 'Passwords do not match.') {
+            // Set message if passwords do not match
+            setMessage('Passwords do not match.');
+        }
+    } else {
+        // Condition to prevent infinite render loop
+        if (message !== '') {
+            // Clear message as passwords match
+            setMessage('');
+        }
+    }
+
+    // Check if all fields are filled and new password and confirm password match
+    // to enable the submit button
+    let disabled = true;
+    if (oldPassword && newPassword && confirmPassword && newPassword === confirmPassword) {
+        disabled = false;
+    }
+
+    /**
+     * Helper function to handle the submit button click event. Details are passed to the server
+     * and the server's response is displayed.
+     * @param e The event object
+     */
+    const handleSubmit = (e: React.PointerEvent<HTMLButtonElement>) => {
+        // Prevent the default form submission of refreshing page
+        e.preventDefault();
+
+        // INSERT HASHING HERE
+
+        // Change the password and set the message
+        const returnMessage = changePassword(user, oldPassword, newPassword, '');
+        setMessage(returnMessage);
+    };
+
+    return (
+        <div id="ChangePassword" data-testid="change-password">
+            <h4>Change Password</h4>
+            <h6>Old Password:</h6>
+            <input type="password" placeholder="Old password" onChange={e => setOldPassword(e.target.value)}/>
+            <h6>New Password:</h6>
+            <input type="password" placeholder="New password" onChange={e => setNewPassword(e.target.value)}/>
+            <h6>Confirm New Password:</h6>
+            <input type="password" placeholder="Confirm new password" onChange={e => setConfirmPassword(e.target.value)}/>
+            <p id="message">{message}</p>
+            <button type="submit" data-testid="submit-button-change-password" disabled={disabled}>Submit</button>
+        </div>
+    )
+};

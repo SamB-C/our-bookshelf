@@ -17,3 +17,24 @@ export const changeUsername = (oldUsername: string, newUsername: string) => {
         return 'Username changed';
     }
 }
+
+
+// Test data
+const OLD_PASSWORD = "Password1234!";
+
+/**
+ * Mock function for the changePassword request. If oldPassword is not equal to OLD_PASSWORD, return 'Old password is incorrect.'
+ * Otherwise, return 'Password changed successfully.'
+ * @param user - No effect
+ * @param oldPassword - Old password to check
+ * @param newPassword - No effect
+ * @param salt - No effect
+ * @returns 'Old password is incorrect.' | 'Password changed successfully.'
+ */
+export const changePassword = (user:string, oldPassword: string, newPassword: string, salt: string) => {
+    if (oldPassword !== OLD_PASSWORD) {
+        return 'Old password is incorrect.';
+    } else {
+        return 'Password changed successfully.';
+    }
+}
