@@ -1,6 +1,5 @@
 'use client';
 
-import { get } from "http";
 // Imports
 import Link from "next/link";
 import React, { JSX } from "react";
@@ -268,3 +267,24 @@ export const CombinedRatingsDisplay: React.FC<CombinedRatingsDisplayProps> = ({ 
         </div>
     )
 };
+
+
+// Define types for CurrentExchangeLink's props
+interface CurrentExchangeLinkProps {
+    user: string,
+    otherUser: string
+};
+
+/**
+ * Displays a react component with a link to the current exchange page between user and otherUser.
+ * @param user Logged in user
+ * @param otherUser The other user to view the shared exchange with
+ * @returns A react component with a link to the current exchange page
+ */
+export const CurrentExchangeLink: React.FC<CurrentExchangeLinkProps> = ({ user, otherUser }) => {
+    return (
+        <div data-testid="current-exchange-link" id="CurrentExchangeLink">
+            <Link href="current-exchanges">Current Exchange</Link>
+        </div>
+    )
+}
