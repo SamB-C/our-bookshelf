@@ -6,6 +6,9 @@
 import Link from "next/link";
 import React from "react";
 
+// Types
+import { BookType } from "./types";
+
 /**
  * Component displaying the logo of the app.
  * Clicking on the logo will redirect the user to the home page.
@@ -49,3 +52,31 @@ export const UsernameLink: React.FC<{user:string}> = ({ user }) => {
         <Link href="/account-page">{user}</Link>
     )
 };
+
+/**
+ * Displays a book with title, author, location, and tags. If the tags are empty, it will display "No tags".
+ * @param book 
+ * @returns A React Component
+ */
+export const Book: React.FC<{book: BookType}> = ({ book }) => {
+    // Define tags content
+    let tags;
+    if (book.tags.length > 0) {
+        // If there are tags, create a list of tags
+        tags = book.tags.map((tag, index) => {
+            return <p key={index}>{tag}</p>
+        })
+    }
+
+    return (
+        <div id="Book" data-testid="book">
+            <h3>{book.title}</h3>
+            <p>{book.author}</p>
+            <p>{book.location}</p>
+            <p>Tags:</p>
+            <span id="tags">
+                {book.tags.length > 0 ? tags : <p>No tags</p>}
+            </span>
+        </div>
+    )
+}
