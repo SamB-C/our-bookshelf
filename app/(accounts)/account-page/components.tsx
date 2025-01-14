@@ -313,3 +313,19 @@ export const LocationDisplay: React.FC<LocationDisplayProps> = ({ user, otherUse
         </div>
     )
 };
+
+
+// Define types for CreateExchangeLink's props
+interface CreateExchangeLinkProps {
+    user: string,
+    otherUser: string,
+    bookId: number
+};
+
+export const CreateExchangeLink: React.FC<CreateExchangeLinkProps> = ({user, otherUser, bookId}) => {
+    return (
+        <div id="CreateExchangeLink" data-testid="create-exchange-link">
+            <Link href="/">Create Exchange</Link>
+        </div>
+    )
+};
