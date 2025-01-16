@@ -329,3 +329,51 @@ export const CreateExchangeLink: React.FC<CreateExchangeLinkProps> = ({user, oth
         </div>
     )
 };
+
+// Imports required for AccountPageBooksDisplay
+import { Book } from "@/app/shared_components";
+import { BookType } from "@/app/types";
+
+// Define AccountPageBooksDisplay's props
+interface AccountPageBooksDisplayProps {
+    user: string,
+    otherUser: string,
+    getBooks: (otherUser: string) => Array<BookType>
+};
+
+/**
+ * Displays a list of books and their corresponding create exchange links. If there are no books, then the text
+ * "No books to display" will be shown.
+ * @param user The logged in user
+ * @param otherUser The other user to view the books of
+ * @param getBooks The function to get the books of the other user
+ * @returns A react component displaying the books of the other user, and links to create exchanges on them
+ */
+export const AccountPageBooksDisplay: React.FC<AccountPageBooksDisplayProps> = ({ user, otherUser, getBooks }) => {
+    // Content to display if there are no books.
+    let noBooksText = <p>No books to display</p>
+    
+    // Get the books to display
+    const books = getBooks(otherUser);
+
+    /**
+     * Helper function to generate the list of Book and CreateExchangeLink components to display.
+     * @returns 
+     */
+    const generateMainContent = () => {
+        return books.map(book => {
+            return (
+                <div key={`AccountPageBook${book.bookId}`} className="AccountPageBook">
+                    <Book book={book} />
+                    <CreateExchangeLink user={user} otherUser={otherUser} bookId={book.bookId} />
+                </div>
+            )
+        });
+    }
+
+    return (
+        <div id="AccountPageBooksDisplay" data-testid="account-page-books-display">
+            {books.length > 0 ? generateMainContent() : noBooksText}
+        </div>
+    )
+};
