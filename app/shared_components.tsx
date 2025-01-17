@@ -4,7 +4,7 @@
 
 // Imports
 import Link from "next/link";
-import React from "react";
+import React, { useRef } from "react";
 
 // Types
 import { BookType } from "./types";
@@ -80,3 +80,56 @@ export const Book: React.FC<{book: BookType}> = ({ book }) => {
         </div>
     )
 }
+
+// Define DeleteButton's props
+interface DeleteButtonProps {
+    deleteRequest: Function,
+    deleteContent: Function,
+    warningMessage: string
+}
+
+/**
+ * Displays a delete buttton. When button clicked, a modal dialog will appear with a warning message. User can select cancel
+ * to cancel the deletion, or confirm. On confirm, the deleteRequest function will be called, and the deleteContent function
+ * will be called. The modal dialog will close.
+ * @param param0 
+ * @returns 
+ */
+export const DeleteButton: React.FC<DeleteButtonProps> = ({ deleteRequest, deleteContent, warningMessage}) => {
+    // Create reference used to get the dialog element
+    const ref = useRef<HTMLDialogElement>(null);
+
+    /**
+     * Shows the modal dialog when the deletion button is clicked.
+     */
+    const handleDeletionClick = () => {
+        ref.current?.showModal();
+    };
+
+    /**
+     * Closes the modal dialog when the cancel button is clicked.
+     */
+    const handleCancelClick = () => {
+        ref.current?.close();
+    };
+
+    /**
+     * Sends a deletion request to the server, fires the deleteContent function, and closes the modal dialog.
+     */
+    const handleConfirmClick = () => {
+        deleteRequest();
+        deleteContent();
+        ref.current?.close();
+    };
+
+    return (
+        <div className="DeleteButton" data-testid="delete-button">
+            <button data-testid="deletion-button" onClick={handleDeletionClick}>Delete</button>
+            <dialog ref={ref}>
+                <p>{warningMessage}</p>
+                <button onClick={handleCancelClick} data-testid="cancel-button">Cancel</button>
+                <button onClick={handleConfirmClick} data-testid="confirm-button">Confirm</button>
+            </dialog>
+        </div>
+    )
+};
