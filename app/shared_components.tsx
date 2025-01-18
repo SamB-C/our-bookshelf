@@ -4,7 +4,7 @@
 
 // Imports
 import Link from "next/link";
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 
 // Types
 import { BookType } from "./types";
@@ -133,3 +133,93 @@ export const DeleteButton: React.FC<DeleteButtonProps> = ({ deleteRequest, delet
         </div>
     )
 };
+
+// Define MultiSelect's props
+interface MultiSelectProps {
+    options: {
+        [option: string]: boolean
+    },
+    buttonText: string,
+    submitHandler: (
+        selectedOptions: {
+            [option: string]: boolean
+        }
+    ) => void,
+    errorMessage: string
+}
+
+export const MultiSelect: React.FC<MultiSelectProps> = ({options, buttonText, submitHandler, errorMessage}) => {
+    // Create reference used to get the dialog element
+    const ref = useRef<HTMLDialogElement>(null);
+
+    // Define the state for the selected options
+    const [selectedOptions, setSelectedOptions] = useState<{[option: string]: boolean}>(options);
+    
+    // Boolean for whether to display the checkboxes or the error message
+    const optionsExist = Object.keys(options).length > 0;
+
+    // If there are options, display the checkboxes. Otherwise, display the error message.
+    const checkboxOptions = optionsExist ? (
+        <div>
+            {Object.keys(selectedOptions).map((option, index) => {
+                /**
+                 * Toggles whether the option is selected or not in state.
+                 */
+                const toggleOption = () => {
+                    setSelectedOptions({
+                        ...selectedOptions,
+                        [option]: !selectedOptions[option]
+                    });
+                };
+                // Create textbox and label for each option
+                return (
+                    <div key={index}>
+                        <input type="checkbox" data-testid={`option-${index + 1}`} 
+                                name={option} checked={options[option]} 
+                                onClick={toggleOption} />
+                        <label htmlFor={option}>{options[option]}</label>
+                    </div>
+                )
+            })}
+        </div>
+    ) : <p>{errorMessage}</p>;
+
+
+    /**
+     * Opens the dialog in modal mode.
+     */
+    const openDialog = () => {
+        ref.current?.showModal();
+    }
+
+    /**
+     * Closes the dialog.
+     */
+    const closeDialog = () => {
+        ref.current?.close();
+    };
+
+    /**
+     * Calls the submitHandler function with the selected options and closes the dialog.
+     */
+    const handleSubmitClick = () => {
+        submitHandler(selectedOptions);
+        closeDialog();
+    };
+
+
+    // If there are options, display the submit button. Otherwise, display the cancel button.
+    const closeButton = optionsExist ? 
+        <button data-testid="submit-button" onClick={handleSubmitClick}>Submit</button>
+        : <button data-testid="cancel-button" onClick={closeDialog}>Close</button>;
+    
+    return (
+        <div id="MultiSelect" data-testid="multi-select">
+            <button onClick={openDialog} data-testid="multi-select-button">{buttonText}</button>
+            <dialog ref={ref} data-testid="multi-select-dialog">
+                {checkboxOptions}
+                {closeButton}
+            </dialog>
+        </div>
+    )
+}
