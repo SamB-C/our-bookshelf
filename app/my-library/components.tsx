@@ -27,6 +27,17 @@ interface ManageBookProps {
     deleteRequest: Function;
 };
 
+
+/**
+ * Displays a component that allows a user to select the groups that a book is in and delete the book.
+ * Also displays information about the book.
+ * @param book - The book to be displayed
+ * @param groups - The groups that exist in the user's library
+ * @param removeContent - Function to remove the book from the DOM
+ * @param setGroups - Function to set the groups that the book is in
+ * @param deleteRequest - Function to delete the book from the user's library
+ * @returns A react component
+ */
 export const ManageBook: React.FC<ManageBookProps> = ({
     book,
     groups,
@@ -62,3 +73,63 @@ export const ManageBook: React.FC<ManageBookProps> = ({
         </div>
     )
 };
+
+
+// Define type for ManageBooksList's props
+interface ManageBooksListProps {
+    books: Array<BookType>;
+    groups: GroupsType;
+    removeContent: (bookId: number) => void;
+    setGroups: (
+        selectedOptions: selectedOptionsType,
+        bookId: number,
+        user: string
+    ) => void;
+    deleteRequest: (
+        bookId: number,
+        user: string
+    ) => void;
+    user: string;
+}
+
+/**
+ * Displays a list of ManageBook components for each book passed in. Defines the setGroups and 
+ * deleteRequest functions for each ManageBook, passing in the bookId and user.
+ * @param books - The books to be displayed.
+ * @param groups - The groups that exist in the user's library.
+ * @param removeContent - Function to remove the book from the DOM.
+ * @param setGroups - Function to set the groups that the book is in.
+ * @param deleteRequest - Function to delete the book from the user's library.
+ * @param user - The user's username.
+ * @returns A react component
+ */
+export const ManageBooksList: React.FC<ManageBooksListProps> = ({
+    books,
+    groups,
+    removeContent,
+    setGroups,
+    deleteRequest,
+    user
+}) => {
+
+    // Create ManageBook components for each book
+    const content = books.length > 0 ? books.map((book, index) => {
+        return (
+            <div key={index}>
+                <ManageBook 
+                    book={book}
+                    groups={groups}
+                    removeContent={() => removeContent(book.bookId)}
+                    setGroups={selectedOptions => setGroups(selectedOptions, book.bookId, user)}
+                    deleteRequest={() => deleteRequest(book.bookId, user)}
+                />
+            </div>
+        )
+    }) : <p>No books in group</p>
+
+    return (
+        <div id="ManageBooksList" data-testid="manage-books-list">
+            {content}
+        </div>
+    )
+}

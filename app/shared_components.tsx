@@ -148,6 +148,16 @@ interface MultiSelectProps {
     errorMessage: string
 }
 
+/**
+ * Displays a button. When the button is clicked, a modal dialog will appear with checkboxes for each option in the options.
+ * The user can alter which options are selected. The user cn click submit to call the submitHandler function with the selected
+ * options, and the dialog will close. If there are no options to choose from, an error message will be displayed instead.
+ * @param options - An object containing the options and their initial selected state
+ * @param buttonText - The text to display on the button
+ * @param submitHandler - The function to call when the submit button is clicked
+ * @param errorMessage - The error message to display if there are no options 
+ * @returns A react component
+ */
 export const MultiSelect: React.FC<MultiSelectProps> = ({options, buttonText, submitHandler, errorMessage}) => {
     // Create reference used to get the dialog element
     const ref = useRef<HTMLDialogElement>(null);
