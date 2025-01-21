@@ -1,11 +1,12 @@
 'use client';
 
+import { JSX, use, useEffect, useState } from "react";
 import { Book, DeleteButton, MultiSelect } from "../shared_components";
 import { BookType } from "../types";
 
 
 // Define groups object type
-type GroupsType = Array<{
+export type GroupsType = Array<{
     groupId: number;
     name: string;
     books: Array<number>;
@@ -130,6 +131,154 @@ export const ManageBooksList: React.FC<ManageBooksListProps> = ({
     return (
         <div id="ManageBooksList" data-testid="manage-books-list">
             {content}
+        </div>
+    )
+}
+
+
+// Define type for ManageGroups' props
+interface ManageGroupsProps {
+    user: string,
+    getGroups: (user: string) => {
+        groups: GroupsType,
+        books: Array<BookType>
+    },
+    deleteGroup: Function,
+    deleteBook: (
+        bookId: number,
+        user: string
+    ) => void,
+    setGroups: (
+        selectedOptions: selectedOptionsType,
+        bookId: number,
+        user: string
+    ) => void
+};
+
+export const ManageGroups: React.FC<ManageGroupsProps> = ({
+    user,
+    getGroups,
+    deleteGroup,
+    deleteBook,
+    setGroups
+}) => {
+    // Set state for the groups and books
+    const [groups, setGroupsState] = useState<GroupsType>([]);
+    const [books, setBooks] = useState<Array<BookType>>([]);
+    const [currentGroup, setCurrentGroup] = useState<string>("My Books");
+
+    // Get the groups and books from the server
+    useEffect(() => {
+        const { groups, books } = getGroups(user);
+        setGroupsState(groups);
+        setBooks(books);
+
+    }, []);
+    
+    // Create the options for the select element
+    const selectOptions = groups.map((group, index) => {
+        return (<option key={index} value={group.name} data-testid="select-option">
+                    {group.name}
+                </option>);
+    });
+
+    /**
+     * Event handler function for select element. Changes the current group selected in state.
+     * @param e The event object
+     */
+    const changeGroup = (e: React.ChangeEvent<HTMLSelectElement>) => {
+        setCurrentGroup(e.target.value);
+    };
+
+
+    // Get the Ids of the books in the current group
+    const bookIds = groups.map(group => {
+        if (group.name === currentGroup) {
+            return group.books;
+        }
+    })[0];
+
+    // Get all books to be displayed
+    const booksInGroup = books.filter(book => bookIds?.includes(book.bookId));
+
+    /**
+     * Removes a book from the component's state
+     * @param bookId Book to delete
+     */
+    const removeContent = (bookId: number) => {
+        // Remove from list of books
+        setBooks(books.filter(book => book.bookId !== bookId));
+        // Remove from list of books in each group
+        setGroupsState(groups.map(group => {
+            return {
+                ...group,
+                books: group.books.filter(id => id !== bookId)
+            }
+        }));
+    };
+
+    /**
+     * Sends a request to delete a group
+     * @param groupName group to delete
+     */
+    const deleteRequest = (bookId: number, user: string) => {
+        deleteBook(bookId, user);
+    };
+
+    /**
+     * Deletes a group from the component's state
+     * @param groupName group to delete
+     */
+    const deleteContent = (groupName: string) => {
+        // Remove group from list of groups
+        setGroupsState(groups.filter(group => group.name !== groupName));
+    };
+
+    /**
+     * Adds or removes a book from groups in state, then sends a request to the server to update groups
+     * @param selectedOptions An object with groups as keys and whether the book is in the group as values
+     * @param bookId The book to add or remove from groups
+     * @param user The logged in user's username
+     */
+    const setGroupsHandler = (selectedOptions: selectedOptionsType, bookId: number, user: string) => {
+        // Update the groups' state
+        setGroupsState(groups.map(group => {
+            // If the group is selected, and the book is not already in the group, add the book to the group
+            if (selectedOptions[group.name] && !group.books.includes(bookId)) {
+                return {
+                    ...group,
+                    books: [...group.books, bookId]
+                }
+            } else {
+                // If the group is not selected, remove the book from the group
+                return {
+                    ...group,
+                    books: group.books.filter(id => id !== bookId)
+                }
+            }
+        }))
+        // Send request to server to update groups
+        setGroups(selectedOptions, bookId, user);
+    }
+
+    return (
+        <div id="ManageGroups" data-testid="manage-groups">
+            <select data-testid="select" defaultValue={"My Books"} onChange={changeGroup}>
+                {selectOptions}
+            </select>
+            <ManageBooksList
+                books={booksInGroup}
+                groups={groups}
+                removeContent={removeContent}
+                setGroups={setGroupsHandler}
+                deleteRequest={deleteRequest}
+                user={user}
+            />
+            <DeleteButton 
+                deleteRequest={() => deleteGroup(user, currentGroup)}
+                deleteContent={deleteContent}
+                warningMessage="Warning: deleting a group is permanent, you will not be able to undo this action. Do you wish to proceed?"
+            />
         </div>
     )
 }
