@@ -155,6 +155,16 @@ interface ManageGroupsProps {
     ) => void
 };
 
+/**
+ * Displays a component used to manage groups in a user's library. Allows the user to select a group, view and manage the 
+ * books in that group, and delete the group.
+ * @param user Username of logged in user
+ * @param getGroups Function to get the groups and books from the server
+ * @param deleteGroup Function to delete a group from the server
+ * @param deleteBook Function to delete a book from the server
+ * @param setGroups Function to set the groups that a book is in
+ * @returns A react component
+ */
 export const ManageGroups: React.FC<ManageGroupsProps> = ({
     user,
     getGroups,
@@ -282,3 +292,47 @@ export const ManageGroups: React.FC<ManageGroupsProps> = ({
         </div>
     )
 }
+
+
+
+// Define type for CreateGroup's props
+interface CreateGroupProps {
+    user: string;
+    createGroup: (user: string, groupName: string) => string;
+}
+
+/**
+ * Displays a component that allows a user to create a group in their library.
+ * @param user The logged in user's username
+ * @param createGroup Function to create a group
+ * @returns A react component
+ */
+export const CreateGroup: React.FC<CreateGroupProps> = ({user, createGroup}) => {
+    // Create state for message and group name
+    const [message, setMessage] = useState<string>("");
+    const [groupName, setGroupName] = useState<string>("");
+
+    /**
+     * Submits a request to create a group
+     * @param e 
+     */
+    const submitHandler = (e: React.MouseEvent<HTMLButtonElement>) => {
+        e.preventDefault();
+        const response = createGroup(user, groupName);
+        setMessage(response);
+    };
+
+    // Validate if the group name is empty or is the default group name
+    const isDisabled = groupName === "" || groupName === "My Books";
+
+    return (
+        <div id="CreateGroup" data-testid="create-group">
+            <h2>Create Group</h2>
+            <input type="text" id="groupName" data-testid="group-name" 
+                placeholder="Group Name" onChange={(e) => setGroupName(e.target.value)}/>
+            <button type="submit" onClick={submitHandler} 
+                disabled={isDisabled} data-testid="create-group-button">Submit</button>
+            <p>{message}</p>
+        </div>
+    )
+};
