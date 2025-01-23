@@ -1,6 +1,6 @@
 'use client';
 
-import { JSX, use, useEffect, useState } from "react";
+import { JSX, use, useEffect, useRef, useState } from "react";
 import { Book, DeleteButton, MultiSelect } from "../shared_components";
 import { BookType } from "../types";
 
@@ -332,6 +332,105 @@ export const CreateGroup: React.FC<CreateGroupProps> = ({user, createGroup}) => 
                 placeholder="Group Name" onChange={(e) => setGroupName(e.target.value)}/>
             <button type="submit" onClick={submitHandler} 
                 disabled={isDisabled} data-testid="create-group-button">Submit</button>
+            <p>{message}</p>
+        </div>
+    )
+};
+
+
+
+// Define type for AddBook's props
+interface AddBookProps {
+    user: string;
+    addBook: (user: string, title: string, author: string, tags: Array<string>) => string;
+}
+
+/**
+ * Displays a component that allows a user to input the details to create a new book.
+ * The submit button cannot be clicked until both the title and author fields are filled.
+ * A tag cannot be added if the tag input is empty. The component displays a list of tags that have been added.
+ * The component will display a success message if the book was created successfully.
+ * @param user The logged in user's username
+ * @param addBook Function to add a book to the user's library in the database 
+ * @returns A react component
+ */
+export const AddBook: React.FC<AddBookProps> = ({user, addBook}) => {
+    // Create state for title, author, tags, and message
+    const [title, setTitle] = useState<string>("");
+    const [author, setAuthor] = useState<string>("");
+    const [tagInput, setTagInput] = useState<string>("");
+    const [tags, setTags] = useState<Array<string>>([]);
+    const [message, setMessage] = useState<string>("");
+
+
+    // Define html for rendering tags
+    const tagElements = tags.map((tag, index) => {
+        return (<p key={index}>{tag}</p>);
+    });
+
+    /**
+     * Adds a tag to the list of tags
+     * @param e Event object
+     */
+    const onTagSubmit = (e: React.MouseEvent<HTMLButtonElement>) => {
+        // Prevent default form submission (refreshing page)
+        e.preventDefault();
+        // Add tag to tags array
+        setTags([...tags, tagInput]);
+        // Reset tag input
+        setTagInput("");
+    };
+
+    /**
+     * Adds a book to the user's library
+     * @param e Event object
+     */
+    const onAddBook = (e: React.MouseEvent<HTMLButtonElement>) => {
+        // Prevent default form submission (refreshing page)
+        e.preventDefault();
+        // Send request to add book
+        const response = addBook(user, title, author, tags);
+        // Display message
+        setMessage(response);
+        // Reset form
+        setTitle("");
+        setAuthor("");
+        setTags([]);
+        setTagInput("");
+    };
+
+    // Determine if sumbit buttons should be disabled
+    const tagsButtonIsDisabled = tagInput === "";
+    const addBookButtonIsDisabled = title === "" || author === "";
+
+    return (
+        <div id="AddBook" data-testid="add-book">
+            <h2>Add Book</h2>
+            <div>
+                <label htmlFor="title">Title</label>
+                <input type="text" id="title" placeholder="Title" value={title}
+                    onChange={e => setTitle(e.target.value)}/>
+            </div>
+            <div>
+                <label htmlFor="author">Author</label>
+                <input type="text" id="author" placeholder="Author" value={author}
+                    onChange={e => setAuthor(e.target.value)}/>
+            </div>
+            <h4>Tags</h4>
+            {tagElements}
+            <div>
+                <label htmlFor="tag">Tag</label>
+                <input type="text" id="tag" placeholder="Tag" value={tagInput}
+                    onChange={e => setTagInput(e.target.value)}/>
+                <button type="submit" data-testid="tags-submit-button" 
+                    onSubmit={onTagSubmit} disabled={tagsButtonIsDisabled}>
+                    Add Tag
+                </button>
+            </div>
+            <button type="submit" data-testid="add-book-button" 
+                onSubmit={onAddBook} disabled={addBookButtonIsDisabled}>
+                Add Book
+            </button>
             <p>{message}</p>
         </div>
     )
