@@ -233,3 +233,31 @@ export const MultiSelect: React.FC<MultiSelectProps> = ({options, buttonText, su
         </div>
     )
 }
+
+
+
+// Define BookList's props
+interface BookListProps {
+    books: BookType[]
+}
+
+/**
+ * Displays a list of book components. If there are no books to display, it will
+ * display "No books to display".
+ * @param books The list of books to display 
+ * @returns A react component
+ */
+export const BookList: React.FC<BookListProps> = ({ books }) => {
+    // Create content to display
+    //      - If there are books, display them
+    //      - If there are no books, display "No books to display"
+    const content = books.length > 0 ? books.map((book, index) => {
+        return <Book key={index} book={book} />
+    }) : <p>No books to display</p>;
+    
+    return (
+        <div id="BookList" data-testid="book-list">
+            {content}
+        </div>
+    )
+};
