@@ -7,7 +7,7 @@ import Link from "next/link";
 import React, { useRef, useState } from "react";
 
 // Types
-import { BookType } from "./types";
+import { BookType, ExchangeType } from "./types";
 
 /**
  * Component displaying the logo of the app.
@@ -49,7 +49,9 @@ export const Navbar: React.FC = () => {
  */
 export const UsernameLink: React.FC<{user:string}> = ({ user }) => {
     return (
-        <Link href="/account-page">{user}</Link>
+        <div data-testid="username-link">
+            <Link href="/account-page">{user}</Link>
+        </div>
     )
 };
 
@@ -258,6 +260,134 @@ export const BookList: React.FC<BookListProps> = ({ books }) => {
     return (
         <div id="BookList" data-testid="book-list">
             {content}
+        </div>
+    )
+};
+
+
+
+// Define Exchange's props
+interface ExchangeProps {
+    exchange: ExchangeType,
+    user: string,
+    deleteContent: Function
+    deleteRequest: Function
+}
+
+/**
+ * Displays a component for an exchange. The component always displays a banner indicating whether the user
+ * is borrowing or lending, and the title of the book.
+ * Depending on the state of the exchange, the component will display different content:
+ *     Pending -> A delete button is displayed.
+ *     Current -> Requiments and end date dispalyed.
+ *     Complete -> "Rating Incomplete" is displayed.
+ * The component also displays the other use in the exchange, and whether the user is borrowing or lending.
+ * @param exchange Exchange object containing the data about the exchange
+ * @param user Username of the logged in user
+ * @param deleteContent Function to call when the exchange is deleted
+ * @param deleteRequest Request function to call to request deletion of the exchange 
+ * @returns A react component
+ */
+export const Exchange: React.FC<ExchangeProps> = ({
+    exchange,
+    user,
+    deleteContent,
+    deleteRequest
+}) => {
+    // Determine the role of the logged in user in the exchange
+    const role = exchange.users.borrowing === user ? "borrowing" : "lending";
+
+    // Determine the other user in the exchange
+    const otherUser = exchange.users.borrowing === user ? exchange.users.lending 
+        : exchange.users.borrowing;
+
+    // Determine the banner class based off the role
+    const bannerClass = role === "borrowing" ?
+        "yellow-banner" : "purple-banner";
+    
+    // Determine leading text based off the role and state of the exchange
+    const leadingText = [];
+    if (role === "borrowing") {
+        if (exchange.state === "complete") {
+            // Exchange has happened - past tense
+            leadingText.push("Borrowed");
+        } else {
+            // Exchange is ongoing - present tense
+            leadingText.push("Borrowing");
+        };
+        leadingText.push("From");
+    } else {
+        if (exchange.state === "complete") {
+            // Exchange has happened - past tense
+            leadingText.push("Lent");
+        } else {
+            // Exchange is ongoing - present tense
+            leadingText.push("Lending");
+        };
+        leadingText.push("To");
+    }
+
+    const middleAndEndContent = [];
+
+    // Create content for middle of exchange component
+    //      - If the exchange is pending or complete, display nothing
+    //      - If the exchange is ongoing, display the requirements
+    //          o If there are no requirements, display "No Specific Requirements"
+    if (exchange.state === "current") {
+        middleAndEndContent.push(
+            <div>
+                {exchange.requirements.length === 0 ? <p>No Specific Requirements</p>
+                    : exchange.requirements.map((requirement, index) => {
+                    return <p key={index}>{requirement.requirement}</p>
+                })}
+            </div>
+        );
+    } else {
+        middleAndEndContent.push(<div></div>);
+    }
+
+    // Create content for the end of the exchange component
+    //      - If the exchange is pending, display delete button
+    //      - If the exchange is ongoing or complete, display nothing
+    //      - If the exchange is complete, display "Rating Incomplete"
+    switch (exchange.state) {
+        case "pending":
+            middleAndEndContent.push((<div><DeleteButton 
+                deleteRequest={deleteRequest} 
+                deleteContent={deleteContent} 
+                warningMessage="Warning: Deleting an exchange is permanent. Do you wish to proceed?"/></div>))
+            break;
+        case "current":
+            middleAndEndContent.push((
+                <div>
+                    <h2>{exchange.endDate}</h2>
+                    <p>End Date</p>
+                </div>
+            ));
+            break;
+        case "complete":
+            middleAndEndContent.push((
+                <div>
+                    <h2>Rating Incomplete</h2>
+                </div>
+            ));
+            break;
+    }
+
+
+    return (
+        <div>
+            <div data-testid="banner" className={bannerClass}></div>
+            <h2>{exchange.book.title}</h2>
+            <div>
+                <h2>{leadingText[0]}</h2>
+                <span>
+                    <p>{leadingText[1]}</p>
+                    <UsernameLink user={otherUser} />
+                </span>
+            </div>
+            {middleAndEndContent[0]}
+            {middleAndEndContent[1]}
         </div>
     )
 };
