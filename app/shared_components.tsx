@@ -376,7 +376,7 @@ export const Exchange: React.FC<ExchangeProps> = ({
 
 
     return (
-        <div>
+        <div id="Exchange" data-testid="exchange">
             <div data-testid="banner" className={bannerClass}></div>
             <h2>{exchange.book.title}</h2>
             <div>
