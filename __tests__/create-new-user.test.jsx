@@ -13,7 +13,7 @@ import '@testing-library/jest-dom';
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe } from "node:test";
-import { act } from "react";
+
 
 // Define test data
 const USERNAME = 'User1';
