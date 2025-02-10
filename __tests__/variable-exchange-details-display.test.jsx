@@ -62,7 +62,7 @@ const EXCHANGE_MULTIPLE_REQUIREMENTS = {
 // Mock getExchange function
 const mockGetExchange = jest.fn();
 
-// Test the CreateGroup component
+// Test the TermsInputForm component
 describe("TermsInputForm Component Tests", () => {
     // Correct render
     it("Renders the correct content", () => {

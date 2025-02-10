@@ -197,36 +197,6 @@ export const TermsInputForm: React.FC<TermsInputFormProps> = ({
         }
     };
 
-    /*
-    // Get current date
-    const currentDate = new Date();
-    // Store whether start and end dates exist
-    const datesExist = [false, false]
-    if (exchange?.startDate) {
-        // Start date exists - check if it is valid
-        const startDate = new Date(exchange.startDate);
-        datesExist[0] = true;
-        if (startDate < currentDate && !startDateError) {
-            // Start date not valid and error message not set - set error messgage
-            setStartDateError("Start date must be in the future");
-        } else if (startDateError) {
-            // Start date has become valid - remove error message
-            setStartDateError("");
-        }
-        if (exchange?.startDate) {
-            // End date exists - check if it is valid
-            const endDate = new Date(exchange.endDate);
-            datesExist[1] = true;
-            if (endDate < startDate && !endDateError) {
-                // End date not valid and error message not set - set error message
-                setEndDateError("End date must be in the future");
-            } else if (endDateError) {
-                // End date has become valid - remove error message
-                setEndDateError("");
-            }
-        }
-    }
-    */
 
     // Define warning message here to avoid long line
     const deleteExchangeWarning = `Warning: Are you sure you wish to delete this exchange?

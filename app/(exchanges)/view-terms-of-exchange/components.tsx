@@ -10,6 +10,14 @@ interface VariableExchangeDetailsDisplayProps {
     getExchange: (exchangeId: number, user: string) => ExchangeType;
 };
 
+/**
+ * Displays the details of the exchange agreed upon in the TermsInputForm component: start date,
+ * end date and specific requirements.
+ * @param user - username of logged in user
+ * @param exchangeId - id of the exchange to render
+ * @param getExchange - function to get the exchange object from the server
+ * @returns A react component
+ */
 export const VariableExchangeDetailsDisplay: React.FC<VariableExchangeDetailsDisplayProps> = ({
     user,
     exchangeId,
