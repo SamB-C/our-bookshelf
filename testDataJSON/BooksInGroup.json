@@ -1,0 +1,102 @@
+[
+    {
+        "BookID": 1,
+        "GroupID": 1
+    },
+    {
+        "BookID": 2,
+        "GroupID": 1
+    },
+    {
+        "BookID": 3,
+        "GroupID": 1
+    },
+    {
+        "BookID": 4,
+        "GroupID": 1
+    },
+    {
+        "BookID": 1,
+        "GroupID": 2
+    },
+    {
+        "BookID": 2,
+        "GroupID": 2
+    },
+    {
+        "BookID": 3,
+        "GroupID": 2
+    },
+    {
+        "BookID": 6,
+        "GroupID": 2
+    },
+    {
+        "BookID": 7,
+        "GroupID": 2
+    },
+    {
+        "BookID": 9,
+        "GroupID": 2
+    },
+    {
+        "BookID": 1,
+        "GroupID": 3
+    },
+    {
+        "BookID": 6,
+        "GroupID": 3
+    },
+    {
+        "BookID": 7,
+        "GroupID": 3
+    },
+    {
+        "BookID": 1,
+        "GroupID": 4
+    },
+    {
+        "BookID": 2,
+        "GroupID": 4
+    },
+    {
+        "BookID": 3,
+        "GroupID": 4
+    },
+    {
+        "BookID": 4,
+        "GroupID": 4
+    },
+    {
+        "BookID": 5,
+        "GroupID": 5
+    },
+    {
+        "BookID": 6,
+        "GroupID": 5
+    },
+    {
+        "BookID": 7,
+        "GroupID": 5
+    },
+    {
+        "BookID": 8,
+        "GroupID": 5
+    },
+    {
+        "BookID": 9,
+        "GroupID": 6
+    },
+    {
+        "BookID": 10,
+        "GroupID": 6
+    },
+    {
+        "BookID": 11,
+        "GroupID": 6
+    },
+    {
+        "BookID": 12,
+        "GroupID": 7
+    }
+]

@@ -1,0 +1,22 @@
+[
+    {
+        "TagID": 1,
+        "BookID": 1
+    },
+    {
+        "TagID": 2,
+        "BookID": 1
+    },
+    {
+        "TagID": 1,
+        "BookID": 12
+    },
+    {
+        "TagID": 2,
+        "BookID": 12
+    },
+    {
+        "TagID": 3,
+        "BookID": 12
+    }
+]

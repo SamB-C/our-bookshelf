@@ -1,0 +1,37 @@
+[
+    {
+        "GroupId": 1,
+        "UserID": 1,
+        "Name": "My Library"
+    },
+    {
+        "GroupId": 2,
+        "UserID": 2,
+        "Name": "My Library"
+    },
+    {
+        "GroupId": 3,
+        "UserID": 2,
+        "Name": "Group 1"
+    },
+    {
+        "GroupId": 4,
+        "UserID": 3,
+        "Name": "Dickens"
+    },
+    {
+        "GroupId": 5,
+        "UserID": 3,
+        "Name": "Tolkien"
+    },
+    {
+        "GroupId": 6,
+        "UserID": 3,
+        "Name": "Fleming"
+    },
+    {
+        "GroupId": 7,
+        "UserID": 4,
+        "Name": "My Library"
+    }
+]

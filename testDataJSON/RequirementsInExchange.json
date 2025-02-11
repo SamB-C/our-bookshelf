@@ -1,0 +1,74 @@
+[
+    {
+        "RequirementID": 1,
+        "ExchangeID": 1
+    },
+    {
+        "RequirementID": 2,
+        "ExchangeID": 1
+    },
+    {
+        "RequirementID": 3,
+        "ExchangeID": 1
+    },
+    {
+        "RequirementID": 1,
+        "ExchangeID": 2
+    },
+    {
+        "RequirementID": 2,
+        "ExchangeID": 2
+    },
+    {
+        "RequirementID": 3,
+        "ExchangeID": 2
+    },
+    {
+        "RequirementID": 1,
+        "ExchangeID": 3
+    },
+    {
+        "RequirementID": 2,
+        "ExchangeID": 3
+    },
+    {
+        "RequirementID": 3,
+        "ExchangeID": 3
+    },
+    {
+        "RequirementID": 1,
+        "ExchangeID": 4
+    },
+    {
+        "RequirementID": 2,
+        "ExchangeID": 4
+    },
+    {
+        "RequirementID": 3,
+        "ExchangeID": 4
+    },
+    {
+        "RequirementID": 1,
+        "ExchangeID": 5
+    },
+    {
+        "RequirementID": 2,
+        "ExchangeID": 5
+    },
+    {
+        "RequirementID": 3,
+        "ExchangeID": 5
+    },
+    {
+        "RequirementID": 1,
+        "ExchangeID": 6
+    },
+    {
+        "RequirementID": 2,
+        "ExchangeID": 6
+    },
+    {
+        "RequirementID": 3,
+        "ExchangeID": 6
+    }
+]

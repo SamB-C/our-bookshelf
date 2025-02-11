@@ -1,0 +1,47 @@
+[
+    {
+        "RequirementID": 1,
+        "RatingID": 1,
+        "RequirementMet": true
+    },
+    {
+        "RequirementID": 2,
+        "RatingID": 1,
+        "RequirementMet": true
+    },
+    {
+        "RequirementID": 3,
+        "RatingID": 1,
+        "RequirementMet": true
+    },
+    {
+        "RequirementID": 1,
+        "RatingID": 2,
+        "RequirementMet": true
+    },
+    {
+        "RequirementID": 2,
+        "RatingID": 2,
+        "RequirementMet": false
+    },
+    {
+        "RequirementID": 3,
+        "RatingID": 2,
+        "RequirementMet": false
+    },
+    {
+        "RequirementID": 1,
+        "RatingID": 3,
+        "RequirementMet": false
+    },
+    {
+        "RequirementID": 2,
+        "RatingID": 3,
+        "RequirementMet": false
+    },
+    {
+        "RequirementID": 3,
+        "RatingID": 3,
+        "RequirementMet": false
+    }
+]

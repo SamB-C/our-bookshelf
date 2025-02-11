@@ -1,0 +1,79 @@
+[
+    {
+        "ExchangeID": 1,
+        "LenderID": 1,
+        "BorrowerID": 4,
+        "BookID": 12,
+        "AgreedByLender": false,
+        "AgreedByBorrower": true,
+        "LendingDate": "2030-01-01",
+        "ReturnDate": "2030-01-02",
+        "Status": "Pending"
+    },
+    {
+        "ExchangeID": 2,
+        "LenderID": 1,
+        "BorrowerID": 4,
+        "BookID": 12,
+        "AgreedByLender": true,
+        "AgreedByBorrower": true,
+        "LendingDate": "1000-01-01",
+        "ReturnDate": "9000-01-01",
+        "Status": "Current"
+    },
+    {
+        "ExchangeID": 3,
+        "LenderID": 1,
+        "BorrowerID": 4,
+        "BookID": 12,
+        "AgreedByLender": true,
+        "AgreedByBorrower": true,
+        "LendingDate": "1000-01-01",
+        "ReturnDate": "1000-01-02",
+        "Status": "Complete"
+    },
+    {
+        "ExchangeID": 4,
+        "LenderID": 1,
+        "BorrowerID": 4,
+        "BookID": 12,
+        "AgreedByLender": true,
+        "AgreedByBorrower": true,
+        "LendingDate": "1000-01-01",
+        "ReturnDate": "1000-01-02",
+        "Status": "Complete"
+    },
+    {
+        "ExchangeID": 5,
+        "LenderID": 4,
+        "BorrowerID": 2,
+        "BookID": 12,
+        "AgreedByLender": true,
+        "AgreedByBorrower": true,
+        "LendingDate": "1000-01-01",
+        "ReturnDate": "1000-01-02",
+        "Status": "Complete"
+    },
+    {
+        "ExchangeID": 6,
+        "LenderID": 4,
+        "BorrowerID": 3,
+        "BookID": 12,
+        "AgreedByLender": true,
+        "AgreedByBorrower": true,
+        "LendingDate": "1000-01-01",
+        "ReturnDate": "1000-01-02",
+        "Status": "Complete"
+    },
+    {
+        "ExchangeID": 7,
+        "LenderID": 1,
+        "BorrowerID": 3,
+        "BookID": 2,
+        "AgreedByLender": true,
+        "AgreedByBorrower": false,
+        "LendingDate": "2030-01-01",
+        "ReturnDate": "2030-01-02",
+        "Status": "Pending"
+    }
+]

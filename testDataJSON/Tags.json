@@ -1,0 +1,14 @@
+[
+    {
+        "TagId": 1,
+        "Tag": "Tag 1"
+    },
+    {
+        "TagId": 2,
+        "Tag": "Old"
+    },
+    {
+        "TagId": 3,
+        "Tag": "Paperback"
+    }
+]

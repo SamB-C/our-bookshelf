@@ -1,0 +1,42 @@
+[
+    {
+        "UserID": 1,
+        "Username": "Alice",
+        "Email": "a@a.com",
+        "HashedPassword": "f18c58bcae89b71f1d209b851bfc2cafe32f98e95ae68eef31ba93414de3f631",
+        "Salt": "1111",
+        "LastLogin": "1000-01-01",
+        "AcknowledgedDisclaimer": true,
+        "Location": "Antartica"
+    },
+    {
+        "UserID": 2,
+        "Username": "Bob",
+        "Email": "b@b.com",
+        "HashedPassword": "45c8acd51cefce8921b146b4f7e4077e34e88e41fe201867dbb5834fab9bee83",
+        "Salt": "2222",
+        "LastLogin": "2000-02-02",
+        "AcknowledgedDisclaimer": true,
+        "Location": "Antartica"
+    },
+    {
+        "UserID": 3,
+        "Username": "Charlie",
+        "Email": "c@c.com",
+        "HashedPassword": "d12bd36158b3f52ab48885d4c699077dc5f4139ca2c4518222aeb438612f83ee",
+        "Salt": "3333",
+        "LastLogin": "1500-03-03",
+        "AcknowledgedDisclaimer": true,
+        "Location": "Artic"
+    },
+    {
+        "UserID": 4,
+        "Username": "Doug",
+        "Email": "d@d.com",
+        "HashedPassword": "c6a589c83d4d63da348899ae1b5a644fea85ddb0c2292d937b665eb758d5e7e4",
+        "Salt": "4444",
+        "LastLogin": "1500-04-04",
+        "AcknowledgedDisclaimer": true,
+        "Location": "Antartica"
+    }
+]
