@@ -1,0 +1,119 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Books {
+  BookID       Int            @id @default(autoincrement())
+  Title        String
+  Author       String
+  BooksInGroup BooksInGroup[]
+  Exchanges    Exchanges[]
+  TagsInBook   TagsInBook[]
+}
+
+model BooksInGroup {
+  BookID  Int
+  GroupID Int
+  Groups  Groups @relation(fields: [GroupID], references: [GroupID], onDelete: Cascade, onUpdate: Restrict)
+  Books   Books  @relation(fields: [BookID], references: [BookID], onDelete: Cascade, onUpdate: Restrict)
+
+  @@id([BookID, GroupID])
+}
+
+model Exchanges {
+  ExchangeID                        Int                      @id @default(autoincrement())
+  LenderID                          Int
+  BorrowerID                        Int
+  BookID                            Int
+  AgreedByLender                    Boolean
+  AgreedByBorrower                  Boolean
+  LendingDate                       DateTime
+  ReturnDate                        DateTime
+  Status                            String
+  Books                             Books                    @relation(fields: [BookID], references: [BookID], onDelete: Cascade, onUpdate: Restrict)
+  Users_Exchanges_BorrowerIDToUsers Users                    @relation("Exchanges_BorrowerIDToUsers", fields: [BorrowerID], references: [UserID], onDelete: Cascade, onUpdate: Restrict)
+  Users_Exchanges_LenderIDToUsers   Users                    @relation("Exchanges_LenderIDToUsers", fields: [LenderID], references: [UserID], onDelete: Cascade, onUpdate: Restrict)
+  Ratings                           Ratings[]
+  RequirementsInExchange            RequirementsInExchange[]
+}
+
+model Groups {
+  GroupID      Int            @id @default(autoincrement())
+  UserID       Int
+  Name         String
+  BooksInGroup BooksInGroup[]
+  Users        Users          @relation(fields: [UserID], references: [UserID], onDelete: Cascade, onUpdate: Restrict)
+}
+
+model Ratings {
+  RatingID        Int               @id @default(autoincrement())
+  AccountID       Int
+  UserRole        String
+  ExchangeID      Int
+  StarRating      Int
+  Comment         String
+  StartDateMet    Boolean
+  EndDateMet      Boolean
+  Exchanges       Exchanges         @relation(fields: [ExchangeID], references: [ExchangeID], onDelete: Cascade, onUpdate: Restrict)
+  Users           Users             @relation(fields: [AccountID], references: [UserID], onDelete: Cascade, onUpdate: Restrict)
+  RequirementsMet RequirementsMet[]
+}
+
+model RequirementsInExchange {
+  RequirementID Int
+  ExchangeID    Int
+  Exchanges     Exchanges @relation(fields: [ExchangeID], references: [ExchangeID], onDelete: Cascade, onUpdate: Restrict)
+
+  @@id([RequirementID, ExchangeID])
+}
+
+model RequirementsMet {
+  RequirementID        Int
+  RatingID             Int
+  RequirementMet       Boolean
+  Ratings              Ratings              @relation(fields: [RatingID], references: [RatingID], onDelete: Cascade, onUpdate: Restrict)
+  SpecificRequirements SpecificRequirements @relation(fields: [RequirementID], references: [RequirementID], onDelete: Cascade, onUpdate: Restrict)
+
+  @@id([RequirementID, RatingID])
+}
+
+model SpecificRequirements {
+  RequirementID   Int               @id @default(autoincrement())
+  Requirement     String
+  RequirementsMet RequirementsMet[]
+}
+
+model Tags {
+  TagId      Int          @id @default(autoincrement())
+  Tag        String
+  TagsInBook TagsInBook[]
+}
+
+model TagsInBook {
+  TagID  Int
+  BookID Int
+  Books  Books @relation(fields: [BookID], references: [BookID], onDelete: Cascade, onUpdate: Restrict)
+  Tags   Tags  @relation(fields: [TagID], references: [TagId], onDelete: Cascade, onUpdate: Restrict)
+
+  @@id([TagID, BookID])
+}
+
+model Users {
+  UserID                                Int         @id @default(autoincrement())
+  Username                              String
+  Email                                 String
+  HashedPassword                        String
+  Salt                                  String
+  LastLogin                             DateTime
+  AcknowledgedDisclaimer                Boolean     @default(false)
+  Location                              String
+  Exchanges_Exchanges_BorrowerIDToUsers Exchanges[] @relation("Exchanges_BorrowerIDToUsers")
+  Exchanges_Exchanges_LenderIDToUsers   Exchanges[] @relation("Exchanges_LenderIDToUsers")
+  Groups                                Groups[]
+  Ratings                               Ratings[]
+}
