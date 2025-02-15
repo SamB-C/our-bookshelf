@@ -25,7 +25,7 @@ const convertDate = (date: string) => {
 /**
  * Enum for the names of entities in the database.
  */
-enum Entities {
+export enum Entities {
     Users = "Users",
     Groups = "Groups",
     Books = "Books",

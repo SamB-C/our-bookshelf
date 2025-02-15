@@ -1,6 +1,6 @@
 // Define book type
 export interface BookType {
-    bookId: number,
+    bookID: number,
     title: string,
     author: string,
     tags: Array<string>,
