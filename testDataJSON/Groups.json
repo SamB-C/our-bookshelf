@@ -2,12 +2,12 @@
     {
         "GroupID": 1,
         "UserID": 1,
-        "Name": "My Library"
+        "Name": "My Books"
     },
     {
         "GroupID": 2,
         "UserID": 2,
-        "Name": "My Library"
+        "Name": "My Books"
     },
     {
         "GroupID": 3,
@@ -32,6 +32,6 @@
     {
         "GroupID": 7,
         "UserID": 4,
-        "Name": "My Library"
+        "Name": "My Books"
     }
 ]
