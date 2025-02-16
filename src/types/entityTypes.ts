@@ -1,3 +1,5 @@
+import { Status, UserRole } from "@/src/types/enums";
+
 interface Users {
     UserID: number;
     Username: string;
@@ -36,12 +38,6 @@ interface TagsInBook {
     BookID: number
 }
 
-enum Status {
-    Pending = "Pending",
-    Current = "Current",
-    Complete = "Complete"
-}
-
 interface Exchanges {
     ExchangeID: number,
     LenderID: number,
@@ -64,15 +60,10 @@ interface RequirementsInExchange {
     ExchangeID:number
 }
 
-enum UserRole {
-    Lending = "Lending",
-    Borrowing = "Borrowing"
-}
-
 interface Ratings {
     RatingID: number,
     AccountID: number,
-    UserRole: UserRole,
+    UserRole: string,
     ExchangeID: number,
     StarRating: number,
     Comment: string,
