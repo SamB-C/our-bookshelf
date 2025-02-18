@@ -9,7 +9,7 @@ export interface BookType {
 
 // Define Exchange type
 export interface ExchangeType {
-    state: "pending" | "current" | "complete",
+    state: string,
     exchangeId: number,
     book: BookType,
     users: {
@@ -20,7 +20,7 @@ export interface ExchangeType {
         lender: boolean,
         borrower: boolean
     },
-    requirements: RequirementType[],
+    requirements: Array<RequirementType>,
     startDate: string,
     endDate: string
 }

@@ -19,10 +19,10 @@ interface FixedExchangeDetailsDisplayProps {
 
 // Exchange to display while loading
 const LOADING_EXCHANGE: ExchangeType = {
-    state: 'pending',
+    state: 'Pending',
     exchangeId: 0,
     book: {
-        bookId: 0,
+        bookID: 0,
         title: 'Loading...',
         author: '',
         tags: ['...', '...', '...'],

@@ -66,7 +66,7 @@ interface ExchangesProps {
     deleteExchange: (exchangeId: number, user: string) => void;
 }
 
-interface ExchangesType {
+export interface ExchangesType {
     'pending': ExchangeType[];
     'current': ExchangeType[];
     'complete': ExchangeType[];

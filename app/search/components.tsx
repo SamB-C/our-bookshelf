@@ -6,7 +6,8 @@ import React from "react";
 
 // Define Search's props
 interface SearchProps {
-    getSearchResults: (title: string, tags: string[]) => BookType[];
+    user: string,
+    getSearchResults: (user: string, title: string, tags: string[]) => BookType[];
 }
 
 
@@ -17,7 +18,7 @@ interface SearchProps {
  * @param getSearchResults The function to get the search results
  * @returns The search component
  */
-export const Search: React.FC<SearchProps> = ({ getSearchResults }) => {
+export const Search: React.FC<SearchProps> = ({ user, getSearchResults }) => {
     // Define the state for the inputs and current tags
     const [title, setTitle] = React.useState('');
     const [tagInput, setTagInput] = React.useState('');
@@ -48,7 +49,7 @@ export const Search: React.FC<SearchProps> = ({ getSearchResults }) => {
         // Prevent the default form submission (refreshing the page)
         e.preventDefault();
         // Get and set the search results
-        const searchResult = getSearchResults(title, tags);
+        const searchResult = getSearchResults(user, title, tags);
         setSearchResults(searchResult);
         setSearchCalled(true);
     };

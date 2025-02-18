@@ -65,14 +65,12 @@ export const StarRating: React.FC<StarRatingProps> = ({
 
 
 // Define types for RecentRating's props
-interface RecentRatingObject {
+export interface RecentRatingObject {
     starRating: number,
-    specificRequirements: [
-        {
-            requirement: string,
-            met: boolean
-        }
-    ],
+    specificRequirements: Array<{
+        requirement: string,
+        met: boolean
+    }>,
     comment: string
 }
 interface RecentRatingProps {
@@ -172,7 +170,7 @@ export const OverallRating: React.FC<OverallRatingProps> = ({ overallRating }) =
 };
 
 // Define types for RecentRating's props
-interface IndividualRatingDisplayProps {
+export interface IndividualRatingDisplayProps {
     role: "Borrowing" | "Lending",
     ratings: {
         overallRating: number,
@@ -291,21 +289,19 @@ export const CurrentExchangeLink: React.FC<CurrentExchangeLinkProps> = ({ user, 
 
 // Define types for LocationDisplay's props
 interface LocationDisplayProps {
-    user: string,
-    otherUser: string
-    getLocation: (user: string, otherUser: string) => string
+    userToGetLocation: string
+    getLocation: (userToGetLocation: string) => string
 };
 
 /**
  * Displays the location of a user.
- * @param user Logged in user
- * @param otherUser The user to view the location of
+ * @param userToGetLocation The user to view the location of
  * @param getLocation The function to get the location of the user
  * @returns A react component displaying the location of a user
  */
-export const LocationDisplay: React.FC<LocationDisplayProps> = ({ user, otherUser, getLocation }) => {
+export const LocationDisplay: React.FC<LocationDisplayProps> = ({ userToGetLocation, getLocation }) => {
     // Get the location to dispaly
-    const location  = getLocation(user, otherUser);
+    const location  = getLocation(userToGetLocation);
 
     return (
         <div id="LocationDisplay" data-testid="location-display">
@@ -363,9 +359,9 @@ export const AccountPageBooksDisplay: React.FC<AccountPageBooksDisplayProps> = (
     const generateMainContent = () => {
         return books.map(book => {
             return (
-                <div key={`AccountPageBook${book.bookId}`} className="AccountPageBook">
+                <div key={`AccountPageBook${book.bookID}`} className="AccountPageBook">
                     <Book book={book} />
-                    <CreateExchangeLink user={user} otherUser={otherUser} bookId={book.bookId} />
+                    <CreateExchangeLink user={user} otherUser={otherUser} bookId={book.bookID} />
                 </div>
             )
         });

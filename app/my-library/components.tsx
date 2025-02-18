@@ -53,7 +53,7 @@ export const ManageBook: React.FC<ManageBookProps> = ({
         const groupName = group.name;
         // Check first if book is in the "My Books" group - this group should not be displayed in the MultiSelect
         if (groupName !== "My Books") {
-            options[groupName] = group.books.includes(book.bookId);
+            options[groupName] = group.books.includes(book.bookID);
         }
     })
 
@@ -80,14 +80,14 @@ export const ManageBook: React.FC<ManageBookProps> = ({
 interface ManageBooksListProps {
     books: Array<BookType>;
     groups: GroupsType;
-    removeContent: (bookId: number) => void;
+    removeContent: (bookID: number) => void;
     setGroups: (
         selectedOptions: selectedOptionsType,
-        bookId: number,
+        bookID: number,
         user: string
     ) => void;
     deleteRequest: (
-        bookId: number,
+        bookID: number,
         user: string
     ) => void;
     user: string;
@@ -95,7 +95,7 @@ interface ManageBooksListProps {
 
 /**
  * Displays a list of ManageBook components for each book passed in. Defines the setGroups and 
- * deleteRequest functions for each ManageBook, passing in the bookId and user.
+ * deleteRequest functions for each ManageBook, passing in the bookID and user.
  * @param books - The books to be displayed.
  * @param groups - The groups that exist in the user's library.
  * @param removeContent - Function to remove the book from the DOM.
@@ -120,9 +120,9 @@ export const ManageBooksList: React.FC<ManageBooksListProps> = ({
                 <ManageBook 
                     book={book}
                     groups={groups}
-                    removeContent={() => removeContent(book.bookId)}
-                    setGroups={selectedOptions => setGroups(selectedOptions, book.bookId, user)}
-                    deleteRequest={() => deleteRequest(book.bookId, user)}
+                    removeContent={() => removeContent(book.bookID)}
+                    setGroups={selectedOptions => setGroups(selectedOptions, book.bookID, user)}
+                    deleteRequest={() => deleteRequest(book.bookID, user)}
                 />
             </div>
         )
@@ -145,12 +145,12 @@ interface ManageGroupsProps {
     },
     deleteGroup: Function,
     deleteBook: (
-        bookId: number,
+        bookID: number,
         user: string
     ) => void,
     setGroups: (
         selectedOptions: selectedOptionsType,
-        bookId: number,
+        bookID: number,
         user: string
     ) => void
 };
@@ -202,27 +202,27 @@ export const ManageGroups: React.FC<ManageGroupsProps> = ({
 
 
     // Get the Ids of the books in the current group
-    const bookIds = groups.map(group => {
+    const bookIDs = groups.map(group => {
         if (group.name === currentGroup) {
             return group.books;
         }
     })[0];
 
     // Get all books to be displayed
-    const booksInGroup = books.filter(book => bookIds?.includes(book.bookId));
+    const booksInGroup = books.filter(book => bookIDs?.includes(book.bookID));
 
     /**
      * Removes a book from the component's state
-     * @param bookId Book to delete
+     * @param bookID Book to delete
      */
-    const removeContent = (bookId: number) => {
+    const removeContent = (bookID: number) => {
         // Remove from list of books
-        setBooks(books.filter(book => book.bookId !== bookId));
+        setBooks(books.filter(book => book.bookID !== bookID));
         // Remove from list of books in each group
         setGroupsState(groups.map(group => {
             return {
                 ...group,
-                books: group.books.filter(id => id !== bookId)
+                books: group.books.filter(id => id !== bookID)
             }
         }));
     };
@@ -231,8 +231,8 @@ export const ManageGroups: React.FC<ManageGroupsProps> = ({
      * Sends a request to delete a group
      * @param groupName group to delete
      */
-    const deleteRequest = (bookId: number, user: string) => {
-        deleteBook(bookId, user);
+    const deleteRequest = (bookID: number, user: string) => {
+        deleteBook(bookID, user);
     };
 
     /**
@@ -247,28 +247,28 @@ export const ManageGroups: React.FC<ManageGroupsProps> = ({
     /**
      * Adds or removes a book from groups in state, then sends a request to the server to update groups
      * @param selectedOptions An object with groups as keys and whether the book is in the group as values
-     * @param bookId The book to add or remove from groups
+     * @param bookID The book to add or remove from groups
      * @param user The logged in user's username
      */
-    const setGroupsHandler = (selectedOptions: selectedOptionsType, bookId: number, user: string) => {
+    const setGroupsHandler = (selectedOptions: selectedOptionsType, bookID: number, user: string) => {
         // Update the groups' state
         setGroupsState(groups.map(group => {
             // If the group is selected, and the book is not already in the group, add the book to the group
-            if (selectedOptions[group.name] && !group.books.includes(bookId)) {
+            if (selectedOptions[group.name] && !group.books.includes(bookID)) {
                 return {
                     ...group,
-                    books: [...group.books, bookId]
+                    books: [...group.books, bookID]
                 }
             } else {
                 // If the group is not selected, remove the book from the group
                 return {
                     ...group,
-                    books: group.books.filter(id => id !== bookId)
+                    books: group.books.filter(id => id !== bookID)
                 }
             }
         }))
         // Send request to server to update groups
-        setGroups(selectedOptions, bookId, user);
+        setGroups(selectedOptions, bookID, user);
     }
 
     return (
