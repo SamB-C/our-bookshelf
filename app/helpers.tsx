@@ -87,3 +87,11 @@ export const convertToExchangeType: convertToExchangeTypeType = async (exchanges
     }
     return converted;
 }
+
+export const checkEmail = (email: string) => {
+    if (!email.match(/^[\w\.-]+@[a-zA-Z\d\.-]+\.[a-zA-Z]{2,}$/)) {
+        return 'Invalid email';
+    } else {
+        return true
+    }
+}

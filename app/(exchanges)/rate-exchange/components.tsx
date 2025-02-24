@@ -10,7 +10,7 @@ interface RequirementMet {
 };
 
 // Define type for Rating object
-interface RatingType {
+export interface RatingType {
     overallRating: number,
     startDateMet: boolean,
     endDateMet: boolean,

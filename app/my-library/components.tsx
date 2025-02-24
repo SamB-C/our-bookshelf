@@ -13,7 +13,7 @@ export type GroupsType = Array<{
 }>
 
 // Define type for parameter of setGroups request function type
-interface selectedOptionsType {
+export interface selectedOptionsType {
     [option: string]: boolean
 }
 

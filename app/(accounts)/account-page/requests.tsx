@@ -1,5 +1,7 @@
 'use server';
+import CreateTransactions from "@/app/(transactions)/CreateTransactions";
 import ReadTransactions from "@/app/(transactions)/ReadTransactions";
+import { checkLogin } from "@/app/helpers";
 import { BookType } from "@/app/types";
 import DatabaseTypes from "@/src/types/entityTypes";
 import { IndividualRatingDisplayProps, RecentRatingObject } from "./components";
@@ -197,4 +199,81 @@ export const getBooks: getBooksType = async (user) => {
     });
     // Return list of books
     return bookObjects;
+}
+
+
+type createExchangeType = (
+    user: string,
+    otherUser: string,
+    bookId: number
+) => Promise<string | void>;
+
+/**
+ * Creates an exchange for the given book, and redirects the
+ * user to that page. If user not logged in, request fails.
+ * @param user Username of logged in user (borrower).
+ * @param otherUser Username of user who owns the book (lender).
+ * @param bookId Book the exchange is about.
+ * @returns void
+ */
+export const createExchange: createExchangeType = async (user, otherUser, bookId) => {
+    // Confirm user is correct type
+    if (typeof user !== 'string') {
+        // Type of user is incorrect
+        console.error(`Invalid type ${typeof user}. Should be string.`);
+        return 'Inavlid username'
+    }
+
+    //Confirm otherUser is correct type
+    if (typeof otherUser !== 'string') {
+        // Type of otherUser is incorrect
+        console.error(`Invalid type ${typeof otherUser}. Should be string.`);
+        return 'Inavlid username'
+    }
+
+    //Confirm bookId is correct type
+    if (typeof bookId !== 'number') {
+        // Type of bookId is incorrect
+        console.error(`Invalid type ${typeof bookId}. Should be string.`);
+        return 'Inavlid bookId'
+    }
+
+    // Get userId of both users
+    const userId = await ReadTransactions.getUserIdT(user);
+    const otherUserId = await ReadTransactions.getUserIdT(otherUser);
+    // Return error message if either user doens't exist
+    if (typeof userId === 'string') {
+        return userId
+    } else if (typeof otherUserId === 'string') {
+        return otherUserId
+    }
+
+    checkLogin(userId);
+
+    // Check if book exists
+    const book = await ReadTransactions.getBooksFromIdsT([bookId]);
+    if (book.length === 0) {
+        // Book doesn't exist
+        return "Book doesn't exist"
+    }
+
+    const userBooks = await getBooks(otherUser);
+    if (typeof userBooks === 'string') {
+        return userBooks
+    }
+    const userOwnsBook = userBooks.filter(book => {
+        return book.bookID === bookId
+    }).length !== 0;
+    if (!userOwnsBook) {
+        return `User ${otherUser} doesn't own book with ID ${bookId}`
+    }
+
+
+    const newExchange = await CreateTransactions.createNewExchangeT(
+        userId,
+        otherUserId,
+        bookId
+    )
+
+    // Redirect user to create new exchange page using exchange id.
 }

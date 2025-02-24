@@ -158,7 +158,7 @@ export const ChangeLocation: React.FC<ChangeLocationProps> = ({ user, changeLoca
 // Define the type for ChangePassword's Props
 interface ChangePasswordProps {
     user: string;
-    changePassword: (username: string, oldPassword: string, newPassword: string, salt: string) => string;
+    changePassword: (username: string, oldHashedPassword: string, newHashedPassword: string, salt: string) => string;
 };
 
 /**
@@ -227,7 +227,7 @@ export const ChangePassword: React.FC<ChangePasswordProps> = ({ user, changePass
             <h6>Confirm New Password:</h6>
             <input type="password" placeholder="Confirm new password" onChange={e => setConfirmPassword(e.target.value)}/>
             <p id="message">{message}</p>
-            <button type="submit" data-testid="submit-button-change-password" disabled={disabled}>Submit</button>
+            <button type="submit" data-testid="submit-button-change-password" disabled={disabled} onClick={handleSubmit}>Submit</button>
         </div>
     )
 };

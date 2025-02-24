@@ -315,13 +315,30 @@ export const LocationDisplay: React.FC<LocationDisplayProps> = ({ userToGetLocat
 interface CreateExchangeLinkProps {
     user: string,
     otherUser: string,
-    bookId: number
+    bookId: number,
+    createExchange: (
+        user: string,
+        otherUser: string,
+        bookId: number
+    ) => void;
 };
 
-export const CreateExchangeLink: React.FC<CreateExchangeLinkProps> = ({user, otherUser, bookId}) => {
+/**
+ * Component that creates a new exchange
+ * @param param0 
+ * @returns 
+ */
+export const CreateExchangeLink: React.FC<CreateExchangeLinkProps> = ({
+    user,
+    otherUser,
+    bookId,
+    createExchange
+}) => {
     return (
         <div id="CreateExchangeLink" data-testid="create-exchange-link">
-            <Link href="/">Create Exchange</Link>
+            <button onClick={e => createExchange(user, otherUser, bookId)}>
+                Create Exchange
+            </button>
         </div>
     )
 };
@@ -335,6 +352,11 @@ interface AccountPageBooksDisplayProps {
     user: string,
     otherUser: string,
     getBooks: (otherUser: string) => Array<BookType>
+    createExchange: (
+        user: string,
+        otherUser: string,
+        bookId: number
+    ) => void
 };
 
 /**
@@ -345,7 +367,7 @@ interface AccountPageBooksDisplayProps {
  * @param getBooks The function to get the books of the other user
  * @returns A react component displaying the books of the other user, and links to create exchanges on them
  */
-export const AccountPageBooksDisplay: React.FC<AccountPageBooksDisplayProps> = ({ user, otherUser, getBooks }) => {
+export const AccountPageBooksDisplay: React.FC<AccountPageBooksDisplayProps> = ({ user, otherUser, getBooks, createExchange }) => {
     // Content to display if there are no books.
     let noBooksText = <p>No books to display</p>
     
@@ -361,7 +383,7 @@ export const AccountPageBooksDisplay: React.FC<AccountPageBooksDisplayProps> = (
             return (
                 <div key={`AccountPageBook${book.bookID}`} className="AccountPageBook">
                     <Book book={book} />
-                    <CreateExchangeLink user={user} otherUser={otherUser} bookId={book.bookID} />
+                    <CreateExchangeLink user={user} otherUser={otherUser} bookId={book.bookID} createExchange={createExchange}/>
                 </div>
             )
         });

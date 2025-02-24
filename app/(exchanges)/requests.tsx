@@ -8,30 +8,21 @@ import { ExchangeType } from "@/app/types";
 
 type getExchangeType = (
     username: string,
-    otherUser: string,
     exchangeId: number
 ) => Promise<ExchangeType | string>
 
 /**
  * Gets an exchange as an exchange type.
  * @param username First user in exchange's username.
- * @param otherUser Second user in exchange's username.
  * @param exchangeId ID of exchange.
  * @returns A promise of an exchange type or an error message.
  */
-export const getExchange: getExchangeType = async (username, otherUser, exchangeId) => {
+export const getExchange: getExchangeType = async (username, exchangeId) => {
     //Confirm username is correct type
     if (typeof username !== 'string') {
         // Type of username is incorrect
         console.error(`Invalid type ${typeof username}. Should be string.`);
         return 'Inavlid username'
-    }
-
-    //Confirm otherUser username is correct type
-    if (typeof otherUser !== 'string') {
-        // Type of username is incorrect
-        console.error(`Invalid type ${typeof otherUser}. Should be string.`);
-        return 'Inavlid second username'
     }
 
     //Confirm exchangeId username is correct type
@@ -48,17 +39,10 @@ export const getExchange: getExchangeType = async (username, otherUser, exchange
         return userId
     }
 
-    // Get other user id
-    const otherUserId = await ReadTransactions.getUserIdT(otherUser);
-    if (typeof otherUserId === 'string') {
-        // userId contains error message
-        return otherUserId
-    }
-
     // Check if user is logged in
     checkLogin(userId)
 
-    const exchange = await ReadTransactions.getExchangeT(userId, otherUserId, exchangeId);
+    const exchange = await ReadTransactions.getExchangeT(exchangeId);
     if (exchange === null) {
         return "Exchange doesn't exist";
     }

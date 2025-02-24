@@ -51,6 +51,23 @@ const getUserSaltT: getUserSaltTType = async (username: string) => {
     return salt.Salt
 };
 
+/**
+ * Gets the hashed password of a user.
+ * @param userId ID of user to get hashed password for.
+ * @returns The hashed password.
+ */
+const getUserPasswordT = async (userId: number) => {
+    const password = await prisma.users.findUniqueOrThrow({
+        select: {
+            HashedPassword: true
+        },
+        where: {
+            UserID: userId
+        }
+    })
+    return password.HashedPassword
+}
+
 
 /**
  * Gets the id associated with a username.
@@ -350,30 +367,15 @@ const getExchangesT = async (userId: number, status: string) => {
 }
 
 /**
- * Gets the first exchange meeting the criteria.
- * If there is none, returns null
- * @param user1 One of the users in the exchange.
- * @param user2 The other user in the exchange.
+ * Gets the first exchange with a matching exchange ID
  * @param exchangeId The ID of the exchange.
  * @returns The given exchange or null if it doesn't exist.
  */
 const getExchangeT = async (
-    user1: number, 
-    user2: number, 
     exchangeId: number
 ) => {
     const exchange = await prisma.exchanges.findFirst({
         where: {
-            OR: [
-                {
-                    LenderID: user1,
-                    BorrowerID: user2
-                },
-                {
-                    LenderID: user2,
-                    BorrowerID: user1
-                }
-            ],
             ExchangeID: exchangeId
         }
     });
@@ -453,6 +455,7 @@ const getRequirementsMetT = async (ratingId: number) => {
 const ReadTransactions = {
     getUsernameT,
     getUserSaltT,
+    getUserPasswordT,
     getUserIdT,
     getUserLocationT,
     getUserGroupsT,
