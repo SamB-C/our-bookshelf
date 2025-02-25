@@ -3,6 +3,7 @@
 // Create components for login page
 
 // Imports
+import { getUserSaltT, loginAttemptType } from "@/app/(accounts)/login/requests";
 import Link from "next/link";
 import React, { useState } from "react";
 
@@ -55,10 +56,25 @@ export const Login: React.FC<LoginProps> = ({ submissionRequest, getSaltRequest 
         // Prevent the default form submission
         event.preventDefault();
 
-        // IMPLEMENT HASHING WHEN SERVER IS READY
+        // Get user's salt
+        const salt = await getSaltRequest(username);
+        
+        // Hash password
+        const hashedPasswordBytes = await crypto.subtle.digest(
+            'SHA-256', 
+            new TextEncoder().encode(salt + password)
+        );
+
+        // Convert to hex
+        const hexes = []
+        const view = new DataView(hashedPasswordBytes);
+        for (let i = 0; i < view.byteLength; i += 4) {
+            hexes.push(('00000000' + view.getUint32(i).toString(16)).slice(-8))
+        }
+        const hashedPassword = hexes.join('');
 
         // Make login request
-        const loginAttemptResult = await submissionRequest(username, password);
+        const loginAttemptResult = await submissionRequest(username, hashedPassword);
         // If login is successful, server will redirect user to home page
         // If not, component renders error message
         if (loginAttemptResult !== "Login Successful") {
