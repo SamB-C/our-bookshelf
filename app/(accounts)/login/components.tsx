@@ -8,8 +8,8 @@ import React, { useState } from "react";
 
 // Define types for Login's props
 type LoginProps = {
-    submissionRequest: (username: String, password: String) => Promise<String>, 
-    getSaltRequest: () => Promise<String> 
+    submissionRequest: loginAttemptType, 
+    getSaltRequest: getUserSaltT
 };
 
 
@@ -26,9 +26,9 @@ type LoginProps = {
  */
 export const Login: React.FC<LoginProps> = ({ submissionRequest, getSaltRequest })  => {
     // Set state for username, password, and error message
-    const [username, setUsername] = useState<String>("");
-    const [password, setPassword] = useState<String>("");
-    const [errorMessage, setErrorMessage] = useState<String>("");
+    const [username, setUsername] = useState<string>("");
+    const [password, setPassword] = useState<string>("");
+    const [errorMessage, setErrorMessage] = useState<string>("");
 
     /**
      * Handles a change to the username input field by updating the username state
@@ -72,7 +72,7 @@ export const Login: React.FC<LoginProps> = ({ submissionRequest, getSaltRequest 
             <h2>Username</h2>
             <input type="text" name="Username" placeholder="Enter Username" onChange={handleUsernameChange}/>
             <h2>Password</h2>
-            <input type="password" name="Password" placeholder="Enter Password" onChange={handlePasswordChange}/>
+            <input style={{display: "block"}} type="password" name="Password" placeholder="Enter Password" onChange={handlePasswordChange}/>
             <button type="submit" id="submit_login"  disabled={!(username && password)} onMouseUp={handleSubmit}>Log in</button>
             <p>{errorMessage}</p>
             <Link href="/create-new-user">Create New User</Link>

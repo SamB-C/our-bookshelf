@@ -1,0 +1,24 @@
+.grid {
+    display: grid;
+    grid-template-columns: 5fr 1fr;
+    grid-template-rows: 1fr 5fr;
+    height: 70vh;
+    width: 100vw;
+    grid-template-areas: 
+        "ignore logo"
+        "login login"
+}
+
+.logo {
+    grid-area: logo;
+}
+
+.login {
+    grid-area: login;
+    display: grid;
+    place-content: center;
+}
+
+.content {
+    text-align: center;
+}

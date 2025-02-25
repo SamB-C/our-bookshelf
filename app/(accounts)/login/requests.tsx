@@ -4,6 +4,11 @@ import ReadTransactions from '@/app/(transactions)/ReadTransactions';
 import UpdateTransactions from '@/app/(transactions)/UpdateTransactions';
 import { redirect } from 'next/navigation';
 
+export type loginAttemptType = (
+    username: string,
+    password: string
+) => Promise<string>;
+
 /**
  * Compares the hashed password with the hashed password stored in the database.
  * If successful, the user is redirected to the home page.
@@ -11,7 +16,7 @@ import { redirect } from 'next/navigation';
  * @param password - The hashed password being used to attempt to log in
  * @returns - That userame or password is indirect.
  */
-export const loginAttempt = async (username: string, password: string) => {
+export const loginAttempt: loginAttemptType = async (username, password) => {
     if (typeof username !== 'string') {
         // Type of username is incorrect
         console.error(`Invalid type ${typeof username}. Should be string.`);
@@ -45,13 +50,17 @@ export const loginAttempt = async (username: string, password: string) => {
 };
 
 
+export type getUserSaltT = (
+    username: string
+) => Promise<string>
+
 /**
  * Gets the salt of a user. If username is of invalid type, or username doesn't exist,
  * appropriate error message is thrown.
  * @param username - Username of user to get salt for.
  * @returns Salt | "Username doesn't exist" | "Inavlid username".
  */
-export const getUserSalt = async (username: string) => {
+export const getUserSalt: getUserSaltT = async (username) => {
     if (typeof username !== 'string') {
         // Type of username is incorrect
         console.error(`Invalid type ${typeof username}. Should be string.`);

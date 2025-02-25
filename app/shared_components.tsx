@@ -3,6 +3,7 @@
 // Components that are shared across the app
 
 // Imports
+import Image from "next/image";
 import Link from "next/link";
 import React, { useRef, useState } from "react";
 
@@ -14,11 +15,16 @@ import { BookType, ExchangeType } from "./types";
  * Clicking on the logo will redirect the user to the home page.
  * @returns Logo component
  */
-export const Logo: React.FC = () => {
+export const Logo: React.FC<{width: number, height: number}> = ({width, height}) => {
     return (
         <div id="Logo">
             <Link href="/">
-                <img src="/logo-color.svg" alt="Logo" />
+                <Image 
+                    src="/logo-color.svg"
+                    alt="Logo"
+                    width={width}
+                    height={height}
+                />
             </Link>
         </div>
     )
@@ -32,7 +38,7 @@ export const Logo: React.FC = () => {
 export const Navbar: React.FC = () => {
     return (
         <div id="Navbar">
-            <Logo />
+            <Logo width={20} height={20}/>
             <Link href="/">My Transactions</Link>
             <Link href="/my-library">My Library</Link>
             <Link href="/recommendations">Recommendations</Link>
