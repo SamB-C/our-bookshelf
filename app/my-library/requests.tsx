@@ -203,6 +203,14 @@ export const createGroup: createGroupType = async (
 
     checkLogin(userId);
 
+    // Prevent duplicate group names for a user
+    const myGroups = (await ReadTransactions.getGroupsT(userId))
+        .map(group => group.Name);
+
+    if (myGroups.includes(groupName)) {
+        return "Group with this name already exists."
+    }
+
     await CreateTransactions.createGroupT(userId, groupName);
 
     return 'Created Successfully'
