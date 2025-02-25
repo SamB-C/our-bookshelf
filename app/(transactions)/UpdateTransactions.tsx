@@ -1,4 +1,3 @@
-'use server'
 
 import { NewUserData } from "@/app/(accounts)/account-details/requests";
 import { prisma } from "@/src/lib/prisma";

@@ -1,4 +1,3 @@
-'use server';
 import { TransactionErrors } from "@/app/(transactions)/Enums";
 import { prisma } from "@/src/lib/prisma";
 import { BookType } from "../types";

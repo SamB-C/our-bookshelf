@@ -1,4 +1,3 @@
-'use server'
 
 import { prisma } from "@/src/lib/prisma";
 import { RatingType } from "../(exchanges)/rate-exchange/components";
