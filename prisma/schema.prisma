@@ -52,15 +52,15 @@ model Groups {
 
 model Ratings {
   RatingID        Int               @id @default(autoincrement())
-  AccountID       Int
+  AccountID       Int?
   UserRole        String
-  ExchangeID      Int
+  ExchangeID      Int?
   StarRating      Int
   Comment         String
   StartDateMet    Boolean
   EndDateMet      Boolean
-  Exchanges       Exchanges         @relation(fields: [ExchangeID], references: [ExchangeID], onDelete: Cascade, onUpdate: Restrict)
-  Users           Users             @relation(fields: [AccountID], references: [UserID], onDelete: Cascade, onUpdate: Restrict)
+  Exchanges       Exchanges?        @relation(fields: [ExchangeID], references: [ExchangeID], onDelete: SetNull, onUpdate: Restrict)
+  Users           Users?            @relation(fields: [AccountID], references: [UserID], onDelete: SetNull, onUpdate: Restrict)
   RequirementsMet RequirementsMet[]
 }
 
