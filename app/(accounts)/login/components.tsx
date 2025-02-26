@@ -13,9 +13,30 @@ type LoginProps = {
     getSaltRequest: getUserSaltT
 };
 
+/**
+ * Hash a password (with salt prepended) with SHA-256 and return the result.
+ * @param password Password to hash
+ * @param salt Salt to prepend
+ * @returns Hashed password
+ */
+export const hashPassword = async (password: string, salt: string) => {
+    // Hash password
+    const hashedPasswordBytes = await crypto.subtle.digest(
+        'SHA-256', 
+        new TextEncoder().encode(salt + password)
+    );
+
+    // Convert to hex
+    const hexes = []
+    const view = new DataView(hashedPasswordBytes);
+    for (let i = 0; i < view.byteLength; i += 4) {
+        hexes.push(('00000000' + view.getUint32(i).toString(16)).slice(-8))
+    }
+    return hexes.join('');
+}
+
 
 /**
- * Incomplete
  * Component user uses to login to the website. Component provides input fields for username and password.
  * Upon submission, the component will call the submissionRequest function to submit the login information.
  * If the login is successful, they will be redirected to the home page, otherwise an error message will be displayed.
@@ -60,18 +81,7 @@ export const Login: React.FC<LoginProps> = ({ submissionRequest, getSaltRequest 
         const salt = await getSaltRequest(username);
         
         // Hash password
-        const hashedPasswordBytes = await crypto.subtle.digest(
-            'SHA-256', 
-            new TextEncoder().encode(salt + password)
-        );
-
-        // Convert to hex
-        const hexes = []
-        const view = new DataView(hashedPasswordBytes);
-        for (let i = 0; i < view.byteLength; i += 4) {
-            hexes.push(('00000000' + view.getUint32(i).toString(16)).slice(-8))
-        }
-        const hashedPassword = hexes.join('');
+        const hashedPassword = await hashPassword(password, salt)
 
         // Make login request
         const loginAttemptResult = await submissionRequest(username, hashedPassword);
