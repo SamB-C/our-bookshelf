@@ -46,7 +46,7 @@ export const loginAttempt: loginAttemptType = async (username, password) => {
     const newLastLogin = (new Date()).toISOString();
     await UpdateTransactions.updateLastLoginT(userId, newLastLogin);
 
-    redirect('/');
+    redirect(`/${username}/current-exchanges`);
 };
 
 
