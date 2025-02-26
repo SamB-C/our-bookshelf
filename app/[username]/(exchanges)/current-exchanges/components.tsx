@@ -3,16 +3,16 @@
 import { Exchange } from "@/app/shared_components";
 import { ExchangeType } from "@/app/types";
 // Imports
+import { deletePendingExchangeType } from "@/app/[username]/(exchanges)/[exchangeID]/create-terms-of-exchange/requests";
+import { getExchangesType } from "@/app/[username]/(exchanges)/current-exchanges/requests";
+import { redirect } from "next/navigation";
 import React, { useEffect, useState } from "react";
 
 // Define ExchangeList's Props
 interface ExchangeListProps {
     exchanges: ExchangeType[];
     user: string;
-    deleteExchange: (
-        exchangeId: number,
-        user: string
-    ) => void;
+    deleteExchange: deletePendingExchangeType;
 };
 
 /**
@@ -34,7 +34,7 @@ export const ExchangeList: React.FC<ExchangeListProps> = ({
     // Define the content to render
     //      If there are exchanges to display, map over them and render them
     //      Otherwise, display the error message
-    const content = exchangeList.length > 0 ? exchangeList.map((exchangeToRender, index) => {
+    const content = exchanges.length > 0 ? exchanges.map((exchangeToRender, index) => {
         // Define the delete functions
         const deleteContentFunction = () => {
             // Remove the exchange from state
@@ -44,7 +44,7 @@ export const ExchangeList: React.FC<ExchangeListProps> = ({
         };
         const deleteExchangeFunction = () => {
             // Call the deleteExchange function with these arguments
-            deleteExchange(exchangeToRender.exchangeId, user);
+            deleteExchange(user, exchangeToRender.exchangeId);
         };
         return (<Exchange user={user} exchange={exchangeToRender}
                     deleteContent={deleteContentFunction}
@@ -62,8 +62,8 @@ export const ExchangeList: React.FC<ExchangeListProps> = ({
 // Define Exchanges' props
 interface ExchangesProps {
     user: string;
-    getExchanges: (user: string) => ExchangesType;
-    deleteExchange: (exchangeId: number, user: string) => void;
+    getExchanges: getExchangesType;
+    deleteExchange: deletePendingExchangeType;
 }
 
 export interface ExchangesType {
@@ -84,7 +84,14 @@ export const Exchanges: React.FC<ExchangesProps> = ({ user, getExchanges, delete
 
     // On mount, get the exchanges
     useEffect(() => {
-        setExchanges(getExchanges(user));
+        getExchanges(user, null)
+            .then(res => {
+                if (typeof res === 'string') {
+                    redirect('/asdfas')
+                } else {
+                    setExchanges(res)
+                }
+            })
     }, []);
     
     return (

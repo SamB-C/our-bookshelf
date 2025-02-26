@@ -330,7 +330,7 @@ export const deleteRequirement: deleteSpecificRequirementType = async (
 }
 
 
-type deletePendingExchangeType = (
+export type deletePendingExchangeType = (
     user: string,
     exchangeId: number
 ) => Promise<string>

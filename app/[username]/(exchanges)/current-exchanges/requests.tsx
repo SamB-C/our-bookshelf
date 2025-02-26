@@ -2,6 +2,7 @@
 
 import ReadTransactions from "@/app/(transactions)/ReadTransactions";
 import { ExchangeRecord, checkLogin, convertToExchangeType } from "@/app/helpers";
+import { revalidatePath } from "next/cache";
 import { ExchangesType } from "./components";
 
 // Define the request to get pending, current and complete exchanges
@@ -29,7 +30,7 @@ const filterByOtherUser: filterByOtherUserType = (exchanges, otherUserId) => {
 }
 
 
-type getExchangesType = (
+export type getExchangesType = (
     username: string,
     otherUser: string | null
 ) => Promise<ExchangesType | string>
@@ -90,6 +91,7 @@ export const getExchanges: getExchangesType = async (username, otherUser) => {
     }
 
     if (otherUser === null) {
+        revalidatePath(`/${username}/current-exchanges`, 'page')
         // Exchanges only need to be related to the one user, so can return
         return {
             "pending": await convertToExchangeType(pendingExchanges),
