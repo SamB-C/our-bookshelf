@@ -1,11 +1,15 @@
-'use client';
-
 import { Login } from "@/app/(accounts)/login/components";
 import { getUserSalt, loginAttempt } from "@/app/(accounts)/login/requests";
 import { Logo } from '@/app/shared_components';
+import { Metadata } from "next";
 import React from "react";
 import styles from "./page.module.css";
 
+// Define title and description of page
+export const metadata: Metadata = {
+    title: "Create Next User",
+    description: "Page to create a new user",
+};
 
 const PageComponent: React.FC = () => {
     return (
