@@ -3,7 +3,7 @@
 // Create components for create new user page
 
 // Imports
-import { hashPassword } from "@/app/(accounts)/login/components";
+import { hashPassword } from "@/app/login/components";
 import React, { useEffect, useState } from "react";
 
 // Define types for CreateNewUser's props

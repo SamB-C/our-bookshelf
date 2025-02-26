@@ -1,4 +1,4 @@
-import { changeEmail, changeLocation, changePassword, changeUsername } from "@/app/(accounts)/account-details/requests";
+import { changeEmail, changeLocation, changePassword, changeUsername } from "@/app/[username]/(accounts)/account-details/requests";
 import { resetDatabase } from "@/src/lib/setupTestData";
 
 const main = async () => {

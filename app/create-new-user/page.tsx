@@ -1,5 +1,5 @@
-import { Login } from "@/app/(accounts)/login/components";
-import { getUserSalt, loginAttempt } from "@/app/(accounts)/login/requests";
+import { CreateNewUser } from "@/app/create-new-user/components";
+import { createNewUserAttempt } from '@/app/create-new-user/requests';
 import { Logo } from '@/app/shared_components';
 import { Metadata } from "next";
 import React from "react";
@@ -7,20 +7,21 @@ import styles from "./page.module.css";
 
 // Define title and description of page
 export const metadata: Metadata = {
-    title: "Login | Our Bookshelf",
+    title: "Create New User | Our Bookshelf",
     description: "Page to create a new user",
 };
 
+// Component containing content for page
 const PageComponent: React.FC = () => {
     return (
         <div className={styles.grid}>
             <div className={styles.logo}>
                 <Logo width={175} height={175}/>
             </div>
-            <div className={styles.login}>
+            <div className={styles.create_new_user}>
                 <div className={styles.content}>
-                    <h1>Login</h1>
-                    <Login submissionRequest={loginAttempt} getSaltRequest={getUserSalt}/>
+                    <h1>Create a New User</h1>
+                    <CreateNewUser submissionRequest={createNewUserAttempt}/>
                 </div>
             </div>
         </div>

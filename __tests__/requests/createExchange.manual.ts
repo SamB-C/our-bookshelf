@@ -1,4 +1,4 @@
-import { createExchange } from "@/app/(accounts)/account-page/requests";
+import { createExchange } from "@/app/[username]/(accounts)/account-page/requests";
 import { resetDatabase } from "@/src/lib/setupTestData";
 
 

@@ -3,7 +3,7 @@
 // Create components for login page
 
 // Imports
-import { getUserSaltT, loginAttemptType } from "@/app/(accounts)/login/requests";
+import { getUserSaltT, loginAttemptType } from "@/app/login/requests";
 import Link from "next/link";
 import React, { useState } from "react";
 

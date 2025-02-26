@@ -1,8 +1,8 @@
 'use server';
 
 import ReadTransactions from "@/app/(transactions)/ReadTransactions";
+import { getGroupsObjects } from "@/app/[username]/my-library/requests";
 import { checkLogin } from "@/app/helpers";
-import { getGroupsObjects } from "@/app/my-library/requests";
 import { BookType } from "@/app/types";
 
 // Create the recommendation algorithm

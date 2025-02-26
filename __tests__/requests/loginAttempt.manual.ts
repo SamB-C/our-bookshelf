@@ -1,4 +1,4 @@
-import { loginAttempt } from "@/app/(accounts)/login/requests";
+import { loginAttempt } from "@/app/login/requests";
 import { resetDatabase } from "@/src/lib/setupTestData";
 
 

@@ -1,4 +1,4 @@
-import { addBook } from "@/app/my-library/requests";
+import { addBook } from "@/app/[username]/my-library/requests";
 import { resetDatabase } from "@/src/lib/setupTestData";
 
 

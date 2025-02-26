@@ -1,4 +1,4 @@
-import { createNewUserAttempt } from "@/app/(accounts)/create-new-user/requests";
+import { createNewUserAttempt } from "@/app/create-new-user/requests";
 import { resetDatabase } from "@/src/lib/setupTestData";
 
 

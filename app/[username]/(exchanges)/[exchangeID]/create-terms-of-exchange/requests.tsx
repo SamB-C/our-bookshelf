@@ -6,7 +6,7 @@ import ReadTransactions from "@/app/(transactions)/ReadTransactions";
 import UpdateTransactions from "@/app/(transactions)/UpdateTransactions";
 import { checkLogin, convertToExchangeType } from "@/app/helpers";
 import { ExchangeType } from "@/app/types";
-import { getExchange } from "../requests";
+import { getExchange } from "../../requests";
 
 // Define requests to set the terms of the exchange.
 

@@ -1,6 +1,6 @@
 
 import { prisma } from "@/src/lib/prisma";
-import { RatingType } from "../(exchanges)/rate-exchange/components";
+import { RatingType } from "../[username]/(exchanges)/[exchangeID]/rate-exchange/components";
 
 // Define queries that create entries in the database
 

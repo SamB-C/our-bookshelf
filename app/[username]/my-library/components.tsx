@@ -1,8 +1,8 @@
 'use client';
 
 import { JSX, use, useEffect, useRef, useState } from "react";
-import { Book, DeleteButton, MultiSelect } from "../shared_components";
-import { BookType } from "../types";
+import { Book, DeleteButton, MultiSelect } from "../../shared_components";
+import { BookType } from "../../types";
 
 
 // Define groups object type
