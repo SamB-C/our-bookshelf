@@ -1,3 +1,5 @@
+'use server';
+
 // Define requests for the create new user page
 
 import CreateTransactions from "@/app/(transactions)/CreateTransactions";

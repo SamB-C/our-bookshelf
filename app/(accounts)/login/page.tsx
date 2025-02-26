@@ -7,7 +7,7 @@ import styles from "./page.module.css";
 
 // Define title and description of page
 export const metadata: Metadata = {
-    title: "Create Next User",
+    title: "Login | Our Bookshelf",
     description: "Page to create a new user",
 };
 

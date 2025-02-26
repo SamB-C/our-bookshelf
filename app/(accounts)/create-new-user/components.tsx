@@ -3,6 +3,7 @@
 // Create components for create new user page
 
 // Imports
+import { hashPassword } from "@/app/(accounts)/login/components";
 import React, { useEffect, useState } from "react";
 
 // Define types for CreateNewUser's props
@@ -130,8 +131,14 @@ export const CreateNewUser: React.FC<CreateNewUserProps> = ({ submissionRequest 
         // Prevent the default form submission
         event.preventDefault();
 
+        // Create salt (8 letters long)
+        const salt = Math.random().toString(36).substring(2,2+8);
+
+        // Hash password using salt
+        const hashedPassword = await hashPassword(password, salt)
+
         // Get server response
-        const response = await submissionRequest(username, email, location, password, '');
+        const response = await submissionRequest(username, email, location, hashedPassword, salt);
         if (response === 'Username already exists') {
             // Re-render component with new error message
             setUsernameErrorMessage('Username already exists');
