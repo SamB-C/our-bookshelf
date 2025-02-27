@@ -1,0 +1,20 @@
+.container {
+    display: grid;
+    grid-template-columns: 100 1fr 1fr 1fr 1fr 2fr;
+    height: 100;
+    border: 1px solid black;
+    background: rgb(182, 181, 181);
+}
+
+.link, .profile_link {
+    align-content: center;
+}
+
+.link {
+    text-align: center;
+}
+
+.profile_link {
+    text-align: right;
+    margin-right: 10%
+}

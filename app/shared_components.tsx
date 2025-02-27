@@ -7,6 +7,7 @@ import Image from "next/image";
 import Link from "next/link";
 import React, { useRef, useState } from "react";
 import exchangeStyles from './exchanges.module.css';
+import navbarStyles from './navbar.module.css';
 
 // Types
 import { BookType, ExchangeType } from "./types";
@@ -38,13 +39,13 @@ export const Logo: React.FC<{width: number, height: number}> = ({width, height})
  */
 export const Navbar: React.FC = () => {
     return (
-        <div id="Navbar">
-            <Logo width={20} height={20}/>
-            <Link href="/">My Transactions</Link>
-            <Link href="/my-library">My Library</Link>
-            <Link href="/recommendations">Recommendations</Link>
-            <Link href="/search">Search</Link>
-            <Link href="/account-page">Profile</Link>
+        <div id="Navbar" className={navbarStyles.container}>
+            <Logo width={100} height={100}/>
+            <Link href="/" className={navbarStyles.link}>My Transactions</Link>
+            <Link href="/my-library" className={navbarStyles.link}>My Library</Link>
+            <Link href="/recommendations" className={navbarStyles.link}>Recommendations</Link>
+            <Link href="/search" className={navbarStyles.link}>Search</Link>
+            <Link href="/account-page" className={navbarStyles.profile_link}>Profile</Link>
         </div>
     )
 };
