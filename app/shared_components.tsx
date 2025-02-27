@@ -37,15 +37,15 @@ export const Logo: React.FC<{width: number, height: number}> = ({width, height})
  * Library, Recommendations, Search, and Account Page.
  * @returns Navbar component
  */
-export const Navbar: React.FC = () => {
+export const Navbar: React.FC<{user: string}> = ({user}) => {
     return (
         <div id="Navbar" className={navbarStyles.container}>
             <Logo width={100} height={100}/>
-            <Link href="/" className={navbarStyles.link}>My Transactions</Link>
-            <Link href="/my-library" className={navbarStyles.link}>My Library</Link>
-            <Link href="/recommendations" className={navbarStyles.link}>Recommendations</Link>
-            <Link href="/search" className={navbarStyles.link}>Search</Link>
-            <Link href="/account-page" className={navbarStyles.profile_link}>Profile</Link>
+            <Link href={`/${user}/current-exchanges`} className={navbarStyles.link}>My Exchanges</Link>
+            <Link href={`/${user}/my-library`} className={navbarStyles.link}>My Library</Link>
+            <Link href={`/${user}/recommendations`} className={navbarStyles.link}>Recommendations</Link>
+            <Link href={`/${user}/search`} className={navbarStyles.link}>Search</Link>
+            <Link href={`/${user}/account-page`} className={navbarStyles.profile_link}>Profile</Link>
         </div>
     )
 };
