@@ -10,6 +10,7 @@ import exchangeStyles from './exchanges.module.css';
 import navbarStyles from './navbar.module.css';
 
 // Types
+import { useRouter } from "next/navigation";
 import { BookType, ExchangeType } from "./types";
 
 /**
@@ -311,6 +312,24 @@ export const Exchange: React.FC<ExchangeProps> = ({
     deleteContent,
     deleteRequest
 }) => {
+    // Create router to redirect user onclick
+    const router = useRouter();
+
+    /**
+     * Function called when exchange is clicked on to take
+     * user to correct page.
+     */
+    const exchangeRedirect = () => {
+        const URLstart = `/${user}/${exchange.exchangeId}/`
+        if (exchange.state === 'pending') {
+            router.push(URLstart + 'create-terms-of-exchange');
+        } else if (exchange.state === 'current') {
+            router.push(URLstart + 'view-terms-of-exchange');
+        } else if (exchange.state === 'complete') {
+            router.push(URLstart + 'rate-exchange');
+        }
+    }
+
     // Determine the role of the logged in user in the exchange
     const role = exchange.users.borrowing === user ? "borrowing" : "lending";
 
@@ -396,7 +415,12 @@ export const Exchange: React.FC<ExchangeProps> = ({
         exchangeStyles.purple_banner : exchangeStyles.yellow_banner
 
     return (
-        <div id="Exchange" data-testid="exchange" className={exchangeStyles.container}>
+        <div 
+            id="Exchange" 
+            data-testid="exchange" 
+            className={exchangeStyles.container} 
+            onClick={(e) => exchangeRedirect()}
+        >
             <div data-testid="banner" className={bannerClassStyle}></div>
             <h2 className={exchangeStyles.title}>{exchange.book.title}</h2>
             <div className={exchangeStyles.role}>
