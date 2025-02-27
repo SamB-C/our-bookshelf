@@ -59,7 +59,7 @@ export const Navbar: React.FC<{user: string}> = ({user}) => {
 export const UsernameLink: React.FC<{user:string}> = ({ user }) => {
     return (
         <div data-testid="username-link">
-            <Link href="/account-page">{user}</Link>
+            <Link href={`/${user}/account-page`}>{user}</Link>
         </div>
     )
 };
