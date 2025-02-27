@@ -388,10 +388,13 @@ export const Exchange: React.FC<ExchangeProps> = ({
     //      - If the exchange is complete, display "Rating Incomplete"
     switch (exchange.state) {
         case "pending":
-            middleAndEndContent.push((<div><DeleteButton 
-                deleteRequest={deleteRequest} 
-                deleteContent={deleteContent} 
-                warningMessage="Warning: Deleting an exchange is permanent. Do you wish to proceed?"/></div>))
+            middleAndEndContent.push((
+                <div onClick={e => e.stopPropagation()}>
+                    <DeleteButton 
+                        deleteRequest={deleteRequest} 
+                        deleteContent={deleteContent} 
+                        warningMessage="Warning: Deleting an exchange is permanent. Do you wish to proceed?"/>
+                </div>))
             break;
         case "current":
             middleAndEndContent.push((
@@ -427,7 +430,7 @@ export const Exchange: React.FC<ExchangeProps> = ({
                 <h2 className={exchangeStyles.roleHeader}>{leadingText[0]}</h2>
                 <div className={exchangeStyles.user}>
                     <p>{leadingText[1]}</p>
-                    <span>
+                    <span onClick={e => e.stopPropagation()}>
                         <UsernameLink user={otherUser} />
                     </span>
                 </div>
