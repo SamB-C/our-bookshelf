@@ -29,26 +29,35 @@ export const ExchangeList: React.FC<ExchangeListProps> = ({
     deleteExchange
 }) => {
     // Define the state of the component
-    const [exchangeList, setExchangeList] = useState(exchanges);
+    const [exchangeList, setExchangeList] = useState<Array<ExchangeType>>(exchanges);
+
+    useEffect(() => {
+        setExchangeList(exchanges);
+    }, [exchanges])
 
     // Define the content to render
     //      If there are exchanges to display, map over them and render them
     //      Otherwise, display the error message
-    const content = exchanges.length > 0 ? exchanges.map((exchangeToRender, index) => {
+    const content = exchangeList.length > 0 ? exchangeList.map((exchangeToRender, index) => {
         // Define the delete functions
         const deleteContentFunction = () => {
             // Remove the exchange from state
-            setExchangeList(exchangeList.filter(exchange => {
+            const remainingExchanges = exchangeList.filter(exchange => {
                 return exchange.exchangeId !== exchangeToRender.exchangeId;
-            }));
+            });
+            setExchangeList(remainingExchanges);
         };
         const deleteExchangeFunction = () => {
             // Call the deleteExchange function with these arguments
             deleteExchange(user, exchangeToRender.exchangeId);
         };
-        return (<Exchange user={user} exchange={exchangeToRender}
-                    deleteContent={deleteContentFunction}
-                    deleteRequest={deleteExchangeFunction} />)
+        return (
+        <div key={index}>
+            <Exchange user={user} exchange={exchangeToRender}
+                        deleteContent={deleteContentFunction}
+                        deleteRequest={deleteExchangeFunction} />
+        </div>
+        )
     }) : <p>No exchanges to display</p>;
 
     return (
