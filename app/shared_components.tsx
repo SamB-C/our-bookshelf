@@ -272,7 +272,16 @@ export const BookList: React.FC<BookListProps> = ({ books }) => {
     )
 };
 
-
+/**
+ * Takes a date in ISOS format and changes it to dd/mm/yyyy
+ * @param dateISOS date in ISOS format
+ * @returns date in dd/mm/yyyy format
+ */
+const formatReadableDate: (dateISOS: string) => string = (dateISOS) => {
+    const date = dateISOS.split('T')[0];
+    const dateSplit = date.split('-');
+    return `${dateSplit[2]}/${dateSplit[1]}/${dateSplit[0]}`;
+}
 
 // Define Exchange's props
 interface ExchangeProps {
@@ -368,7 +377,7 @@ export const Exchange: React.FC<ExchangeProps> = ({
         case "current":
             middleAndEndContent.push((
                 <div>
-                    <h2>{exchange.endDate}</h2>
+                    <h2>{formatReadableDate(exchange.endDate)}</h2>
                     <p>End Date</p>
                 </div>
             ));
