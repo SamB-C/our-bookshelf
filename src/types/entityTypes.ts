@@ -62,9 +62,9 @@ interface RequirementsInExchange {
 
 interface Ratings {
     RatingID: number,
-    AccountID: number,
+    AccountID: number | null,
     UserRole: string,
-    ExchangeID: number,
+    ExchangeID: number | null,
     StarRating: number,
     Comment: string,
     StartDateMet: boolean,

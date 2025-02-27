@@ -44,7 +44,7 @@ const getRatingsAboutUser = async (userId: number) => {
 }
 
 // Define type for getCombinedRatings request
-type getCombinedRatingsType = (
+export type getCombinedRatingsType = (
     username: string
 ) => Promise<
     Array<IndividualRatingDisplayProps>

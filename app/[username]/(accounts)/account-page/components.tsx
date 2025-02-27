@@ -2,7 +2,7 @@
 
 // Imports
 import Link from "next/link";
-import React, { JSX } from "react";
+import React, { JSX, useEffect } from "react";
 
 /**
  * Component containing a link to the account details page
@@ -211,7 +211,8 @@ export const IndividualRatingsDisplay: React.FC<IndividualRatingDisplayProps> = 
 
 // Define types for CombinedRatingsDisplay's props
 interface CombinedRatingsDisplayProps {
-    getData: () => Array<IndividualRatingDisplayProps>;
+    user: string;
+    getData: getCombinedRatingsType;
 };
 
 /**
@@ -234,29 +235,27 @@ const getDefaultIndividualState = (role: "Borrowing" | "Lending") => {
  * @param getData The function to get the data to render the ratings
  * @returns A React Component displaying two IndividualRatingsDisplay components.
  */
-export const CombinedRatingsDisplay: React.FC<CombinedRatingsDisplayProps> = ({ getData }) => {
+export const CombinedRatingsDisplay: React.FC<CombinedRatingsDisplayProps> = ({ user, getData }) => {
     // Set the state for the lending and rating components
     const [lendingRatings, setLendingRatings] = React.useState<IndividualRatingDisplayProps>(getDefaultIndividualState("Lending"));
     const [borrowingRatings, setBorrowingRatings] = React.useState<IndividualRatingDisplayProps>(getDefaultIndividualState("Borrowing"));
-    // Set state recording whether the data has been loaded
-    // This prevents an infinite loop of setting the state and re-rendering
-    const [dataLoaded, setDataLoaded] = React.useState(false);
 
-    // Load the data if it hasn't been loaded yet
-    if (!dataLoaded) {
-        // Get data
-        const data = getData()
-        // Update setDataLoaded state
-        setDataLoaded(true);
-        // Set the lending and borrowing ratings states
-        data.forEach((individualData) => {
-            if (individualData.role === "Lending") {
-                setLendingRatings(individualData);
-            } else {
-                setBorrowingRatings(individualData);
-            }
-        });
-    }
+    useEffect(() => {
+        getData(user)
+            .then(data => {
+                if (typeof data === 'string') {
+                    console.error(data);
+                } else {
+                    data.forEach(individualData => {
+                        if (individualData.role === "Lending") {
+                            setLendingRatings(individualData);
+                        } else {
+                            setBorrowingRatings(individualData);
+                        }
+                    });
+                }
+            })
+    }, [])
 
     return (
         <div data-testid="combined-ratings-dispaly" id="CombinedRatingsDisplay">
@@ -346,6 +345,7 @@ export const CreateExchangeLink: React.FC<CreateExchangeLinkProps> = ({
 // Imports required for AccountPageBooksDisplay
 import { Book } from "@/app/shared_components";
 import { BookType } from "@/app/types";
+import { getCombinedRatingsType } from "./requests";
 
 // Define AccountPageBooksDisplay's props
 interface AccountPageBooksDisplayProps {
