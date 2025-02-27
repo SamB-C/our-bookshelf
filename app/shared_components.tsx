@@ -6,6 +6,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import React, { useRef, useState } from "react";
+import exchangeStyles from './exchanges.module.css';
 
 // Types
 import { BookType, ExchangeType } from "./types";
@@ -381,19 +382,28 @@ export const Exchange: React.FC<ExchangeProps> = ({
     }
 
 
+    const bannerClassStyle = bannerClass === "purple-banner" ?
+        exchangeStyles.purple_banner : exchangeStyles.yellow_banner
+
     return (
-        <div id="Exchange" data-testid="exchange">
-            <div data-testid="banner" className={bannerClass}></div>
-            <h2>{exchange.book.title}</h2>
-            <div>
-                <h2>{leadingText[0]}</h2>
-                <span>
+        <div id="Exchange" data-testid="exchange" className={exchangeStyles.container}>
+            <div data-testid="banner" className={bannerClassStyle}></div>
+            <h2 className={exchangeStyles.title}>{exchange.book.title}</h2>
+            <div className={exchangeStyles.role}>
+                <h2 className={exchangeStyles.roleHeader}>{leadingText[0]}</h2>
+                <div className={exchangeStyles.user}>
                     <p>{leadingText[1]}</p>
-                    <UsernameLink user={otherUser} />
-                </span>
+                    <span>
+                        <UsernameLink user={otherUser} />
+                    </span>
+                </div>
             </div>
-            {middleAndEndContent[0]}
-            {middleAndEndContent[1]}
+            <div className={exchangeStyles.middle}>
+                {middleAndEndContent[0]}
+            </div>
+            <div className={exchangeStyles.end}>
+                {middleAndEndContent[1]}
+            </div>
         </div>
     )
 };
