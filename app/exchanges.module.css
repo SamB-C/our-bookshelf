@@ -7,6 +7,12 @@
     border: 1px solid black;
 }
 
+/* Indicate that exchanges can be clicked on */
+.container:hover {
+    background: rgb(226, 226, 226);
+    cursor: pointer;
+}
+
 /* Create yellow and purple banners */
 .yellow_banner,.purple_banner {
     width: 2.5%;
