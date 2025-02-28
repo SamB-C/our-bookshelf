@@ -3,6 +3,7 @@
 // Imports
 import Link from "next/link";
 import React, { JSX, useEffect } from "react";
+import overallRatingStyles from './OverallRating.module.css';
 
 /**
  * Component containing a link to the account details page
