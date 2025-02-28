@@ -162,7 +162,10 @@ interface OverallRatingProps {
  */
 export const OverallRating: React.FC<OverallRatingProps> = ({ overallRating }) => {
     return (
-        <div data-testid="overall-rating" id="OverallRating">
+        <div 
+            data-testid="overall-rating" 
+            id="OverallRating"
+            className={overallRatingStyles.container}
             <h2>Overall Rating:</h2>
             <StarRating stars={overallRating} />
         </div>
