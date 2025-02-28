@@ -5,6 +5,7 @@ import Link from "next/link";
 import React, { JSX, useEffect } from "react";
 import overallRatingStyles from './OverallRating.module.css';
 import recentRatingStyles from './RecentRating.module.css';
+import starRatingStyles from './StarRating.module.css';
 
 /**
  * Component containing a link to the account details page
@@ -43,10 +44,10 @@ export const StarRating: React.FC<StarRatingProps> = ({
         for (let i = 1; i < 6; i++) {
             if (i <= parseFloat(stars.toFixed(0))) {
                 // Star should be yellow
-                starElements.push(<span key={i} data-testid="star" className="fa fa-star checked"></span>);
+                starElements.push(<span key={i} data-testid="star" className={`fa fa-star checked ${starRatingStyles.checked}`}></span>);
             } else {
                 // Star should be empty
-                starElements.push(<span key={i} data-testid="star" className="fa fa-star"></span>);
+                starElements.push(<span key={i} data-testid="star" className={`fa fa-star ${starRatingStyles.unchecked}`}></span>);
             }
         }
         return starElements;
