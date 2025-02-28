@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import React from "react";
 import { AccountDetailsLink, CombinedRatingsDisplay } from "./components";
+import styles from './page.module.css';
 import { getCombinedRatings } from "./requests";
 
 // Define title and description of page
@@ -11,10 +12,14 @@ export const metadata: Metadata = {
 
 const PageComponent: React.FC<{user: string}> = ({ user }) => {
     return (
-        <div>
-            <h1>{user}</h1>
-            <AccountDetailsLink />
-            <CombinedRatingsDisplay getData={getCombinedRatings} user={user}/>
+        <div className={styles.grid}>
+            <h1 className={styles.title}>{user}</h1>
+            <div className={styles.link}>
+                <AccountDetailsLink />
+            </div>
+            <div className={styles.data}>
+                <CombinedRatingsDisplay getData={getCombinedRatings} user={user}/>
+            </div>
         </div>
     )
 }
