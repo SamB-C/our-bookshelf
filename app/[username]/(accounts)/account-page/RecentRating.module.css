@@ -1,0 +1,45 @@
+
+.compacted_section {
+    display: grid;
+    grid-template-columns: 80% 20%;
+    align-items: center;
+    border: 1px solid black;
+}
+
+.rating {
+    display: flex;
+    align-items: center;
+}
+
+.rating h2 {
+    margin-right: 10;
+}
+
+.compact_expand {
+    text-align: center;
+}
+
+.compact_expand:hover {
+    cursor: pointer;
+}
+
+.expanded {
+    display: grid;
+    grid-template-rows: 10vh;
+    grid-auto-rows: 6vh;
+    align-items: center;
+    border: 1px solid rgb(83, 83, 83);
+}
+
+.requirement, .headers {
+    display: grid;
+    grid-template-columns: 6fr 4fr;
+}
+
+.met, .metHeader {
+    place-self: center;
+}
+
+.met {
+    font-size: xx-large;
+}

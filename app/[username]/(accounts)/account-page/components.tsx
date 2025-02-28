@@ -4,6 +4,7 @@
 import Link from "next/link";
 import React, { JSX, useEffect } from "react";
 import overallRatingStyles from './OverallRating.module.css';
+import recentRatingStyles from './RecentRating.module.css';
 
 /**
  * Component containing a link to the account details page
@@ -93,11 +94,11 @@ export const RecentRating: React.FC<RecentRatingProps> = ({ recentRating }) => {
      * Achieves this by toggling the expanded state and changing the text of the expand/compact button.
      * @returns void
      */
-    const handleExpandOrCompact = () => {
+    const handleExpandOrCompact = (e: React.MouseEvent<HTMLParagraphElement>) => {
         // Toggle the expanded state
         setExpanded(!expanded);
         // Change the text of the expand/compact button
-        const button = document.getElementById("Expand-Compact-Button");
+        const button = e.currentTarget;
         if (button) {
             button.textContent = expanded ? "Expand v" : "Compact ^";
         }
@@ -117,13 +118,15 @@ export const RecentRating: React.FC<RecentRatingProps> = ({ recentRating }) => {
             // Create a check or cross element based on whether the requirement was met
             let checkOrCross: JSX.Element | undefined;
             if (requirement.met) {
-                checkOrCross = <span className="fa-solid fa-square-check" style={{color: "#e4fce1"}}></span>;
+                //checkOrCross = <span className="fa fa-solid fa-square-check" style={{color: "#e4fce1"}}></span>;
+                checkOrCross = <span className={recentRatingStyles.met}>&#9745;</span>
             } else {
-                checkOrCross = <span className="fa-solid fa-square-xmark" style={{color: "#f45b69"}}></span>
+                //checkOrCross = <span className="fa fa-solid fa-square-xmark" style={{color: "#f45b69"}}></span>
+                checkOrCross = <span className={recentRatingStyles.met}>&#9746;</span>
             }
             // Return the requirement and the check or cross
             return (
-                <div key={index}>
+                <div key={index} className={recentRatingStyles.requirement}>
                     <p>{requirement.requirement}</p>
                     {checkOrCross}
                 </div>
@@ -134,14 +137,28 @@ export const RecentRating: React.FC<RecentRatingProps> = ({ recentRating }) => {
     return (
         <div data-testid="recent-rating" id="RecentRating">
             <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"></link>
-            <div className="Compact">
-                <h2>Rating:</h2>
-                <StarRating stars={recentRating.starRating} />
-                <p onPointerUp={(e) => handleExpandOrCompact()} id="Expand-Compact-Button">Expand v</p>
+            <div className={`Compact ${recentRatingStyles.compacted_section}`}>
+                <div className={recentRatingStyles.rating}>
+                    <h2>Rating:</h2>
+                    <StarRating stars={recentRating.starRating} />
+                </div>
+                <p 
+                    className={recentRatingStyles.compact_expand} 
+                    onPointerUp={(e) => handleExpandOrCompact(e)} 
+                    id="Expand-Compact-Button"
+                >
+                    Expand v
+                </p>
             </div>
-            <div className="Expanded" data-testid="expanded-view" style={{display: expanded ? 'block' : 'none'}}>
-                <h2>Specific Requirements</h2>
-                <h2>Met</h2>
+            <div 
+                className={`Expanded ${recentRatingStyles.expanded}`}
+                data-testid="expanded-view" 
+                style={{display: expanded ? 'grid' : 'none'}}
+            >
+                <div className={recentRatingStyles.headers}>
+                    <h2>Specific Requirements</h2>
+                    <h2 className={recentRatingStyles.metHeader}>Met</h2>
+                </div>
                 {createSpecificRequirements()}
                 <h2>Comment</h2>
                 <p>{recentRating.comment ? recentRating.comment : 'No comment made'}</p>
@@ -167,6 +184,7 @@ export const OverallRating: React.FC<OverallRatingProps> = ({ overallRating }) =
             data-testid="overall-rating" 
             id="OverallRating"
             className={overallRatingStyles.container}
+        >
             <h2>Overall Rating:</h2>
             <StarRating stars={overallRating} />
         </div>
