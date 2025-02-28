@@ -3,6 +3,7 @@
 // Imports
 import Link from "next/link";
 import React, { JSX, useEffect } from "react";
+import combinedRatingsDisplayStyles from './CombinedRatingsDisplay.module.css';
 import overallRatingStyles from './OverallRating.module.css';
 import recentRatingStyles from './RecentRating.module.css';
 import starRatingStyles from './StarRating.module.css';
@@ -281,7 +282,11 @@ export const CombinedRatingsDisplay: React.FC<CombinedRatingsDisplayProps> = ({ 
     }, [])
 
     return (
-        <div data-testid="combined-ratings-dispaly" id="CombinedRatingsDisplay">
+        <div 
+            data-testid="combined-ratings-dispaly" 
+            id="CombinedRatingsDisplay"
+            className={combinedRatingsDisplayStyles.grid}
+        >
             <IndividualRatingsDisplay role="Borrowing" ratings={borrowingRatings.ratings} />
             <IndividualRatingsDisplay role="Lending" ratings={lendingRatings.ratings} />
         </div>
