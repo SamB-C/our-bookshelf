@@ -264,7 +264,7 @@ export const CombinedRatingsDisplay: React.FC<CombinedRatingsDisplayProps> = ({ 
     const [lendingRatings, setLendingRatings] = React.useState<IndividualRatingDisplayProps>(getDefaultIndividualState("Lending"));
     const [borrowingRatings, setBorrowingRatings] = React.useState<IndividualRatingDisplayProps>(getDefaultIndividualState("Borrowing"));
 
-    useEffect(() => {
+    const setData = () => {
         getData(user)
             .then(data => {
                 if (typeof data === 'string') {
@@ -279,6 +279,10 @@ export const CombinedRatingsDisplay: React.FC<CombinedRatingsDisplayProps> = ({ 
                     });
                 }
             })
+    }
+
+    useEffect(() => {
+        setData();
     }, [])
 
     return (

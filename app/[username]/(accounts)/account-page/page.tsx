@@ -38,26 +38,29 @@ const OtherUserAccountPageComponent: React.FC<{
     otherUser: string
 }> = ({ user, otherUser }) => {
     return (
-    <div>
-        <h1>{otherUser}</h1>
         <div>
-            <CurrentExchangeLink user={user} otherUser={otherUser} />
+            <div className={styles.grid2}>
+            <h1>{otherUser}</h1>
+                <div className={styles.link2}>
+                    <CurrentExchangeLink user={user} otherUser={otherUser} />
+                </div>
+            </div>
+            <div>
+                <LocationDisplay userToGetLocation={otherUser} getLocation={getLocation}/>
+            </div>
+            <div>
+                <AccountPageBooksDisplay 
+                    user={user} 
+                    otherUser={otherUser} 
+                    createExchange={createExchange}
+                    getBooks={getBooks}
+                />
+            </div>
+            <div>
+                <CombinedRatingsDisplay getData={getCombinedRatings} user={otherUser}/>
+            </div>
         </div>
-        <div>
-            <LocationDisplay userToGetLocation={otherUser} getLocation={getLocation}/>
-        </div>
-        <div>
-            <AccountPageBooksDisplay 
-                user={user} 
-                otherUser={otherUser} 
-                createExchange={createExchange}
-                getBooks={getBooks}
-            />
-        </div>
-        <div>
-            <CombinedRatingsDisplay getData={getCombinedRatings} user={user}/>
-        </div>
-    </div>)
+    )
 }
 
 export default async function Page({

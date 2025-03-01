@@ -20,3 +20,13 @@
 .data {
     grid-area: data;
 }
+
+.grid2 {
+    display: grid;
+    grid-template-columns: 9fr 1fr;
+}
+
+.link2 {
+    place-self: center;
+    text-align: center;
+}
