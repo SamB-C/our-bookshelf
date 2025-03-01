@@ -20,7 +20,7 @@ const UserAccountPageComponent: React.FC<{user: string}> = ({ user }) => {
         <div className={styles.grid}>
             <h1 className={styles.title}>{user}</h1>
             <div className={styles.link}>
-                <AccountDetailsLink />
+                <AccountDetailsLink user={user}/>
             </div>
             <div className={styles.data}>
                 <CombinedRatingsDisplay getData={getCombinedRatings} user={user}/>

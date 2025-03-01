@@ -14,10 +14,10 @@ import starRatingStyles from './StarRating.module.css';
  * Component containing a link to the account details page
  * @returns A React Component with the link to the account details page
  */
-export const AccountDetailsLink: React.FC = () => {
+export const AccountDetailsLink: React.FC<{user: string}> = ({user}) => {
     return (
         <div id="AccountDetailsLink">
-            <Link href="/account-details">Alter Account Information</Link>
+            <Link href={`/${user}/account-details`}>Alter Account Information</Link>
         </div>
     );
 }
