@@ -6,6 +6,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import React, { useRef, useState } from "react";
+import bookStyles from './books.module.css';
 import exchangeStyles from './exchanges.module.css';
 import navbarStyles from './navbar.module.css';
 
@@ -75,19 +76,19 @@ export const Book: React.FC<{book: BookType}> = ({ book }) => {
     if (book.tags.length > 0) {
         // If there are tags, create a list of tags
         tags = book.tags.map((tag, index) => {
-            return <p key={index}>{tag}</p>
+            return <p key={index} className={bookStyles.tag}>{tag}</p>
         })
     }
 
     return (
-        <div id="Book" data-testid="book">
-            <h3>{book.title}</h3>
-            <p>{book.author}</p>
-            <p>{book.location}</p>
-            <p>Tags:</p>
-            <span id="tags">
+        <div id="Book" data-testid="book" className={bookStyles.grid}>
+            <h3 className={bookStyles.title}>{book.title}</h3>
+            <p className={bookStyles.author}>Author: {book.author}</p>
+            <p className={bookStyles.location}>Book Location: {book.location}</p>
+            <div className={bookStyles.tags}>
+                <p>Tags:</p>
                 {book.tags.length > 0 ? tags : <p>No tags</p>}
-            </span>
+            </div>
         </div>
     )
 }
