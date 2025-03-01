@@ -1,5 +1,7 @@
 'use client';
 
+import { hashPassword } from "@/app/login/components";
+import { getUserSalt } from "@/app/login/requests";
 import { useState } from "react";
 import { changeEmailType, changeLocationType, changePasswordType, changeUsernameType } from "./requests";
 
@@ -189,7 +191,7 @@ export const ChangePassword: React.FC<ChangePasswordProps> = ({ user, changePass
             // Set message if passwords do not match
             setMessage('Passwords do not match.');
         }
-    } else {
+    } else if (message !== 'Success' && message !== 'Incorrect password') {
         // Condition to prevent infinite render loop
         if (message !== '') {
             // Clear message as passwords match
@@ -209,15 +211,23 @@ export const ChangePassword: React.FC<ChangePasswordProps> = ({ user, changePass
      * and the server's response is displayed.
      * @param e The event object
      */
-    const handleSubmit = (e: React.PointerEvent<HTMLButtonElement>) => {
+    const handleSubmit = async (e: React.PointerEvent<HTMLButtonElement>) => {
         // Prevent the default form submission of refreshing page
         e.preventDefault();
 
-        // INSERT HASHING HERE
+        // Get user's salt
+        const salt = await getUserSalt(user);
+        // Hash old password
+        const oldhHashedPassword = await hashPassword(oldPassword, salt);
+        
+        // Create new salt
+        const newSalt = Math.random().toString(36).substring(2,2+8)
+        // Hash new password
+        const newHashedPassword = await hashPassword(newPassword, newSalt);
 
         // Change the password and set the message
-        changePassword(user, oldPassword, newPassword, '')
-            .then(res => setMessage(res));
+        const res = await changePassword(user, oldhHashedPassword, newHashedPassword, newSalt)
+        setMessage(res)
     };
 
     return (
