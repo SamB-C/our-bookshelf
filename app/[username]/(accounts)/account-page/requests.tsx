@@ -160,7 +160,7 @@ export const getLocation: getLocationType = async (user: string) => {
 }
 
 // Type for getBooks request function
-type getBooksType = (
+export type getBooksType = (
     user: string
 ) => Promise<Array<BookType> | string>;
 
@@ -202,7 +202,7 @@ export const getBooks: getBooksType = async (user) => {
 }
 
 
-type createExchangeType = (
+export type createExchangeType = (
     user: string,
     otherUser: string,
     bookId: number

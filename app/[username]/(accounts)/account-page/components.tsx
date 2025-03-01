@@ -379,18 +379,14 @@ export const CreateExchangeLink: React.FC<CreateExchangeLinkProps> = ({
 // Imports required for AccountPageBooksDisplay
 import { Book } from "@/app/shared_components";
 import { BookType } from "@/app/types";
-import { getCombinedRatingsType, getLocationType } from "./requests";
+import { createExchangeType, getBooksType, getCombinedRatingsType, getLocationType } from "./requests";
 
 // Define AccountPageBooksDisplay's props
 interface AccountPageBooksDisplayProps {
     user: string,
     otherUser: string,
-    getBooks: (otherUser: string) => Array<BookType>
-    createExchange: (
-        user: string,
-        otherUser: string,
-        bookId: number
-    ) => void
+    getBooks: getBooksType,
+    createExchange: createExchangeType
 };
 
 /**
@@ -402,11 +398,23 @@ interface AccountPageBooksDisplayProps {
  * @returns A react component displaying the books of the other user, and links to create exchanges on them
  */
 export const AccountPageBooksDisplay: React.FC<AccountPageBooksDisplayProps> = ({ user, otherUser, getBooks, createExchange }) => {
-    // Content to display if there are no books.
-    let noBooksText = <p>No books to display</p>
+    // Define state
+    const [books, setBooks] = useState<Array<BookType>>([]);
     
     // Get the books to display
-    const books = getBooks(otherUser);
+    useEffect(() => {
+        getBooks(otherUser)
+        .then(res => {
+            if (typeof res === 'string') {
+                console.error(res);
+            } else {
+                setBooks(res);
+            }
+        });
+    }, [])
+
+    // Content to display if there are no books.
+    let noBooksText = <p>No books to display</p>
 
     /**
      * Helper function to generate the list of Book and CreateExchangeLink components to display.
