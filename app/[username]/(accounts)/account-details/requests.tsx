@@ -4,6 +4,8 @@
 import ReadTransactions from "@/app/(transactions)/ReadTransactions";
 import UpdateTransactions from "@/app/(transactions)/UpdateTransactions";
 import { checkEmail, checkLogin } from "@/app/helpers";
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 
 export type changeUsernameType = (
     oldUsername: string,
@@ -40,9 +42,30 @@ export const changeUsername: changeUsernameType = async (oldUsername, newUsernam
     checkLogin(userId);
 
     // Update username
-    await UpdateTransactions.updateUsernameT(userId, newUsername)
+    const newRecord = await UpdateTransactions.updateUsernameT(userId, newUsername);
 
-    return 'Success';
+    if (typeof newRecord === 'string') {
+        return newRecord
+    }
+
+    // Calculate time left in session in seconds
+    const now = (new Date()).getTime() / 1000;
+    const lastLogin = newRecord.LastLogin.getTime() / 1000;
+    const maxSeconds = process.env.SESSION_TIME_LIMIT * 3600;
+    const secondsLeft =  maxSeconds - (now - lastLogin);
+
+    // Update cookie
+    (await cookies()).set({
+        name: 'username',
+        value: newUsername,
+        // Set max age of cookie to match session time limit
+        maxAge: secondsLeft,
+        // Ensure the cookie can only be used on this site
+        sameSite: 'strict'
+    });
+
+    // Redirect user to update the username in the URL
+    redirect(`/${newUsername}/account-details`);
 }
 
 
