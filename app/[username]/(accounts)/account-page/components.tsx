@@ -2,7 +2,7 @@
 
 // Imports
 import Link from "next/link";
-import React, { JSX, useEffect } from "react";
+import React, { JSX, useEffect, useState } from "react";
 import combinedRatingsDisplayStyles from './CombinedRatingsDisplay.module.css';
 import overallRatingStyles from './OverallRating.module.css';
 import recentRatingStyles from './RecentRating.module.css';
@@ -317,7 +317,7 @@ export const CurrentExchangeLink: React.FC<CurrentExchangeLinkProps> = ({ user, 
 // Define types for LocationDisplay's props
 interface LocationDisplayProps {
     userToGetLocation: string
-    getLocation: (userToGetLocation: string) => string
+    getLocation: getLocationType;
 };
 
 /**
@@ -328,7 +328,13 @@ interface LocationDisplayProps {
  */
 export const LocationDisplay: React.FC<LocationDisplayProps> = ({ userToGetLocation, getLocation }) => {
     // Get the location to dispaly
-    const location  = getLocation(userToGetLocation);
+    const [location, setLocation] = useState<string>("Loading...")
+    useEffect(() => {
+        getLocation(userToGetLocation)
+            .then(res => {
+                setLocation(res);
+            })
+    }, [])
 
     return (
         <div id="LocationDisplay" data-testid="location-display">
@@ -373,7 +379,7 @@ export const CreateExchangeLink: React.FC<CreateExchangeLinkProps> = ({
 // Imports required for AccountPageBooksDisplay
 import { Book } from "@/app/shared_components";
 import { BookType } from "@/app/types";
-import { getCombinedRatingsType } from "./requests";
+import { getCombinedRatingsType, getLocationType } from "./requests";
 
 // Define AccountPageBooksDisplay's props
 interface AccountPageBooksDisplayProps {

@@ -139,7 +139,7 @@ export const getCombinedRatings: getCombinedRatingsType = async (
 }
 
 // Type for getLocation request function
-type getLocationType = (
+export type getLocationType = (
     user: string
 ) => Promise<string>;
 
