@@ -3,7 +3,9 @@
 // Imports
 import Link from "next/link";
 import React, { JSX, useEffect, useState } from "react";
+import accountPageBooksDisplayStyles from './AccountPageBooksDisplay.module.css';
 import combinedRatingsDisplayStyles from './CombinedRatingsDisplay.module.css';
+import createExchangeLinkStyles from './CreateExchangeLink.module.css';
 import overallRatingStyles from './OverallRating.module.css';
 import recentRatingStyles from './RecentRating.module.css';
 import starRatingStyles from './StarRating.module.css';
@@ -372,7 +374,11 @@ export const CreateExchangeLink: React.FC<CreateExchangeLinkProps> = ({
     createExchange
 }) => {
     return (
-        <div id="CreateExchangeLink" data-testid="create-exchange-link">
+        <div 
+            id="CreateExchangeLink" 
+            data-testid="create-exchange-link"
+            className={createExchangeLinkStyles.center}
+        >
             <button onClick={e => createExchange(user, otherUser, bookId)}>
                 Create Exchange
             </button>
@@ -427,7 +433,10 @@ export const AccountPageBooksDisplay: React.FC<AccountPageBooksDisplayProps> = (
     const generateMainContent = () => {
         return books.map(book => {
             return (
-                <div key={`AccountPageBook${book.bookID}`} className="AccountPageBook">
+                <div 
+                    key={`AccountPageBook${book.bookID}`} 
+                    className={`AccountPageBook ${accountPageBooksDisplayStyles.grid}`}
+                >
                     <Book book={book} />
                     <CreateExchangeLink user={user} otherUser={otherUser} bookId={book.bookID} createExchange={createExchange}/>
                 </div>
@@ -436,7 +445,10 @@ export const AccountPageBooksDisplay: React.FC<AccountPageBooksDisplayProps> = (
     }
 
     return (
-        <div id="AccountPageBooksDisplay" data-testid="account-page-books-display">
+        <div 
+            id="AccountPageBooksDisplay" 
+            data-testid="account-page-books-display"
+        >
             {books.length > 0 ? generateMainContent() : noBooksText}
         </div>
     )

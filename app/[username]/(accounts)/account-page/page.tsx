@@ -49,6 +49,7 @@ const OtherUserAccountPageComponent: React.FC<{
                 <LocationDisplay userToGetLocation={otherUser} getLocation={getLocation}/>
             </div>
             <div>
+                <h2>Books:</h2>
                 <AccountPageBooksDisplay 
                     user={user} 
                     otherUser={otherUser} 
