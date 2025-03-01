@@ -4,6 +4,7 @@ import ReadTransactions from "@/app/(transactions)/ReadTransactions";
 import { checkLogin } from "@/app/helpers";
 import { BookType } from "@/app/types";
 import DatabaseTypes from "@/src/types/entityTypes";
+import { redirect } from "next/navigation";
 import { IndividualRatingDisplayProps, RecentRatingObject } from "./components";
 // Define requests for account page
 
@@ -276,4 +277,5 @@ export const createExchange: createExchangeType = async (user, otherUser, bookId
     )
 
     // Redirect user to create new exchange page using exchange id.
+    redirect(`/${user}/${newExchange.ExchangeID}/create-terms-of-exchange`);
 }
