@@ -1,9 +1,12 @@
+'use client';
+
 import { useState } from "react";
+import { changeEmailType, changeLocationType, changePasswordType, changeUsernameType } from "./requests";
 
 // Define the type for ChangeUsername's Props
 interface ChangeUsernameProps {
     user: string;
-    changeUsername: (oldUsername: string, newUsername: string) => string;
+    changeUsername: changeUsernameType;
 };
 
 /**
@@ -44,7 +47,7 @@ export const ChangeUsername: React.FC<ChangeUsernameProps> = ({ user, changeUser
 // Define the type for ChangeEmail's Props
 interface ChangeEmailProps {
     user: string;
-    changeEmail: (username: string, newEmail: string) => string;
+    changeEmail: changeEmailType;
 };
 
 /**
@@ -106,7 +109,7 @@ export const ChangeEmail: React.FC<ChangeEmailProps> = ({ user, changeEmail }) =
 // Define the type for ChangeLocation's Props
 interface ChangeLocationProps {
     user: string;
-    changeLocation: (username: string, newLocation: string) => string;
+    changeLocation: changeLocationType;
 };
 
 /**
@@ -158,7 +161,7 @@ export const ChangeLocation: React.FC<ChangeLocationProps> = ({ user, changeLoca
 // Define the type for ChangePassword's Props
 interface ChangePasswordProps {
     user: string;
-    changePassword: (username: string, oldHashedPassword: string, newHashedPassword: string, salt: string) => string;
+    changePassword: changePasswordType;
 };
 
 /**
@@ -213,8 +216,8 @@ export const ChangePassword: React.FC<ChangePasswordProps> = ({ user, changePass
         // INSERT HASHING HERE
 
         // Change the password and set the message
-        const returnMessage = changePassword(user, oldPassword, newPassword, '');
-        setMessage(returnMessage);
+        changePassword(user, oldPassword, newPassword, '')
+            .then(res => setMessage(res));
     };
 
     return (

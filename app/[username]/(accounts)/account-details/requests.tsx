@@ -5,13 +5,18 @@ import ReadTransactions from "@/app/(transactions)/ReadTransactions";
 import UpdateTransactions from "@/app/(transactions)/UpdateTransactions";
 import { checkEmail, checkLogin } from "@/app/helpers";
 
+export type changeUsernameType = (
+    oldUsername: string,
+    newUsername: string
+) => Promise<string>;
+
 /**
  * Changes a user's username. If username already taken, returns an error.
  * @param oldUsername Username to change from.
  * @param newUsername Username to change to.
  * @returns Error message or updated record.
  */
-export const changeUsername = async (oldUsername: string, newUsername: string) => {
+export const changeUsername: changeUsernameType = async (oldUsername, newUsername) => {
     //Confirm oldUsername is correct type
     if (typeof oldUsername !== 'string') {
         // Type of oldUsername is incorrect
@@ -35,7 +40,9 @@ export const changeUsername = async (oldUsername: string, newUsername: string) =
     checkLogin(userId);
 
     // Update username
-    return await UpdateTransactions.updateUsernameT(userId, newUsername)
+    await UpdateTransactions.updateUsernameT(userId, newUsername)
+
+    return 'Success';
 }
 
 
@@ -70,6 +77,12 @@ const updateUser = async (username: string, newData: NewUserData) => {
     return await UpdateTransactions.updateUserDetailsT(userId, newData)
 }
 
+
+export type changeEmailType = (
+    username: string,
+    email: string
+) => Promise<string>;
+
 /**
  * Updates the user's email address. If email is not valid, returns an
  * error. If the username isn't valid, returns an error.
@@ -77,7 +90,7 @@ const updateUser = async (username: string, newData: NewUserData) => {
  * @param email Email to update to.
  * @returns An error message or the updated record.
  */
-export const changeEmail = async (username: string, email: string) => {
+export const changeEmail: changeEmailType = async (username, email) => {
     // Confirm email is correct type
     if (typeof email !== 'string') {
         // Type of email is incorrect
@@ -91,8 +104,16 @@ export const changeEmail = async (username: string, email: string) => {
         return validEmail;
     }
 
-    return await updateUser(username, {Email: email})
+    await updateUser(username, {Email: email})
+    
+    return 'Success'
 }
+
+
+export type changeLocationType = (
+    username: string,
+    location: string
+) => Promise<string>
 
 /**
  * Updates the user's location. If the username isn't valid, 
@@ -101,7 +122,7 @@ export const changeEmail = async (username: string, email: string) => {
  * @param location Location to update to.
  * @returns An error message or the updated record.
  */
-export const changeLocation = async (username: string, location: string) => {
+export const changeLocation: changeLocationType = async (username, location) => {
     // Confirm location is correct type
     if (typeof location !== 'string') {
         // Type of location is incorrect
@@ -110,8 +131,17 @@ export const changeLocation = async (username: string, location: string) => {
     }
 
     // Update location
-    return await updateUser(username, {Location: location})
+    await updateUser(username, {Location: location})
+
+    return 'Success';
 }
+
+export type changePasswordType = (
+    username: string,
+    oldHashedPassword: string,
+    newHashedPassword: string,
+    salt: string
+) => Promise<string>
 
 /**
  * Change a user's password and salt if the old password is correct. If not, 
@@ -122,11 +152,11 @@ export const changeLocation = async (username: string, location: string) => {
  * @param salt Salt to change to.
  * @returns The updated record or an error message.
  */
-export const changePassword = async (
-    username: string,
-    oldHashedPassword: string,
-    newHashedPassword: string,
-    salt: string
+export const changePassword: changePasswordType = async (
+    username,
+    oldHashedPassword,
+    newHashedPassword,
+    salt
 ) => {
     // Confirm oldHashedPassword is correct type
     if (typeof oldHashedPassword !== 'string') {
@@ -170,8 +200,10 @@ export const changePassword = async (
     }
 
     // Update password
-    return await updateUser(username, {
+    await updateUser(username, {
         HashedPassword: newHashedPassword,
         Salt: salt
     });
+
+    return 'Success';
 }
