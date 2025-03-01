@@ -71,6 +71,7 @@ export const ExchangeList: React.FC<ExchangeListProps> = ({
 // Define Exchanges' props
 interface ExchangesProps {
     user: string;
+    otherUser: string | null;
     getExchanges: getExchangesType;
     deleteExchange: deletePendingExchangeType;
 }
@@ -84,16 +85,18 @@ export interface ExchangesType {
 /**
  * Displays a list of exchanges that are in each of the three states: pending, current and complete.
  * @param user - username of logged in user
+ * @param otherUser - username of optional second user. If this user is provided, only exchanges between
+ * user and otherUser are displayed.
  * @param getExchanges - function to get all the exchanges to render
  * @param deleteExchange - function to delete an exchange
  * @returns A react component
  */
-export const Exchanges: React.FC<ExchangesProps> = ({ user, getExchanges, deleteExchange }) => {
+export const Exchanges: React.FC<ExchangesProps> = ({ user, otherUser, getExchanges, deleteExchange }) => {
     const [exchanges, setExchanges] = useState<ExchangesType>({"pending": [], "current": [], "complete": []});
 
     // On mount, get the exchanges
     useEffect(() => {
-        getExchanges(user, null)
+        getExchanges(user, otherUser)
             .then(res => {
                 if (typeof res === 'string') {
                     redirect('/asdfas')
