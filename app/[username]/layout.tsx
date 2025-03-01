@@ -1,17 +1,24 @@
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 import { Navbar } from "../shared_components";
 import styles from "./layout.module.css";
 
 export default async function LoggedInLayout({
-  children,
-  params
+  children
 }: Readonly<{
   children: React.ReactNode;
-  params: Promise<{ username: string }>;
 }>) {
+  const cookie = (await cookies()).get('username');
+
+  // User not logged in - redirect to home page
+  if (cookie === undefined) {
+    redirect('/')
+  }
+
   return (
     <html lang="en">
       <body className={styles.grid}>
-        <Navbar user={(await params).username} />
+        <Navbar user={cookie.value} />
         {children}
       </body>
     </html>

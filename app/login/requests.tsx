@@ -2,6 +2,7 @@
 // Define the requests for the login page
 import ReadTransactions from '@/app/(transactions)/ReadTransactions';
 import UpdateTransactions from '@/app/(transactions)/UpdateTransactions';
+import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 
 export type loginAttemptType = (
@@ -45,6 +46,16 @@ export const loginAttempt: loginAttemptType = async (username, password) => {
     // Password correct - update time of last login
     const newLastLogin = (new Date()).toISOString();
     await UpdateTransactions.updateLastLoginT(userId, newLastLogin);
+
+    // Add username to cookies
+    (await cookies()).set({
+        name: 'username',
+        value: username,
+        // Set max age of cookie to match session time limit
+        maxAge: process.env.SESSION_TIME_LIMIT * 3600,
+        // Ensure the cookie can only be used on this site
+        sameSite: 'strict'
+    });
 
     redirect(`/${username}/current-exchanges`);
 };
