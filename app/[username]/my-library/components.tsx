@@ -1,8 +1,9 @@
 'use client';
 
-import { JSX, use, useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Book, DeleteButton, MultiSelect } from "../../shared_components";
 import { BookType } from "../../types";
+import { addBookType, createGroupType, deleteBookType, deleteGroupType, getGroupsType, manageBookType } from "./requests";
 
 
 // Define groups object type
@@ -22,10 +23,8 @@ interface ManageBookProps {
     book: BookType;
     groups: GroupsType;
     removeContent: Function;
-    setGroups: (
-        selectedOptions: selectedOptionsType
-    ) => void;
-    deleteRequest: Function;
+    setGroups: (selectedOptions: selectedOptionsType) => void;
+    deleteRequest: () => void;
 };
 
 
@@ -81,15 +80,8 @@ interface ManageBooksListProps {
     books: Array<BookType>;
     groups: GroupsType;
     removeContent: (bookID: number) => void;
-    setGroups: (
-        selectedOptions: selectedOptionsType,
-        bookID: number,
-        user: string
-    ) => void;
-    deleteRequest: (
-        bookID: number,
-        user: string
-    ) => void;
+    setGroups: (selectedOptions: selectedOptionsType, bookID: number, user: string) => void;
+    deleteRequest: (bookID: number, user: string) => void;
     user: string;
 }
 
@@ -139,20 +131,10 @@ export const ManageBooksList: React.FC<ManageBooksListProps> = ({
 // Define type for ManageGroups' props
 interface ManageGroupsProps {
     user: string,
-    getGroups: (user: string) => {
-        groups: GroupsType,
-        books: Array<BookType>
-    },
-    deleteGroup: Function,
-    deleteBook: (
-        bookID: number,
-        user: string
-    ) => void,
-    setGroups: (
-        selectedOptions: selectedOptionsType,
-        bookID: number,
-        user: string
-    ) => void
+    getGroups: getGroupsType,
+    deleteGroup: deleteGroupType,
+    deleteBook: deleteBookType,
+    setGroups: manageBookType
 };
 
 /**
@@ -179,9 +161,16 @@ export const ManageGroups: React.FC<ManageGroupsProps> = ({
 
     // Get the groups and books from the server
     useEffect(() => {
-        const { groups, books } = getGroups(user);
-        setGroupsState(groups);
-        setBooks(books);
+        getGroups(user)
+            .then(res => {
+                if (typeof res === 'string') {
+                    console.error(res)
+                } else {
+                    const { groups, books } = res;
+                    setGroupsState(groups);
+                    setBooks(books);
+                }
+            })
 
     }, []);
     
@@ -298,7 +287,7 @@ export const ManageGroups: React.FC<ManageGroupsProps> = ({
 // Define type for CreateGroup's props
 interface CreateGroupProps {
     user: string;
-    createGroup: (user: string, groupName: string) => string;
+    createGroup: createGroupType;
 }
 
 /**
@@ -318,8 +307,12 @@ export const CreateGroup: React.FC<CreateGroupProps> = ({user, createGroup}) => 
      */
     const submitHandler = (e: React.MouseEvent<HTMLButtonElement>) => {
         e.preventDefault();
-        const response = createGroup(user, groupName);
-        setMessage(response);
+        createGroup(user, groupName)
+            .then(res => {
+                if (typeof res === 'string') {
+                    setMessage(res);
+                }
+            });
     };
 
     // Validate if the group name is empty or is the default group name
@@ -342,7 +335,7 @@ export const CreateGroup: React.FC<CreateGroupProps> = ({user, createGroup}) => 
 // Define type for AddBook's props
 interface AddBookProps {
     user: string;
-    addBook: (user: string, title: string, author: string, tags: Array<string>) => string;
+    addBook: addBookType;
 }
 
 /**
@@ -389,9 +382,9 @@ export const AddBook: React.FC<AddBookProps> = ({user, addBook}) => {
         // Prevent default form submission (refreshing page)
         e.preventDefault();
         // Send request to add book
-        const response = addBook(user, title, author, tags);
-        // Display message
-        setMessage(response);
+        addBook(user, title, author, tags)
+            .then(res => setMessage(res));
+
         // Reset form
         setTitle("");
         setAuthor("");
