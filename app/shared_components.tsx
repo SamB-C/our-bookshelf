@@ -197,7 +197,7 @@ export const MultiSelect: React.FC<MultiSelectProps> = ({options, buttonText, su
                 return (
                     <div key={index}>
                         <input type="checkbox" data-testid={`option-${index + 1}`} 
-                                name={option} checked={options[option]} 
+                                name={option} defaultChecked={options[option]} 
                                 onClick={toggleOption} />
                         <label htmlFor={option}>{option}</label>
                     </div>
