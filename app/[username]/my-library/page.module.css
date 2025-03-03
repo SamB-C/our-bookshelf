@@ -13,6 +13,8 @@
 
 .createGroup {
     grid-area: createGroup;
+    display: grid;
+    place-content: center;
 }
 
 .addBook {

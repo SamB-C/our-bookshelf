@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Book, DeleteButton, MultiSelect } from "../../shared_components";
 import { BookType } from "../../types";
+import createGroupStyles from './CreateGroup.module.css';
 import manageBookStyles from './ManageBook.module.css';
 import manageGroupsStyles from './ManageGroups.module.css';
 import { addBookType, createGroupType, deleteBookType, deleteGroupType, getGroupsType, manageBookType } from "./requests";
@@ -335,12 +336,19 @@ export const CreateGroup: React.FC<CreateGroupProps> = ({user, createGroup}) => 
     const isDisabled = groupName === "" || groupName === "My Books";
 
     return (
-        <div id="CreateGroup" data-testid="create-group">
+        <div id="CreateGroup" data-testid="create-group" className={createGroupStyles.grid}>
             <h2>Create Group</h2>
             <input type="text" id="groupName" data-testid="group-name" 
                 placeholder="Group Name" onChange={(e) => setGroupName(e.target.value)}/>
-            <button type="submit" onClick={submitHandler} 
-                disabled={isDisabled} data-testid="create-group-button">Submit</button>
+            <button 
+                type="submit" 
+                onClick={submitHandler} 
+                disabled={isDisabled} 
+                data-testid="create-group-button"
+                className={createGroupStyles.button}
+            >
+                Submit
+            </button>
             <p>{message}</p>
         </div>
     )
