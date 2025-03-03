@@ -3,8 +3,8 @@
 import { useEffect, useState } from "react";
 import { Book, DeleteButton, MultiSelect } from "../../shared_components";
 import { BookType } from "../../types";
+import manageBookStyles from './ManageBook.module.css';
 import { addBookType, createGroupType, deleteBookType, deleteGroupType, getGroupsType, manageBookType } from "./requests";
-
 
 // Define groups object type
 export type GroupsType = Array<{
@@ -57,19 +57,27 @@ export const ManageBook: React.FC<ManageBookProps> = ({
     })
 
     return (
-        <div id="ManageBook" data-testid="manage-book">
+        <div 
+            id="ManageBook" 
+            data-testid="manage-book"
+            className={manageBookStyles.grid}
+        >
             <Book book={book} />
-            <MultiSelect 
-                options={options} 
-                buttonText="Set Groups" 
-                submitHandler={setGroups} 
-                errorMessage="Create a group to be able to add books to a group"
-            />
-            <DeleteButton 
-                deleteRequest={deleteRequest}
-                deleteContent={removeContent}
-                warningMessage="Warning: You cannot undo this action. Deleting a book is permanent. Do you wish to proceed?"
-            />
+            <div className={manageBookStyles.button}>
+                <MultiSelect 
+                    options={options} 
+                    buttonText="Set Groups" 
+                    submitHandler={setGroups} 
+                    errorMessage="Create a group to be able to add books to a group"
+                />
+            </div>
+            <div className={manageBookStyles.button}>
+                <DeleteButton 
+                    deleteRequest={deleteRequest}
+                    deleteContent={removeContent}
+                    warningMessage="Warning: You cannot undo this action. Deleting a book is permanent. Do you wish to proceed?"
+                />
+            </div>
         </div>
     )
 };
