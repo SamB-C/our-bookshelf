@@ -203,12 +203,18 @@ export const ManageGroups: React.FC<ManageGroupsProps> = ({
 
 
     // Get the Ids of the books in the current group
-    const bookIDs = groups.filter(group => {
+    const group = groups.filter(group => {
         return group.name === currentGroup
-    })[0].books;
+    })[0];
 
-    // Get all books to be displayed
-    const booksInGroup = books.filter(book => bookIDs?.includes(book.bookID));
+
+    let booksInGroup: Array<BookType> = []
+    if (group !== undefined) {
+        // Get all books to be displayed
+        const bookIDs = group.books
+        booksInGroup = books.filter(book => bookIDs?.includes(book.bookID));
+    }
+
 
     /**
      * Removes a book from the component's state
