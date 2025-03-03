@@ -231,16 +231,16 @@ export const MultiSelect: React.FC<MultiSelectProps> = ({options, buttonText, su
 
 
     // If there are options, display the submit button. Otherwise, display the cancel button.
-    const closeButton = optionsExist ? 
-        <button data-testid="submit-button" onClick={handleSubmitClick}>Submit</button>
-        : <button data-testid="cancel-button" onClick={closeDialog}>Close</button>;
+    const submitButton = <button data-testid="submit-button" onClick={handleSubmitClick}>Submit</button>
+    const cancelButton = <button data-testid="cancel-button" onClick={closeDialog}>Close</button>
     
     return (
         <div id="MultiSelect" data-testid="multi-select">
             <button onClick={openDialog} data-testid="multi-select-button">{buttonText}</button>
             <dialog ref={ref} data-testid="multi-select-dialog">
                 {checkboxOptions}
-                {closeButton}
+                {optionsExist ? submitButton: null}
+                {cancelButton}
             </dialog>
         </div>
     )
