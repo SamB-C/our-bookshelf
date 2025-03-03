@@ -264,12 +264,14 @@ export const ManageGroups: React.FC<ManageGroupsProps> = ({
                     ...group,
                     books: [...group.books, bookID]
                 }
-            } else {
+            } else if (group.name !== "My Books") {
                 // If the group is not selected, remove the book from the group
                 return {
                     ...group,
                     books: group.books.filter(id => id !== bookID)
                 }
+            } else {
+                return group
             }
         }))
         // Send request to server to update groups
