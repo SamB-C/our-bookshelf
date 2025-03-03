@@ -3,6 +3,7 @@
     grid-template-rows: 3fr 2fr 2fr;
     padding: 20;
     border: 1px solid black;
+    margin: 20;
 }
 
 .button {
