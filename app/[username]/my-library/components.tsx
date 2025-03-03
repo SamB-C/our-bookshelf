@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Book, DeleteButton, MultiSelect } from "../../shared_components";
 import { BookType } from "../../types";
 import manageBookStyles from './ManageBook.module.css';
+import manageGroupsStyles from './ManageGroups.module.css';
 import { addBookType, createGroupType, deleteBookType, deleteGroupType, getGroupsType, manageBookType } from "./requests";
 
 // Define groups object type
@@ -270,9 +271,16 @@ export const ManageGroups: React.FC<ManageGroupsProps> = ({
 
     return (
         <div id="ManageGroups" data-testid="manage-groups">
-            <select data-testid="select" defaultValue={"My Books"} onChange={changeGroup}>
-                {selectOptions}
-            </select>
+            <div className={manageGroupsStyles.selectContainer}>
+                <select 
+                    data-testid="select" 
+                    defaultValue={"My Books"} 
+                    onChange={changeGroup}
+                    className={manageGroupsStyles.select}
+                >
+                    {selectOptions}
+                </select>
+            </div>
             <ManageBooksList
                 books={booksInGroup}
                 groups={groups}
