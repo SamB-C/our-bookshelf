@@ -1,0 +1,20 @@
+.grid {
+    display: grid;
+    grid-template-columns: 7fr 3fr;
+    grid-template-rows: min-content min-content;
+    grid-template-areas: 
+        "manageGroups createGroup"
+        "manageGroups addBook    ";
+}
+
+.manageGroups {
+    grid-area: manageGroups;
+}
+
+.createGroup {
+    grid-area: createGroup;
+}
+
+.addBook {
+    grid-area: addBook;
+}

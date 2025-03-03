@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import React from "react";
 import { AddBook, CreateGroup, ManageGroups } from "./components";
+import styles from './page.module.css';
 import { addBook, createGroup, deleteBook, deleteGroup, getGroups, manageBook } from "./requests";
 
 // Define title and description of page
@@ -12,8 +13,8 @@ export const metadata: Metadata = {
 
 const PageComponent: React.FC<{user: string}> = ({ user }) => {
     return (
-        <div>
-            <div>
+        <div className={styles.grid}>
+            <div className={styles.manageGroups}>
                 <ManageGroups 
                     user={user} 
                     getGroups={getGroups}
@@ -22,13 +23,13 @@ const PageComponent: React.FC<{user: string}> = ({ user }) => {
                     setGroups={manageBook}
                 />
             </div>
-            <div>
+            <div className={styles.createGroup}>
                 <CreateGroup 
                     user={user}
                     createGroup={createGroup}
                 />
             </div>
-            <div>
+            <div className={styles.addBook}>
                 <AddBook 
                     user={user}
                     addBook={addBook}
