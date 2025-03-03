@@ -125,6 +125,24 @@ const getUserGroupsT = async (userId: number) => {
     return groups.map(group => group.GroupID);
 }
 
+/**
+ * Gets the group ID of the "My Books" group for a user
+ * @params userId ID of user to get ID for.
+ * @returns The group ID
+ */
+const getMyBooksGroupIdT = async (userId: number) => {
+    const group = await prisma.groups.findFirst({
+        select: {
+            GroupID: true
+        },
+        where: {
+            UserID: userId,
+            Name: "My Books"
+        }
+    });
+    return group?.GroupID;
+}
+
 
 /**
  * Finds the date of user's last log in. Must be called
@@ -458,6 +476,7 @@ const ReadTransactions = {
     getUserIdT,
     getUserLocationT,
     getUserGroupsT,
+    getMyBooksGroupIdT,
     getLastLoginT,
     getBooksT,
     getBooksWithTitleT,

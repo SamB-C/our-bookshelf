@@ -147,6 +147,14 @@ export const manageBook: manageBookType = async (
         }
     });
 
+    // By default add back on My Books group.
+    const myBooksGroupId = await ReadTransactions.getMyBooksGroupIdT(userId);
+    if (myBooksGroupId === undefined) {
+        return "User has no group called My Books"
+    }
+    groups.push(myBooksGroupId);
+    console.log(groups);
+
     // Check for errors
     if (errors.length !== 0) {
         return errors
