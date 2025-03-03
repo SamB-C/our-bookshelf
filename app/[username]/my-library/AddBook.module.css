@@ -1,0 +1,57 @@
+.grid {
+    display: grid;
+    grid-template-rows: 3fr 2fr 2fr;
+    grid-auto-rows: 2fr;
+    padding: 20;
+    border: 1px solid black;
+    margin: 20;
+}
+
+.input {
+    display: grid;
+    grid-template-columns: 2fr 4fr;
+    place-content: center;
+}
+
+.tags {
+    display: flex;
+}
+
+.tags h4 {
+    margin-right: 10;
+}
+
+.tags p {
+    justify-self: center;
+    align-self: center;
+}
+
+.tagInput {
+    display: grid;
+    grid-template-columns: 2fr 4fr;
+    place-content: center;
+    grid-template-areas: 
+        "label  input"
+        "button button";
+    row-gap: 10;
+}
+
+.label {
+    grid-area: label;
+}
+
+.tagTextInput {
+    grid-area: input;
+}
+
+.tagButton {
+    grid-area: button;
+    width: 50%;
+    place-self: center;
+}
+
+.addBookButton {
+    width: 50%;
+    height: 50%;
+    place-self: center;
+}

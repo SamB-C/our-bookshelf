@@ -18,5 +18,7 @@
 }
 
 .addBook {
+    display: grid;
+    place-content: center;
     grid-area: addBook;
 }

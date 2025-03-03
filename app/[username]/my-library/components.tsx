@@ -1,8 +1,10 @@
 'use client';
 
 import { useEffect, useState } from "react";
+import bookStyles from '../../books.module.css';
 import { Book, DeleteButton, MultiSelect } from "../../shared_components";
 import { BookType } from "../../types";
+import addBookStyles from './AddBook.module.css';
 import createGroupStyles from './CreateGroup.module.css';
 import manageBookStyles from './ManageBook.module.css';
 import manageGroupsStyles from './ManageGroups.module.css';
@@ -381,9 +383,9 @@ export const AddBook: React.FC<AddBookProps> = ({user, addBook}) => {
 
 
     // Define html for rendering tags
-    const tagElements = tags.map((tag, index) => {
-        return (<p key={index}>{tag}</p>);
-    });
+    const tagElements = tags.length !== 0 ? tags.map((tag, index) => {
+        return (<p key={index} className={bookStyles.tag}>{tag}</p>);
+    }) : <p><i>Add a tag</i></p>;
 
     /**
      * Adds a tag to the list of tags
@@ -421,31 +423,49 @@ export const AddBook: React.FC<AddBookProps> = ({user, addBook}) => {
     const addBookButtonIsDisabled = title === "" || author === "";
 
     return (
-        <div id="AddBook" data-testid="add-book">
+        <div id="AddBook" data-testid="add-book" className={addBookStyles.grid}>
             <h2>Add Book</h2>
-            <div>
+            <div className={addBookStyles.input}>
                 <label htmlFor="title">Title</label>
                 <input type="text" id="title" placeholder="Title" value={title}
                     onChange={e => setTitle(e.target.value)}/>
             </div>
-            <div>
+            <div className={addBookStyles.input}>
                 <label htmlFor="author">Author</label>
                 <input type="text" id="author" placeholder="Author" value={author}
                     onChange={e => setAuthor(e.target.value)}/>
             </div>
-            <h4>Tags</h4>
-            {tagElements}
-            <div>
-                <label htmlFor="tag">Tag</label>
-                <input type="text" id="tag" placeholder="Tag" value={tagInput}
-                    onChange={e => setTagInput(e.target.value)}/>
-                <button type="submit" data-testid="tags-submit-button" 
-                    onSubmit={onTagSubmit} disabled={tagsButtonIsDisabled}>
+            <div className={addBookStyles.tags}>
+                <h4>Tags:</h4>
+                {tagElements}
+            </div>
+            <div className={addBookStyles.tagInput}>
+                <label htmlFor="tag" className={addBookStyles.label}>Tag</label>
+                <input 
+                    type="text" 
+                    id="tag" 
+                    placeholder="Tag" 
+                    value={tagInput}
+                    onChange={e => setTagInput(e.target.value)}
+                    className={addBookStyles.tagTextInput}
+                />
+                <button 
+                    type="submit" 
+                    data-testid="tags-submit-button" 
+                    onSubmit={onTagSubmit} 
+                    disabled={tagsButtonIsDisabled}
+                    className={addBookStyles.tagButton}
+                >
                     Add Tag
                 </button>
             </div>
-            <button type="submit" data-testid="add-book-button" 
-                onSubmit={onAddBook} disabled={addBookButtonIsDisabled}>
+            <button 
+                type="submit" 
+                data-testid="add-book-button" 
+                onSubmit={onAddBook} 
+                disabled={addBookButtonIsDisabled}
+                className={addBookStyles.addBookButton}
+            >
                 Add Book
             </button>
             <p>{message}</p>
