@@ -146,7 +146,8 @@ interface ManageGroupsProps {
     getGroups: getGroupsType,
     deleteGroup: deleteGroupType,
     deleteBook: deleteBookType,
-    setGroups: manageBookType
+    setGroups: manageBookType,
+    update: boolean
 };
 
 /**
@@ -164,7 +165,8 @@ export const ManageGroups: React.FC<ManageGroupsProps> = ({
     getGroups,
     deleteGroup,
     deleteBook,
-    setGroups
+    setGroups,
+    update
 }) => {
     // Set state for the groups and books
     const [groups, setGroupsState] = useState<GroupsType>([]);
@@ -184,7 +186,7 @@ export const ManageGroups: React.FC<ManageGroupsProps> = ({
                 }
             })
 
-    }, []);
+    }, [update]);
     
     // Create the options for the select element
     const selectOptions = groups.map((group, index) => {
@@ -318,6 +320,7 @@ export const ManageGroups: React.FC<ManageGroupsProps> = ({
 interface CreateGroupProps {
     user: string;
     createGroup: createGroupType;
+    updateManageGroups: () => void;
 }
 
 /**
@@ -326,7 +329,7 @@ interface CreateGroupProps {
  * @param createGroup Function to create a group
  * @returns A react component
  */
-export const CreateGroup: React.FC<CreateGroupProps> = ({user, createGroup}) => {
+export const CreateGroup: React.FC<CreateGroupProps> = ({user, createGroup, updateManageGroups }) => {
     // Create state for message and group name
     const [message, setMessage] = useState<string>("");
     const [groupName, setGroupName] = useState<string>("");
@@ -342,6 +345,7 @@ export const CreateGroup: React.FC<CreateGroupProps> = ({user, createGroup}) => 
                 if (typeof res === 'string') {
                     setMessage(res);
                 }
+                updateManageGroups();
             });
     };
 
