@@ -247,6 +247,7 @@ export const ManageGroups: React.FC<ManageGroupsProps> = ({
     const deleteContent = (groupName: string) => {
         // Remove group from list of groups
         setGroupsState(groups.filter(group => group.name !== groupName));
+        setCurrentGroup("My Books");
     };
 
     /**
@@ -278,6 +279,14 @@ export const ManageGroups: React.FC<ManageGroupsProps> = ({
         setGroups(selectedOptions, bookID, user);
     }
 
+    const deleteGroupButton = (
+        <DeleteButton 
+            deleteRequest={() => deleteGroup(user, currentGroup)}
+            deleteContent={() => deleteContent(currentGroup)}
+            warningMessage="Warning: deleting a group is permanent, you will not be able to undo this action. Do you wish to proceed?"
+        />
+    )
+
     return (
         <div id="ManageGroups" data-testid="manage-groups">
             <div className={manageGroupsStyles.selectContainer}>
@@ -298,11 +307,7 @@ export const ManageGroups: React.FC<ManageGroupsProps> = ({
                 deleteRequest={deleteRequest}
                 user={user}
             />
-            <DeleteButton 
-                deleteRequest={() => deleteGroup(user, currentGroup)}
-                deleteContent={deleteContent}
-                warningMessage="Warning: deleting a group is permanent, you will not be able to undo this action. Do you wish to proceed?"
-            />
+            {currentGroup === "My Books" ? null : deleteGroupButton}
         </div>
     )
 }
