@@ -5,7 +5,7 @@
 // Imports
 import Image from "next/image";
 import Link from "next/link";
-import React, { useRef, useState } from "react";
+import React, { MouseEvent, useRef, useState } from "react";
 import bookStyles from './books.module.css';
 import exchangeStyles from './exchanges.module.css';
 import navbarStyles from './navbar.module.css';
@@ -187,10 +187,10 @@ export const MultiSelect: React.FC<MultiSelectProps> = ({options, buttonText, su
                 /**
                  * Toggles whether the option is selected or not in state.
                  */
-                const toggleOption = () => {
+                const toggleOption = (e: React.ChangeEvent<HTMLInputElement>) => {
                     setSelectedOptions({
                         ...selectedOptions,
-                        [option]: !selectedOptions[option]
+                        [option]: e.target.checked
                     });
                 };
                 // Create textbox and label for each option
@@ -198,7 +198,7 @@ export const MultiSelect: React.FC<MultiSelectProps> = ({options, buttonText, su
                     <div key={index}>
                         <input type="checkbox" data-testid={`option-${index + 1}`} 
                                 name={option} defaultChecked={options[option]} 
-                                onClick={toggleOption} />
+                                onChange={toggleOption}/>
                         <label htmlFor={option}>{option}</label>
                     </div>
                 )

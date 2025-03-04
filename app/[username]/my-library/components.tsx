@@ -267,7 +267,7 @@ export const ManageGroups: React.FC<ManageGroupsProps> = ({
                     ...group,
                     books: [...group.books, bookID]
                 }
-            } else if (group.name !== "My Books") {
+            } else if (group.name !== "My Books" && !selectedOptions[group.name]) {
                 // If the group is not selected, remove the book from the group
                 return {
                     ...group,
