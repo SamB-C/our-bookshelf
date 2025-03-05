@@ -477,7 +477,7 @@ export const AddBook: React.FC<AddBookProps> = ({user, addBook}) => {
             <button 
                 type="submit" 
                 data-testid="add-book-button" 
-                onSubmit={onAddBook} 
+                onClick={onAddBook} 
                 disabled={addBookButtonIsDisabled}
                 className={addBookStyles.addBookButton}
             >
