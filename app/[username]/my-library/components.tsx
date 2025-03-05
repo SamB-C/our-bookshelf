@@ -467,7 +467,7 @@ export const AddBook: React.FC<AddBookProps> = ({user, addBook}) => {
                 <button 
                     type="submit" 
                     data-testid="tags-submit-button" 
-                    onSubmit={onTagSubmit} 
+                    onClick={onTagSubmit} 
                     disabled={tagsButtonIsDisabled}
                     className={addBookStyles.tagButton}
                 >

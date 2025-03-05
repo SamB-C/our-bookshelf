@@ -15,15 +15,19 @@
 
 .tags {
     display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
 }
 
 .tags h4 {
-    margin-right: 10;
+    margin: 0 10;
 }
 
 .tags p {
     justify-self: center;
     align-self: center;
+    margin: 0 3;
 }
 
 .tagInput {
