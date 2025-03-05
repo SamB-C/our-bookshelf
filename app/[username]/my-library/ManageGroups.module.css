@@ -1,0 +1,19 @@
+.selectContainer {
+    width: 100%;
+    display: grid;
+    place-content: center;
+}
+
+.select {
+    width: 100%;
+    border: 1px solid transparent;
+    background: white;
+    color: black;
+    font-size: xx-large;
+    padding: 10;
+    border-radius: 5;
+}
+
+.select:hover {
+    border: 1px solid black;
+}

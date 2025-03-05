@@ -11,7 +11,7 @@ import { BookType } from "@/app/types";
 // Define requests made by my library component
 
 // Type for getGroupsObjects
-type getGroupsObjectsType = (
+export type getGroupsObjectsType = (
     userId: number
 ) => Promise<GroupsType>;
 
@@ -37,7 +37,7 @@ export const getGroupsObjects: getGroupsObjectsType = async (userId: number) => 
 }
 
 // Type for getGroups request
-type getGroupsType = (
+export type getGroupsType = (
     username: string
 ) => Promise<string | {
     groups: GroupsType,
@@ -86,7 +86,7 @@ export const getGroups: getGroupsType = async (username) => {
 }
 
 
-type manageBookType = (
+export type manageBookType = (
     selectedOptions: selectedOptionsType,
     bookID: number,
     user: string
@@ -147,6 +147,14 @@ export const manageBook: manageBookType = async (
         }
     });
 
+    // By default add back on My Books group.
+    const myBooksGroupId = await ReadTransactions.getMyBooksGroupIdT(userId);
+    if (myBooksGroupId === undefined) {
+        return "User has no group called My Books"
+    }
+    groups.push(myBooksGroupId);
+    console.log(groups);
+
     // Check for errors
     if (errors.length !== 0) {
         return errors
@@ -165,7 +173,7 @@ export const manageBook: manageBookType = async (
 }
 
 
-type createGroupType = (
+export type createGroupType = (
     username: string,
     groupName: string
 ) => Promise<string | void>
@@ -217,7 +225,7 @@ export const createGroup: createGroupType = async (
 }
 
 
-type addBookType = (
+export type addBookType = (
     username: string,
     title: string,
     author: string,
@@ -281,7 +289,7 @@ export const addBook: addBookType = async (
 }
 
 
-type deleteBookType = (
+export type deleteBookType = (
     bookID: number,
     user: string
 ) => Promise<string | void>
@@ -338,7 +346,7 @@ export const deleteBook: deleteBookType = async (
 
 
 
-type deleteGroupType = (
+export type deleteGroupType = (
     user: string,
     groupName: string
 ) => Promise<string | void>

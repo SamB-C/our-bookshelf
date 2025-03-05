@@ -1,9 +1,14 @@
 'use client';
 
-import { JSX, use, useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import bookStyles from '../../books.module.css';
 import { Book, DeleteButton, MultiSelect } from "../../shared_components";
 import { BookType } from "../../types";
-
+import addBookStyles from './AddBook.module.css';
+import createGroupStyles from './CreateGroup.module.css';
+import manageBookStyles from './ManageBook.module.css';
+import manageGroupsStyles from './ManageGroups.module.css';
+import { addBookType, createGroupType, deleteBookType, deleteGroupType, getGroupsType, manageBookType } from "./requests";
 
 // Define groups object type
 export type GroupsType = Array<{
@@ -22,10 +27,8 @@ interface ManageBookProps {
     book: BookType;
     groups: GroupsType;
     removeContent: Function;
-    setGroups: (
-        selectedOptions: selectedOptionsType
-    ) => void;
-    deleteRequest: Function;
+    setGroups: (selectedOptions: selectedOptionsType) => void;
+    deleteRequest: () => void;
 };
 
 
@@ -58,19 +61,27 @@ export const ManageBook: React.FC<ManageBookProps> = ({
     })
 
     return (
-        <div id="ManageBook" data-testid="manage-book">
+        <div 
+            id="ManageBook" 
+            data-testid="manage-book"
+            className={manageBookStyles.grid}
+        >
             <Book book={book} />
-            <MultiSelect 
-                options={options} 
-                buttonText="Set Groups" 
-                submitHandler={setGroups} 
-                errorMessage="Create a group to be able to add books to a group"
-            />
-            <DeleteButton 
-                deleteRequest={deleteRequest}
-                deleteContent={removeContent}
-                warningMessage="Warning: You cannot undo this action. Deleting a book is permanent. Do you wish to proceed?"
-            />
+            <div className={manageBookStyles.button}>
+                <MultiSelect 
+                    options={options} 
+                    buttonText="Set Groups" 
+                    submitHandler={setGroups} 
+                    errorMessage="Create a group to be able to add books to a group"
+                />
+            </div>
+            <div className={manageBookStyles.button}>
+                <DeleteButton 
+                    deleteRequest={deleteRequest}
+                    deleteContent={removeContent}
+                    warningMessage="Warning: You cannot undo this action. Deleting a book is permanent. Do you wish to proceed?"
+                />
+            </div>
         </div>
     )
 };
@@ -81,15 +92,8 @@ interface ManageBooksListProps {
     books: Array<BookType>;
     groups: GroupsType;
     removeContent: (bookID: number) => void;
-    setGroups: (
-        selectedOptions: selectedOptionsType,
-        bookID: number,
-        user: string
-    ) => void;
-    deleteRequest: (
-        bookID: number,
-        user: string
-    ) => void;
+    setGroups: (selectedOptions: selectedOptionsType, bookID: number, user: string) => void;
+    deleteRequest: (bookID: number, user: string) => void;
     user: string;
 }
 
@@ -139,20 +143,11 @@ export const ManageBooksList: React.FC<ManageBooksListProps> = ({
 // Define type for ManageGroups' props
 interface ManageGroupsProps {
     user: string,
-    getGroups: (user: string) => {
-        groups: GroupsType,
-        books: Array<BookType>
-    },
-    deleteGroup: Function,
-    deleteBook: (
-        bookID: number,
-        user: string
-    ) => void,
-    setGroups: (
-        selectedOptions: selectedOptionsType,
-        bookID: number,
-        user: string
-    ) => void
+    getGroups: getGroupsType,
+    deleteGroup: deleteGroupType,
+    deleteBook: deleteBookType,
+    setGroups: manageBookType,
+    update: boolean
 };
 
 /**
@@ -170,7 +165,8 @@ export const ManageGroups: React.FC<ManageGroupsProps> = ({
     getGroups,
     deleteGroup,
     deleteBook,
-    setGroups
+    setGroups,
+    update
 }) => {
     // Set state for the groups and books
     const [groups, setGroupsState] = useState<GroupsType>([]);
@@ -179,11 +175,18 @@ export const ManageGroups: React.FC<ManageGroupsProps> = ({
 
     // Get the groups and books from the server
     useEffect(() => {
-        const { groups, books } = getGroups(user);
-        setGroupsState(groups);
-        setBooks(books);
+        getGroups(user)
+            .then(res => {
+                if (typeof res === 'string') {
+                    console.error(res)
+                } else {
+                    const { groups, books } = res;
+                    setGroupsState(groups);
+                    setBooks(books);
+                }
+            })
 
-    }, []);
+    }, [update]);
     
     // Create the options for the select element
     const selectOptions = groups.map((group, index) => {
@@ -202,14 +205,18 @@ export const ManageGroups: React.FC<ManageGroupsProps> = ({
 
 
     // Get the Ids of the books in the current group
-    const bookIDs = groups.map(group => {
-        if (group.name === currentGroup) {
-            return group.books;
-        }
+    const group = groups.filter(group => {
+        return group.name === currentGroup
     })[0];
 
-    // Get all books to be displayed
-    const booksInGroup = books.filter(book => bookIDs?.includes(book.bookID));
+
+    let booksInGroup: Array<BookType> = []
+    if (group !== undefined) {
+        // Get all books to be displayed
+        const bookIDs = group.books
+        booksInGroup = books.filter(book => bookIDs?.includes(book.bookID));
+    }
+
 
     /**
      * Removes a book from the component's state
@@ -242,6 +249,7 @@ export const ManageGroups: React.FC<ManageGroupsProps> = ({
     const deleteContent = (groupName: string) => {
         // Remove group from list of groups
         setGroupsState(groups.filter(group => group.name !== groupName));
+        setCurrentGroup("My Books");
     };
 
     /**
@@ -259,23 +267,40 @@ export const ManageGroups: React.FC<ManageGroupsProps> = ({
                     ...group,
                     books: [...group.books, bookID]
                 }
-            } else {
+            } else if (group.name !== "My Books" && !selectedOptions[group.name]) {
                 // If the group is not selected, remove the book from the group
                 return {
                     ...group,
                     books: group.books.filter(id => id !== bookID)
                 }
+            } else {
+                return group
             }
         }))
         // Send request to server to update groups
         setGroups(selectedOptions, bookID, user);
     }
 
+    const deleteGroupButton = (
+        <DeleteButton 
+            deleteRequest={() => deleteGroup(user, currentGroup)}
+            deleteContent={() => deleteContent(currentGroup)}
+            warningMessage="Warning: deleting a group is permanent, you will not be able to undo this action. Do you wish to proceed?"
+        />
+    )
+
     return (
         <div id="ManageGroups" data-testid="manage-groups">
-            <select data-testid="select" defaultValue={"My Books"} onChange={changeGroup}>
-                {selectOptions}
-            </select>
+            <div className={manageGroupsStyles.selectContainer}>
+                <select 
+                    data-testid="select" 
+                    defaultValue={"My Books"} 
+                    onChange={changeGroup}
+                    className={manageGroupsStyles.select}
+                >
+                    {selectOptions}
+                </select>
+            </div>
             <ManageBooksList
                 books={booksInGroup}
                 groups={groups}
@@ -284,11 +309,7 @@ export const ManageGroups: React.FC<ManageGroupsProps> = ({
                 deleteRequest={deleteRequest}
                 user={user}
             />
-            <DeleteButton 
-                deleteRequest={() => deleteGroup(user, currentGroup)}
-                deleteContent={deleteContent}
-                warningMessage="Warning: deleting a group is permanent, you will not be able to undo this action. Do you wish to proceed?"
-            />
+            {currentGroup === "My Books" ? null : deleteGroupButton}
         </div>
     )
 }
@@ -298,7 +319,8 @@ export const ManageGroups: React.FC<ManageGroupsProps> = ({
 // Define type for CreateGroup's props
 interface CreateGroupProps {
     user: string;
-    createGroup: (user: string, groupName: string) => string;
+    createGroup: createGroupType;
+    updateManageGroups: () => void;
 }
 
 /**
@@ -307,7 +329,7 @@ interface CreateGroupProps {
  * @param createGroup Function to create a group
  * @returns A react component
  */
-export const CreateGroup: React.FC<CreateGroupProps> = ({user, createGroup}) => {
+export const CreateGroup: React.FC<CreateGroupProps> = ({user, createGroup, updateManageGroups }) => {
     // Create state for message and group name
     const [message, setMessage] = useState<string>("");
     const [groupName, setGroupName] = useState<string>("");
@@ -318,20 +340,32 @@ export const CreateGroup: React.FC<CreateGroupProps> = ({user, createGroup}) => 
      */
     const submitHandler = (e: React.MouseEvent<HTMLButtonElement>) => {
         e.preventDefault();
-        const response = createGroup(user, groupName);
-        setMessage(response);
+        createGroup(user, groupName)
+            .then(res => {
+                if (typeof res === 'string') {
+                    setMessage(res);
+                }
+                updateManageGroups();
+            });
     };
 
     // Validate if the group name is empty or is the default group name
     const isDisabled = groupName === "" || groupName === "My Books";
 
     return (
-        <div id="CreateGroup" data-testid="create-group">
+        <div id="CreateGroup" data-testid="create-group" className={createGroupStyles.grid}>
             <h2>Create Group</h2>
             <input type="text" id="groupName" data-testid="group-name" 
                 placeholder="Group Name" onChange={(e) => setGroupName(e.target.value)}/>
-            <button type="submit" onClick={submitHandler} 
-                disabled={isDisabled} data-testid="create-group-button">Submit</button>
+            <button 
+                type="submit" 
+                onClick={submitHandler} 
+                disabled={isDisabled} 
+                data-testid="create-group-button"
+                className={createGroupStyles.button}
+            >
+                Submit
+            </button>
             <p>{message}</p>
         </div>
     )
@@ -342,7 +376,8 @@ export const CreateGroup: React.FC<CreateGroupProps> = ({user, createGroup}) => 
 // Define type for AddBook's props
 interface AddBookProps {
     user: string;
-    addBook: (user: string, title: string, author: string, tags: Array<string>) => string;
+    addBook: addBookType;
+    updateManageGroups: () => void;
 }
 
 /**
@@ -354,7 +389,7 @@ interface AddBookProps {
  * @param addBook Function to add a book to the user's library in the database 
  * @returns A react component
  */
-export const AddBook: React.FC<AddBookProps> = ({user, addBook}) => {
+export const AddBook: React.FC<AddBookProps> = ({user, addBook, updateManageGroups}) => {
     // Create state for title, author, tags, and message
     const [title, setTitle] = useState<string>("");
     const [author, setAuthor] = useState<string>("");
@@ -364,9 +399,9 @@ export const AddBook: React.FC<AddBookProps> = ({user, addBook}) => {
 
 
     // Define html for rendering tags
-    const tagElements = tags.map((tag, index) => {
-        return (<p key={index}>{tag}</p>);
-    });
+    const tagElements = tags.length !== 0 ? tags.map((tag, index) => {
+        return (<p key={index} className={bookStyles.tag}>{tag}</p>);
+    }) : <p><i>Add a tag</i></p>;
 
     /**
      * Adds a tag to the list of tags
@@ -389,9 +424,12 @@ export const AddBook: React.FC<AddBookProps> = ({user, addBook}) => {
         // Prevent default form submission (refreshing page)
         e.preventDefault();
         // Send request to add book
-        const response = addBook(user, title, author, tags);
-        // Display message
-        setMessage(response);
+        addBook(user, title, author, tags)
+            .then(res => {
+                setMessage(res);
+                updateManageGroups();
+            });
+
         // Reset form
         setTitle("");
         setAuthor("");
@@ -404,31 +442,49 @@ export const AddBook: React.FC<AddBookProps> = ({user, addBook}) => {
     const addBookButtonIsDisabled = title === "" || author === "";
 
     return (
-        <div id="AddBook" data-testid="add-book">
+        <div id="AddBook" data-testid="add-book" className={addBookStyles.grid}>
             <h2>Add Book</h2>
-            <div>
+            <div className={addBookStyles.input}>
                 <label htmlFor="title">Title</label>
                 <input type="text" id="title" placeholder="Title" value={title}
                     onChange={e => setTitle(e.target.value)}/>
             </div>
-            <div>
+            <div className={addBookStyles.input}>
                 <label htmlFor="author">Author</label>
                 <input type="text" id="author" placeholder="Author" value={author}
                     onChange={e => setAuthor(e.target.value)}/>
             </div>
-            <h4>Tags</h4>
-            {tagElements}
-            <div>
-                <label htmlFor="tag">Tag</label>
-                <input type="text" id="tag" placeholder="Tag" value={tagInput}
-                    onChange={e => setTagInput(e.target.value)}/>
-                <button type="submit" data-testid="tags-submit-button" 
-                    onSubmit={onTagSubmit} disabled={tagsButtonIsDisabled}>
+            <div className={addBookStyles.tags}>
+                <h4>Tags:</h4>
+                {tagElements}
+            </div>
+            <div className={addBookStyles.tagInput}>
+                <label htmlFor="tag" className={addBookStyles.label}>Tag</label>
+                <input 
+                    type="text" 
+                    id="tag" 
+                    placeholder="Tag" 
+                    value={tagInput}
+                    onChange={e => setTagInput(e.target.value)}
+                    className={addBookStyles.tagTextInput}
+                />
+                <button 
+                    type="submit" 
+                    data-testid="tags-submit-button" 
+                    onClick={onTagSubmit} 
+                    disabled={tagsButtonIsDisabled}
+                    className={addBookStyles.tagButton}
+                >
                     Add Tag
                 </button>
             </div>
-            <button type="submit" data-testid="add-book-button" 
-                onSubmit={onAddBook} disabled={addBookButtonIsDisabled}>
+            <button 
+                type="submit" 
+                data-testid="add-book-button" 
+                onClick={onAddBook} 
+                disabled={addBookButtonIsDisabled}
+                className={addBookStyles.addBookButton}
+            >
                 Add Book
             </button>
             <p>{message}</p>
