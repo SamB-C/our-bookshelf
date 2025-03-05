@@ -3,6 +3,7 @@
 import { BookList } from "@/app/shared_components";
 import { BookType } from "@/app/types";
 import React from "react";
+import searchStyles from './Search.module.css';
 import { getSearchResultsType } from "./requests";
 
 // Define Search's props
@@ -73,25 +74,31 @@ export const Search: React.FC<SearchProps> = ({ user, getSearchResults }) => {
     };
 
     return (
-        <div>
-            <div>
-                <input type="text" placeholder="Search by title" 
-                    onChange={e => setTitle(e.target.value)}/>
-                <div>
-                    <input type="text" placeholder="Input tag" 
-                        onChange={e => setTagInput(e.target.value)}/>
-                    <button data-testid="tag-submit" onClick={handleTagSubmit}
-                        disabled={title === ""}>
-                        Add tag
-                    </button>
-                    {tagElements}
-                </div>
+        <div className={searchStyles.grid}>
+            <input type="text" placeholder="Search by title" 
+                onChange={e => setTitle(e.target.value)}
+                className={searchStyles.searchBar}
+            />
+            <input type="text" placeholder="Input tag" 
+                onChange={e => setTagInput(e.target.value)}
+                className={searchStyles.tagInput}
+            />
+            <button data-testid="tag-submit" onClick={handleTagSubmit}
+                disabled={title === ""} className={searchStyles.tagButton}
+            >
+                Add tag
+            </button>
+            <div className={searchStyles.tags}>
+                {tagElements}
             </div>
             <button data-testid="search-button" onClick={handleSearch}
-                disabled={tagInput === ""}>
+                disabled={tagInput === ""} className={searchStyles.searchButton}
+            >
                 Search
             </button>
-            {content}
+            <div className={searchStyles.results}>
+                {content}
+            </div>
         </div>
     )
 }
