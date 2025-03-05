@@ -204,7 +204,8 @@ const getBooksT = async (userId: number) => {
             },
             Users: {
                 select: {
-                    Location: true
+                    Location: true,
+                    Username: true
                 }
             }
         }
@@ -331,7 +332,8 @@ const getBooksFromIdsT = async (bookIds: Array<number>) => {
                             select: {
                                 Users: {
                                     select: {
-                                        Location: true
+                                        Location: true,
+                                        Username: true
                                     }
                                 }
                             }
@@ -350,7 +352,8 @@ const getBooksFromIdsT = async (bookIds: Array<number>) => {
             title: book.Title,
             author: book.Author,
             tags: book.TagsInBook.map(tag => tag.Tags.Tag),
-            location: book.BooksInGroup[0].Groups.Users.Location
+            location: book.BooksInGroup[0].Groups.Users.Location,
+            user: book.BooksInGroup[0].Groups.Users.Username
         });
     }
     return books;

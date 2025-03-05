@@ -4,7 +4,8 @@ export interface BookType {
     title: string,
     author: string,
     tags: Array<string>,
-    location: string
+    location: string,
+    user: string
 }
 
 // Define Exchange type

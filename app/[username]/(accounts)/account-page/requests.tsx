@@ -195,7 +195,8 @@ export const getBooks: getBooksType = async (user) => {
             */
             tags: book.Books.TagsInBook.map(tag => tag.Tags.Tag),
             // Get User details from groupOfBooks[0].Users
-            location: groupOfBooks[0].Users.Location
+            location: groupOfBooks[0].Users.Location,
+            user: groupOfBooks[0].Users.Username
         };
     });
     // Return list of books
