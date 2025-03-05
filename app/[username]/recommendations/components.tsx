@@ -1,17 +1,14 @@
 'use client';
 
 import { BookList } from "@/app/shared_components";
-import { BookType } from "@/app/types";
-import React from "react";
+import React, { useEffect, useState } from "react";
+import { Recommendations, getRecommendationType } from "./requests";
 
 
 // Define RecommedationsList's props
 interface RecommendationsListProps {
     user: string,
-    getRecommendations: (user: string) => Array<{
-        group: string,
-        books: Array<BookType>
-    }>
+    getRecommendations: getRecommendationType;
 };
 
 
@@ -22,7 +19,21 @@ interface RecommendationsListProps {
  * @returns A react component
  */
 export const RecommendationsList: React.FC<RecommendationsListProps> = ({ user, getRecommendations }) => {
-    const recommendations = getRecommendations(user);
+
+    const [recommendations, setRecommendations] = useState<Recommendations>([]);
+
+    useEffect(() => {
+        getRecommendations(user)
+            .then((res) => {
+                if (typeof res === 'string') {
+                    console.error(res);
+                } else {
+                    setRecommendations(res);
+                }
+            });
+    }, []);
+
+
     const content = recommendations.map((recommendation, index) => {
         return (
             <div key={index}>

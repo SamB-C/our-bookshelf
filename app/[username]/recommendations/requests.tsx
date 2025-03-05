@@ -79,14 +79,14 @@ const findTopGroup: findTopGroupType = (counter, groupsChosen) => {
     return topGroup;
 }
 
-type recommendations = Array<{
+export type Recommendations = Array<{
     group: string,
     books: Array<BookType>
 }>
 
 type recommendationAlgorithmType = (
     userId: number
-) => Promise<recommendations>;
+) => Promise<Recommendations>;
 
 /**
  * For each group in a user's library, finds other groups that have a significant overlap
@@ -103,7 +103,7 @@ const recommendationAlgorithm: recommendationAlgorithmType = async (userId) => {
     const userGroupIds = await ReadTransactions.getUserGroupsT(userId);
 
     // Create object to store result in
-    const recommendationsForGroups: recommendations = [];
+    const recommendationsForGroups: Recommendations = [];
 
     // Loop over groups
     for (let userGroup of userGroups) {
@@ -178,9 +178,9 @@ const recommendationAlgorithm: recommendationAlgorithmType = async (userId) => {
 }
 
 
-type getRecommendationType = (
+export type getRecommendationType = (
     username: string
-) => Promise<recommendations | string>;
+) => Promise<Recommendations | string>;
 
 /**
  * Gets a list of recommendations for each group a user owns.
