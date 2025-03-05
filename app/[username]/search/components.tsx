@@ -3,11 +3,12 @@
 import { BookList } from "@/app/shared_components";
 import { BookType } from "@/app/types";
 import React from "react";
+import { getSearchResultsType } from "./requests";
 
 // Define Search's props
 interface SearchProps {
     user: string,
-    getSearchResults: (user: string, title: string, tags: string[]) => BookType[];
+    getSearchResults: getSearchResultsType;
 }
 
 
@@ -49,9 +50,15 @@ export const Search: React.FC<SearchProps> = ({ user, getSearchResults }) => {
         // Prevent the default form submission (refreshing the page)
         e.preventDefault();
         // Get and set the search results
-        const searchResult = getSearchResults(user, title, tags);
-        setSearchResults(searchResult);
-        setSearchCalled(true);
+        getSearchResults(user, title, tags)
+            .then(res => {
+                if (typeof res === 'string') {
+                    console.error(res);
+                } else {
+                    setSearchResults(res);
+                    setSearchCalled(true);
+                }
+            });
     };
 
     /**

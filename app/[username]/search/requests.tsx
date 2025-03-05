@@ -6,7 +6,7 @@ import { BookType } from "@/app/types";
 
 // Define the search algorithm
 
-type getSearchResultsType = (
+export type getSearchResultsType = (
     username: string,
     title: string,
     tags: Array<string>
