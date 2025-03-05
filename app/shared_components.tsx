@@ -5,13 +5,13 @@
 // Imports
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import React, { MouseEvent, useRef, useState } from "react";
 import bookStyles from './books.module.css';
 import exchangeStyles from './exchanges.module.css';
 import navbarStyles from './navbar.module.css';
 
 // Types
-import { useRouter } from "next/navigation";
 import { BookType, ExchangeType } from "./types";
 
 /**
@@ -67,6 +67,7 @@ export const UsernameLink: React.FC<{user:string}> = ({ user }) => {
 
 /**
  * Displays a book with title, author, location, and tags. If the tags are empty, it will display "No tags".
+ * On click, redirects the user to the account page of the user who owns the book.
  * @param book 
  * @returns A React Component
  */
@@ -79,9 +80,22 @@ export const Book: React.FC<{book: BookType}> = ({ book }) => {
             return <p key={index} className={bookStyles.tag}>{tag}</p>
         })
     }
+    
+    const router = useRouter();
+    /**
+     * Redirects user to account page of user who owns this book
+     */
+    const redirectToUser = () => {
+        router.push(`/${book.user}/account-page`);
+    }
 
     return (
-        <div id="Book" data-testid="book" className={bookStyles.grid}>
+        <div 
+            id="Book" 
+            data-testid="book" 
+            className={bookStyles.grid}
+            onClick={redirectToUser}
+        >
             <h3 className={bookStyles.title}>{book.title}</h3>
             <p className={bookStyles.author}>Author: {book.author}</p>
             <p className={bookStyles.location}>Book Location: {book.location}</p>

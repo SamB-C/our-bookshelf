@@ -9,6 +9,12 @@
     align-content: center;
 }
 
+/* Indicate that books can be clicked on */
+.grid:hover {
+    background: rgb(226, 226, 226);
+    cursor: pointer;
+}
+
 .title {
     grid-area: Title;
     margin-left: 5;
