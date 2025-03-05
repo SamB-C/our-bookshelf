@@ -377,6 +377,7 @@ export const CreateGroup: React.FC<CreateGroupProps> = ({user, createGroup, upda
 interface AddBookProps {
     user: string;
     addBook: addBookType;
+    updateManageGroups: () => void;
 }
 
 /**
@@ -388,7 +389,7 @@ interface AddBookProps {
  * @param addBook Function to add a book to the user's library in the database 
  * @returns A react component
  */
-export const AddBook: React.FC<AddBookProps> = ({user, addBook}) => {
+export const AddBook: React.FC<AddBookProps> = ({user, addBook, updateManageGroups}) => {
     // Create state for title, author, tags, and message
     const [title, setTitle] = useState<string>("");
     const [author, setAuthor] = useState<string>("");
@@ -424,7 +425,10 @@ export const AddBook: React.FC<AddBookProps> = ({user, addBook}) => {
         e.preventDefault();
         // Send request to add book
         addBook(user, title, author, tags)
-            .then(res => setMessage(res));
+            .then(res => {
+                setMessage(res);
+                updateManageGroups();
+            });
 
         // Reset form
         setTitle("");

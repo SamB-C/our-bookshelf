@@ -40,6 +40,7 @@ export const PageComponent: React.FC<{user: string}> = ({ user }) => {
                 <AddBook 
                     user={user}
                     addBook={addBook}
+                    updateManageGroups={updateManageGroup}
                 />
             </div>
         </div>
