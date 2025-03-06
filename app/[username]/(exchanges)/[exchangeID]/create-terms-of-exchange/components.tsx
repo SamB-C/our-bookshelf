@@ -6,43 +6,20 @@ import { ExchangeType } from "@/app/types";
 
 // Imports
 import React, { useEffect, useRef, useState } from "react";
+import { getExchangeType } from "../../requests";
+import { addRequirementType, agreeToExchangeType, changeEndDateType, changeStartDateType, deletePendingExchangeType, deleteSpecificRequirementType } from "./requests";
 
 // Define TermsInputForm's props
 interface TermsInputFormProps {
     user: string,
     exchangeId: number,
-    getExchange: (
-        user: string,
-        exchangeId: number
-    ) => ExchangeType;
-    changeStartDate: (
-        user: string,
-        exchangeId: number,
-        newStartDate: string
-    ) => ExchangeType;
-    changeEndDate: (
-        user: string,
-        exchangeId: number,
-        newEndDate: string
-    ) => ExchangeType;
-    addRequirement: (
-        user: string,
-        exchangeId: number,
-        newRequirement: string
-    ) => ExchangeType;
-    deleteRequirement: (
-        user: string,
-        exchangeId: number,
-        requirementId: number
-    ) => ExchangeType;
-    deleteExchange: (
-        user: string,
-        exchangeId: number
-    ) => string;
-    agreeToExchange: (
-        user: string,
-        exchangeId: number
-    ) => ExchangeType;
+    getExchange: getExchangeType,
+    changeStartDate: changeStartDateType,
+    changeEndDate: changeEndDateType,
+    addRequirement: addRequirementType,
+    deleteRequirement: deleteSpecificRequirementType,
+    deleteExchange: deletePendingExchangeType,
+    agreeToExchange: agreeToExchangeType
 }
 
 /**
@@ -94,10 +71,16 @@ export const TermsInputForm: React.FC<TermsInputFormProps> = ({
 
     // Get the exchange on mount
     useEffect(() => {
-        const exchangeResponse = getExchange(user, exchangeId);
-        setExchange(exchangeResponse);
-        setStartDateError(validateStartDate(exchangeResponse.startDate));
-        setEndDateError(validateEndDate(exchangeResponse.endDate, exchangeResponse.startDate));
+        getExchange(user, exchangeId)
+            .then(res => {
+                if (typeof res === 'string') {
+                    console.error(res);
+                } else {
+                    setExchange(res);
+                    setStartDateError(validateStartDate(res.startDate));
+                    setEndDateError(validateEndDate(res.endDate, res.startDate));
+                }
+            });
     }, []);
 
     // Define warning message to avoid long line
@@ -112,7 +95,15 @@ export const TermsInputForm: React.FC<TermsInputFormProps> = ({
                     warningMessage={warningMessage}
                     deleteContent={() => {}}
                     deleteRequest={() => {
-                        setExchange(deleteRequirement(user, exchangeId, requirement.id))}
+                        deleteRequirement(user, exchangeId, requirement.id)
+                            .then(res => {
+                                if (typeof res === 'string') {
+                                    console.error(res);
+                                } else {
+                                    setExchange(res)
+                                }
+                            });
+                        }
                     }
                 />
             </div>
@@ -125,8 +116,15 @@ export const TermsInputForm: React.FC<TermsInputFormProps> = ({
      * Updates state with response, and closes dialog.
      */
     const agreeToExchangeHandler = () => {
-        setExchange(agreeToExchange(user, exchangeId));
-        agreeDialog.current?.close();
+        agreeToExchange(user, exchangeId)
+            .then(res => {
+                if (typeof res === 'string') {
+                    console.error(res);
+                } else {
+                    setExchange(res);
+                }
+                agreeDialog.current?.close();
+            });
     }
 
     /**
@@ -154,7 +152,14 @@ export const TermsInputForm: React.FC<TermsInputFormProps> = ({
         const startDateError = validateStartDate(e.target.value);
         if (startDateError === "") {
             setStartDateError("");
-            setExchange(changeStartDate(user, exchangeId, e.target.value));
+            changeStartDate(user, exchangeId, e.target.value)
+                .then(res => {
+                    if (typeof res === 'string') {
+                        console.error(res);
+                    } else {
+                        setExchange(res);
+                    }
+                })
         } else {
             setStartDateError(startDateError);
         }
@@ -191,7 +196,14 @@ export const TermsInputForm: React.FC<TermsInputFormProps> = ({
         const endDateError = validateEndDate(e.target.value);
         if (endDateError === "") {
             setEndDateError("");
-            setExchange(changeEndDate(user, exchangeId, e.target.value));
+            changeEndDate(user, exchangeId, e.target.value)
+                .then(res => {
+                    if (typeof res === 'string') {
+                        console.error(res);
+                    } else {
+                        setExchange(res);
+                    }
+                })
         } else {
             setEndDateError(endDateError);
         }
@@ -256,7 +268,16 @@ export const TermsInputForm: React.FC<TermsInputFormProps> = ({
                         onChange={e => setRequirementInput(e.target.value)}
                         disabled={requirementInput === ""}/>
                     <button data-testid="add-requirement-button" onClick={e => {
-                        setExchange(addRequirement(user, exchangeId, requirementInput))}}
+                            addRequirement(user, exchangeId, requirementInput)
+                                .then(res => {
+                                    if (typeof res === 'string') {
+                                        console.error(res);
+                                    } else {
+                                        setExchange(res)
+                                    }
+                                })
+                        }
+                    }
                         disabled={requirementInput === ""}>
                         Add
                     </button>

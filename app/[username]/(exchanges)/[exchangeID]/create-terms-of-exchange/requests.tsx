@@ -10,7 +10,7 @@ import { getExchange } from "../../requests";
 
 // Define requests to set the terms of the exchange.
 
-type changeStartDateType = (
+export type changeStartDateType = (
     user: string,
     exchangeId: number,
     newStartDate: string
@@ -78,7 +78,7 @@ export const changeStartDate: changeStartDateType = async (
 }
 
 
-type changeEndDateType = (
+export type changeEndDateType = (
     user: string,
     exchangeId: number,
     newEndDate: string
@@ -137,7 +137,7 @@ export const changeEndDate: changeEndDateType = async (
     return updatedExchange[0];
 }
 
-type addRequirementType = (
+export type addRequirementType = (
     user: string,
     exchangeId: number,
     requirement: string
@@ -192,7 +192,7 @@ export const addRequirement: addRequirementType = async (
     return await getExchange(user, exchangeId);
 }
 
-type agreeToExchangeType = (
+export type agreeToExchangeType = (
     user: string,
     exchangeId: number
 ) => Promise<ExchangeType | string>
@@ -256,7 +256,7 @@ export const agreeToExchange: agreeToExchangeType = async (user, exchangeId) => 
 }
 
 
-type deleteSpecificRequirementType = (
+export type deleteSpecificRequirementType = (
     user: string,
     exchangeId: number,
     requirementId: number

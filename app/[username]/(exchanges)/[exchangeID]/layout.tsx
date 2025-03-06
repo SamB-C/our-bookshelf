@@ -1,27 +1,24 @@
 import { getExchange } from "../requests";
 import { FixedExchangeDetailsDisplay } from "../shared_components";
-import styles from "./layout.module.css";
 
 export default async function LoggedInLayout({
-  children,
-  params
+    children,
+    params
 }: Readonly<{
-  children: React.ReactNode;
-  params: Promise<{ exchangeID: number, username: string }>
+    children: React.ReactNode;
+    params: Promise<{ exchangeID: string, username: string }>
 }>) {
-  const username = (await params).username
-  const exchangeID = (await params).exchangeID;
+    const username = (await params).username
+    const exchangeID = (await params).exchangeID;
 
-  return (
-    <html lang="en">
-      <body className={styles.grid}>
+    return (
+      <div>
         <FixedExchangeDetailsDisplay 
             user={username}
-            exchangeId={exchangeID}
+            exchangeId={Number(exchangeID)}
             getExchange={getExchange}
         />
         {children}
-      </body>
-    </html>
-  );
+      </div>
+    );
 }
