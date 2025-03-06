@@ -1,5 +1,6 @@
 import { getExchange } from "../requests";
 import { FixedExchangeDetailsDisplay } from "../shared_components";
+import styles from './layout.module.css';
 
 export default async function LoggedInLayout({
     children,
@@ -12,7 +13,7 @@ export default async function LoggedInLayout({
     const exchangeID = (await params).exchangeID;
 
     return (
-      <div>
+      <div className={styles.grid}>
         <FixedExchangeDetailsDisplay 
             user={username}
             exchangeId={Number(exchangeID)}

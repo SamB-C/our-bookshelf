@@ -4,6 +4,7 @@ import { ExchangeType } from "@/app/types";
 // Imports
 import { UsernameLink } from "@/app/shared_components";
 import React, { useEffect, useState } from "react";
+import feddStyles from './FixedExchangeDetailsDisplay.module.css';
 import { getExchangeType } from "./requests";
 
 // Define FixedExchangeDetailsDispaly's Props
@@ -70,23 +71,32 @@ export const FixedExchangeDetailsDisplay: React.FC<FixedExchangeDetailsDisplayPr
 
     // Generate the tags to render
     const tags = exchange.book.tags.length > 0 ? exchange.book.tags.map((tag, index) => {
-        return <p key={index}>{tag}</p>;
+        return <p key={index} className={feddStyles.tag}>{tag}</p>;
     }) : <p></p>;
 
     return (
-        <div id="FixedExchangeDetailsDisplay" data-testid="fixed-exchange-details-display">
+        <div 
+            id="FixedExchangeDetailsDisplay" 
+            data-testid="fixed-exchange-details-display"
+            className={feddStyles.container}
+        >
             <h2>{exchange.book.title}</h2>
-            <h4>Lent to:</h4>
-            <div>
-                <div data-testid="banner" className="yellow-banner"></div>
-                <h3><UsernameLink user={exchange.users.borrowing} /></h3>
+            <h4 className={feddStyles.header}>Lent to:</h4>
+            <div className={feddStyles.username}>
+                <div data-testid="banner" className={feddStyles.yellow_banner}></div>
+                <div  className={feddStyles.usernameLink}>
+                    <h2><UsernameLink user={exchange.users.borrowing} /></h2>
+                </div>
             </div>
-            <h4>From:</h4>
-            <div>
-                <div data-testid="banner" className="purple-banner"></div>
-                <h3><UsernameLink user={exchange.users.lending} /></h3>
+            <h4  className={feddStyles.header}>From:</h4>
+            <div className={feddStyles.username}>
+                <div data-testid="banner" className={feddStyles.purple_banner}></div>
+                <div  className={feddStyles.usernameLink}>
+                    <h2><UsernameLink user={exchange.users.lending} /></h2>
+                </div>
             </div>
-            <div>
+            <h3>Tags in Book:</h3>
+            <div className={feddStyles.tags}>
                 {tags}
             </div>
         </div>
