@@ -6,6 +6,7 @@ import ReadTransactions from "@/app/(transactions)/ReadTransactions";
 import UpdateTransactions from "@/app/(transactions)/UpdateTransactions";
 import { checkLogin, convertToExchangeType } from "@/app/helpers";
 import { ExchangeType } from "@/app/types";
+import { redirect } from "next/navigation";
 import { getExchange } from "../../requests";
 
 // Define requests to set the terms of the exchange.
@@ -246,6 +247,7 @@ export const agreeToExchange: agreeToExchangeType = async (user, exchangeId) => 
             Status: "Current"
         })
         // Redirect user to view exchange page.
+        redirect(`/${user}/${exchangeId}/view-terms-of-exchange`);
     }
 
     // Update agreement but not status
