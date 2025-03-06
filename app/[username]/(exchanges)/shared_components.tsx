@@ -4,17 +4,13 @@ import { ExchangeType } from "@/app/types";
 // Imports
 import { UsernameLink } from "@/app/shared_components";
 import React, { useEffect, useState } from "react";
+import { getExchangeType } from "./requests";
 
 // Define FixedExchangeDetailsDispaly's Props
 interface FixedExchangeDetailsDisplayProps {
     user: string;
-    otherUser: string;
     exchangeId: number;
-    getExchange: (
-        user: string,
-        otherUser: string,
-        exchangeId: number
-    ) => ExchangeType
+    getExchange: getExchangeType;
 };
 
 // Exchange to display while loading
@@ -26,7 +22,8 @@ const LOADING_EXCHANGE: ExchangeType = {
         title: 'Loading...',
         author: '',
         tags: ['...', '...', '...'],
-        location: ''
+        location: '',
+        user: ''
     },
     users: {
         lending: '',
@@ -53,7 +50,6 @@ const LOADING_EXCHANGE: ExchangeType = {
  */
 export const FixedExchangeDetailsDisplay: React.FC<FixedExchangeDetailsDisplayProps> = ({
     user,
-    otherUser,
     exchangeId,
     getExchange
 }) => {
@@ -62,7 +58,14 @@ export const FixedExchangeDetailsDisplay: React.FC<FixedExchangeDetailsDisplayPr
 
     // Fetch the exchange when the component mounts
     useEffect(() => {
-        setExchange(getExchange(user, otherUser, exchangeId));
+        getExchange(user, exchangeId)
+            .then(res => {
+                if (typeof res === 'string') {
+                    console.error(res);
+                } else {
+                    setExchange(res);
+                }
+            })
     }, []);
 
     // Generate the tags to render

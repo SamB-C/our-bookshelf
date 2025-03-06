@@ -6,7 +6,7 @@ import { ExchangeType } from "@/app/types";
 
 // Define the requests shared between exchange pages
 
-type getExchangeType = (
+export type getExchangeType = (
     username: string,
     exchangeId: number
 ) => Promise<ExchangeType | string>
