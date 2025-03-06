@@ -84,7 +84,7 @@ export const Search: React.FC<SearchProps> = ({ user, getSearchResults }) => {
                 className={searchStyles.tagInput}
             />
             <button data-testid="tag-submit" onClick={handleTagSubmit}
-                disabled={title === ""} className={searchStyles.tagButton}
+                disabled={tagInput === ""} className={searchStyles.tagButton}
             >
                 Add tag
             </button>
@@ -92,7 +92,7 @@ export const Search: React.FC<SearchProps> = ({ user, getSearchResults }) => {
                 {tagElements}
             </div>
             <button data-testid="search-button" onClick={handleSearch}
-                disabled={tagInput === ""} className={searchStyles.searchButton}
+                disabled={title === ""} className={searchStyles.searchButton}
             >
                 Search
             </button>
