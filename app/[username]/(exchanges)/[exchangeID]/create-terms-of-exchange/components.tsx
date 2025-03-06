@@ -7,6 +7,7 @@ import { ExchangeType } from "@/app/types";
 // Imports
 import React, { useEffect, useRef, useState } from "react";
 import { getExchangeType } from "../../requests";
+import tifStyles from './TermsInputForm.module.css';
 import { addRequirementType, agreeToExchangeType, changeEndDateType, changeStartDateType, deletePendingExchangeType, deleteSpecificRequirementType } from "./requests";
 
 // Define TermsInputForm's props
@@ -89,7 +90,7 @@ export const TermsInputForm: React.FC<TermsInputFormProps> = ({
     // Define the jsx for the list of requirements and their delete buttons
     const requirements = exchange?.requirements.map((requirement, index) => {
         return (
-            <div key={index}>
+            <div key={index} className={tifStyles.requirement}>
                 <p>{requirement.requirement}</p>
                 <DeleteButton 
                     warningMessage={warningMessage}
@@ -222,9 +223,13 @@ export const TermsInputForm: React.FC<TermsInputFormProps> = ({
                             || endDateError !== "";
 
     return (
-        <div id="TermsInputForm" data-testid="terms-input-form">
-            <div>
-                <div>
+        <div 
+            id="TermsInputForm" 
+            data-testid="terms-input-form"
+            className={tifStyles.grid}
+        >
+            <div className={tifStyles.inputsGrid}>
+                <div className={tifStyles.startDate + ' ' + tifStyles.date}>
                     <label htmlFor="start-date">Start Date</label>
                     <input
                         type="date"
@@ -236,7 +241,7 @@ export const TermsInputForm: React.FC<TermsInputFormProps> = ({
                     />
                     <p>{startDateError}</p>
                 </div>
-                <div>
+                <div className={tifStyles.endDate + ' ' + tifStyles.date}>
                     <label htmlFor="end-date">End Date</label>
                     <input
                         type="date"
@@ -248,47 +253,49 @@ export const TermsInputForm: React.FC<TermsInputFormProps> = ({
                     />
                     <p>{endDateError}</p>
                 </div>
-                <div>
+                <div className={tifStyles.confirmed}>
                     <h4>Confirmed:</h4>
                     <span>
                         <p>Lender</p>
                         {lenderCheck}
-                    </span>
-                    <span>
                         <p>Borrower</p>
                         {borrowerCheck}
                     </span>
                 </div>
-                <div>
+                <div className={tifStyles.requirements}>
                     <h4>Specific Requirements:</h4>
                     <div>
                         {requirements}
                     </div>
-                    <input type="text" placeholder="Add a requirement" value={requirementInput}
-                        onChange={e => setRequirementInput(e.target.value)}
-                        disabled={requirementInput === ""}/>
-                    <button data-testid="add-requirement-button" onClick={e => {
-                            addRequirement(user, exchangeId, requirementInput)
-                                .then(res => {
-                                    if (typeof res === 'string') {
-                                        console.error(res);
-                                    } else {
-                                        setExchange(res)
-                                    }
-                                })
+                    <div className={tifStyles.addRequirement}>
+                        <input type="text" placeholder="Add a requirement" value={requirementInput}
+                            onChange={e => setRequirementInput(e.target.value)}
+                        />
+                        <button data-testid="add-requirement-button" onClick={e => {
+                                addRequirement(user, exchangeId, requirementInput)
+                                    .then(res => {
+                                        if (typeof res === 'string') {
+                                            console.error(res);
+                                        } else {
+                                            setExchange(res)
+                                        }
+                                    })
+                            }
                         }
-                    }
-                        disabled={requirementInput === ""}>
-                        Add
-                    </button>
+                            disabled={requirementInput === ""}>
+                            Add
+                        </button>
+                    </div>
                 </div>
             </div>
-            <DeleteButton 
-                warningMessage={deleteExchangeWarning}
-                deleteContent={() => {}}
-                deleteRequest={() => deleteExchange(user, exchangeId)}
-            />
-            <div>
+            <div className={tifStyles.delete}>
+                <DeleteButton 
+                    warningMessage={deleteExchangeWarning}
+                    deleteContent={() => {}}
+                    deleteRequest={() => deleteExchange(user, exchangeId)}
+                />
+            </div>
+            <div className={tifStyles.agree}>
                 <button data-testid="agree-button" onClick={() => agreeDialog.current?.showModal()}
                     disabled={agreeDisabled}>
                     Agree

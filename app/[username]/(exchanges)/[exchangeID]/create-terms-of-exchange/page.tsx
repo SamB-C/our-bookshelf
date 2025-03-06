@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import React from "react";
 import { getExchange } from "../../requests";
 import { TermsInputForm } from "./components";
+import styles from './page.module.css';
 import { addRequirement, agreeToExchange, changeEndDate, changeStartDate, deletePendingExchange, deleteRequirement } from "./requests";
 
 // Define title and description of page
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
 
 const PageComponent: React.FC<{user: string, exchangeID: number}> = ({ user, exchangeID }) => {
     return (
-        <div>
+        <div className={styles.grid}>
             <h1>Create Terms of Exchange</h1>
             <TermsInputForm 
                 user={user}
