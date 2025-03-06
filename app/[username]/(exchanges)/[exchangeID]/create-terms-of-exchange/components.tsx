@@ -10,6 +10,16 @@ import { getExchangeType } from "../../requests";
 import tifStyles from './TermsInputForm.module.css';
 import { addRequirementType, agreeToExchangeType, changeEndDateType, changeStartDateType, deletePendingExchangeType, deleteSpecificRequirementType } from "./requests";
 
+
+/**
+ * Converts from ISOS format to format required in date input
+ * @param date Date to convert
+ * @returns Date in format YYYY-MM-DD
+ */
+const convertToDateInputFormat = (date: string) => {
+    return date.split("T")[0]
+}
+
 // Define TermsInputForm's props
 interface TermsInputFormProps {
     user: string,
@@ -153,7 +163,8 @@ export const TermsInputForm: React.FC<TermsInputFormProps> = ({
         const startDateError = validateStartDate(e.target.value);
         if (startDateError === "") {
             setStartDateError("");
-            changeStartDate(user, exchangeId, e.target.value)
+            const newDate = e.target.value + 'T00:00:00.000Z';
+            changeStartDate(user, exchangeId, newDate)
                 .then(res => {
                     if (typeof res === 'string') {
                         console.error(res);
@@ -197,7 +208,8 @@ export const TermsInputForm: React.FC<TermsInputFormProps> = ({
         const endDateError = validateEndDate(e.target.value);
         if (endDateError === "") {
             setEndDateError("");
-            changeEndDate(user, exchangeId, e.target.value)
+            const newDate = e.target.value + 'T00:00:00.000Z';
+            changeEndDate(user, exchangeId, newDate)
                 .then(res => {
                     if (typeof res === 'string') {
                         console.error(res);
@@ -236,7 +248,7 @@ export const TermsInputForm: React.FC<TermsInputFormProps> = ({
                         id="start-date"
                         data-testid="start-date"
                         name="start-date"
-                        value={exchange?.startDate}
+                        value={exchange === undefined ? "0000-00-00" : convertToDateInputFormat(exchange.startDate)}
                         onChange={handleStartDateChange}
                     />
                     <p>{startDateError}</p>
@@ -248,7 +260,7 @@ export const TermsInputForm: React.FC<TermsInputFormProps> = ({
                         id="end-date"
                         data-testid="end-date"
                         name="end-date"
-                        value={exchange?.endDate}
+                        value={exchange === undefined ? "0000-00-00" : convertToDateInputFormat(exchange.startDate)}
                         onChange={handleEndDateChange}
                     />
                     <p>{endDateError}</p>
