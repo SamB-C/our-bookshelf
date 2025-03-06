@@ -5,6 +5,7 @@ import { ExchangeType } from "@/app/types";
 // Components that are shared across the app
 
 // Imports
+import { useRouter } from "next/navigation";
 import React, { useEffect, useRef, useState } from "react";
 import { getExchangeType } from "../../requests";
 import tifStyles from './TermsInputForm.module.css';
@@ -222,6 +223,15 @@ export const TermsInputForm: React.FC<TermsInputFormProps> = ({
         }
     };
 
+    const router = useRouter();
+    /**
+     * Function called when exchange is deleted. Calls request to delete
+     * exchange, and routes the user to their home page.
+     */
+    const deleteExchangeHandler = () => {
+        deleteExchange(user, exchangeId)
+            .then(() => router.push(`/${user}/current-exchanges`))
+    }
 
     // Define warning message here to avoid long line
     const deleteExchangeWarning = `Warning: Are you sure you wish to delete this exchange?
@@ -304,7 +314,7 @@ export const TermsInputForm: React.FC<TermsInputFormProps> = ({
                 <DeleteButton 
                     warningMessage={deleteExchangeWarning}
                     deleteContent={() => {}}
-                    deleteRequest={() => deleteExchange(user, exchangeId)}
+                    deleteRequest={deleteExchangeHandler}
                 />
             </div>
             <div className={tifStyles.agree}>
