@@ -162,7 +162,6 @@ export const RateExchangeForm: React.FC<RateExchangeFormProps> = ({
                 disabled={starRating === 0 ? true : false}>
                     Confirm Rating
             </button>
-            // Add error messag if star rating is 0
             {starRating === 0 ? <p>Star rating is required</p> : null}
             <dialog data-testid="confirm-dialog" ref={dialogRef}>
                 <p>Are you sure you would like to submit this rating?</p>
