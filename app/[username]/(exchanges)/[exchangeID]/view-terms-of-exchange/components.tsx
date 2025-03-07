@@ -4,6 +4,7 @@ import { formatReadableDate } from "@/app/shared_components";
 import { ExchangeType } from "@/app/types";
 import React, { JSX, useEffect, useState } from "react";
 import { getExchangeType } from "../../requests";
+import veddStyles from './VariableExchangeDetailsDisplay.module.css';
 
 // Define VariableExchangeDetailsDispaly's Props
 interface VariableExchangeDetailsDisplayProps {
@@ -25,11 +26,11 @@ export const VariableExchangeDetailsDisplay: React.FC<VariableExchangeDetailsDis
     exchangeId,
     getExchange
 }) => {
-    const loading = <p>Loading...</p>
+    const loading = "Loading..."
 
     // Define the state of the component to store the exchange object
     const [exchange, setExchange] = useState<ExchangeType>();
-    const [requirements, setRequirements] = useState<JSX.Element[]>([loading]);
+    const [requirements, setRequirements] = useState<JSX.Element[]>([<p>{loading}</p>]);
 
     // Set the exchange on mount
     useEffect(() => {
@@ -41,7 +42,7 @@ export const VariableExchangeDetailsDisplay: React.FC<VariableExchangeDetailsDis
                     setExchange(res)
                     const requirements = res.requirements.length !== 0 ?
                         res.requirements.map((requirement, index) => {
-                            return <p key={index}>{requirement.requirement}</p>
+                            return <p key={index} className={veddStyles.requirement}>{requirement.requirement}</p>
                         })
                         : [<p>No specific requirements</p>];
                     setRequirements(requirements);
@@ -51,16 +52,20 @@ export const VariableExchangeDetailsDisplay: React.FC<VariableExchangeDetailsDis
 
 
     return (
-        <div id="VariableExchangeDetailsDisplay" data-testid="variable-exchange-details-display">
-            <div>
+        <div 
+            id="VariableExchangeDetailsDisplay" 
+            data-testid="variable-exchange-details-display"
+            className={veddStyles.container}
+        >
+            <div className={veddStyles.startDate}>
                 <h4>Lending Date:</h4>
                 <p>{exchange === undefined ? loading : formatReadableDate(exchange.startDate)}</p>
             </div>
-            <div>
+            <div className={veddStyles.endDate}>
                 <h4>Return Date:</h4>
                 <p>{exchange === undefined ? loading : formatReadableDate(exchange.endDate)}</p>
             </div>
-            <div>
+            <div className={veddStyles.requirements}>
                 <h4>Specific Requirements:</h4>
                 <div>
                     {requirements}

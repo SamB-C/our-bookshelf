@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import React from "react";
 import { getExchange } from "../../requests";
 import { VariableExchangeDetailsDisplay } from "./components";
+import styles from './page.module.css';
 
 // Define title and description of page
 export const metadata: Metadata = {
@@ -12,13 +13,15 @@ export const metadata: Metadata = {
 
 const PageComponent: React.FC<{user: string, exchangeID: number}> = ({ user, exchangeID }) => {
     return (
-        <div>
+        <div className={styles.grid}>
             <h1>Terms of Exchange</h1>
-            <VariableExchangeDetailsDisplay 
-                user={user}
-                exchangeId={exchangeID}
-                getExchange={getExchange}
-            />
+            <div className={styles.details}>
+                <VariableExchangeDetailsDisplay 
+                    user={user}
+                    exchangeId={exchangeID}
+                    getExchange={getExchange}
+                />
+            </div>
         </div>
     )
 }
