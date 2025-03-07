@@ -1,6 +1,7 @@
 'use server';
 
 import ReadTransactions from "@/app/(transactions)/ReadTransactions";
+import UpdateTransactions from "@/app/(transactions)/UpdateTransactions";
 import { ExchangeRecord, checkLogin, convertToExchangeType } from "@/app/helpers";
 import { ExchangesType } from "./components";
 
@@ -26,6 +27,24 @@ const filterByOtherUser: filterByOtherUserType = (exchanges, otherUserId) => {
         }
         return false
     })
+}
+
+/**
+ * Updates all a user's current exchanges to complete if their end date is before the current date.
+ * @param userId Id of user to udpate.
+ */
+const udpateCurrentExchanges = async (userId: number) => {
+    // Get current exchanges
+    const currentExchanges = await ReadTransactions.getExchangesT(userId, "Current");
+    // Find exchange ID of exchanges that should be complete
+    const currentTime = (new Date()).getTime()
+    const completedExchanges = currentExchanges
+        .filter(exchange => {
+            return exchange.ReturnDate.getTime() < currentTime
+        })
+        .map(exchange => exchange.ExchangeID);
+    // Update these exchanges to be complete
+    await UpdateTransactions.updateExchangesToCompleteT(userId, completedExchanges)
 }
 
 
@@ -60,6 +79,9 @@ export const getExchanges: getExchangesType = async (username, otherUser) => {
 
     // Check if user is logged in
     checkLogin(userId)
+
+    // Update current exchanges that are now complete
+    await udpateCurrentExchanges(userId);
 
     const pendingExchanges = await ReadTransactions.getExchangesT(userId, "Pending");
     const currentExchanges = await ReadTransactions.getExchangesT(userId, "Current");

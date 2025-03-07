@@ -96,6 +96,33 @@ const updateDateT = async (
 }
 
 /**
+ * Updates a list of exchanges from current to complete.
+ * @param userId Id of user to update exchanges for.
+ * @param exchangeIds Ids of exchanges to update.
+ */
+const updateExchangesToCompleteT = async (
+    userId: number,
+    exchangeIds: Array<number>
+) => {
+    await prisma.exchanges.updateMany({
+        where: {
+            OR: [
+                {
+                    LenderID: userId
+                },
+                {
+                    BorrowerID: userId
+                }
+            ],
+            ExchangeID: {in: exchangeIds}
+        },
+        data: {
+            Status: "Complete"
+        }
+    })
+}
+
+/**
  * Sets a user agreed to an exchange. If both users have agreed,
  * sets the status to "Current".
  * @param exchangeId ID of exchange to agree to.
@@ -122,6 +149,7 @@ const UpdateTransactions = {
     updateLastLoginT,
     updateUserDetailsT,
     updateDateT,
+    updateExchangesToCompleteT,
     agreeToExchangeT
 };
 
