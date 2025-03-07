@@ -4,6 +4,7 @@ import { formatReadableDate } from "@/app/shared_components";
 import { ExchangeType } from "@/app/types";
 import { useRef, useState } from "react";
 import starStyles from '../../../(accounts)/account-page/StarRating.module.css';
+import refStyles from './RateExchangeForm.module.css';
 import { addRatingType } from "./requests";
 
 // Define RequirementMet type
@@ -94,7 +95,7 @@ export const RateExchangeForm: React.FC<RateExchangeFormProps> = ({
         };
         // Return input and text for each requirement
         return (
-            <span key={index}>
+            <span key={index} className={refStyles.requirementMet}>
                 <input type="checkbox"
                     data-testid="requirement-checkbox"
                     checked={requirementsMet[index].met}
@@ -120,36 +121,40 @@ export const RateExchangeForm: React.FC<RateExchangeFormProps> = ({
     }
 
     return (
-        <div id="RateExchangeForm" data-testid="rate-exchange-form">
+        <div 
+            id="RateExchangeForm" 
+            data-testid="rate-exchange-form"
+            className={refStyles.grid}
+        >
             <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"></link>
-            <div>
-                <div>
-                    <h4>Overall Rating</h4>
-                    {starRatingInput}
-                </div>
-                <div>
+            <div className={refStyles.inputsGrid}>
+                <div className={refStyles.overallRating}>
+                    <h4>Overall Rating:</h4>
                     <div>
-                        <input type="checkbox"
-                            data-testid="lending-date-checkbox"
-                            checked={startDateMet}
-                            onChange={e => setStartDateMet(!startDateMet)}
-                        />
-                        <p>Book lent on {formatReadableDate(exchange.startDate)}</p>
-                    </div>
-                    <div>
-                        <input type="checkbox"
-                            data-testid="return-date-checkbox"
-                            checked={endDateMet}
-                            onChange={e => setEndDateMet(!endDateMet)}
-                        />
-                        <p>Book returned on {formatReadableDate(exchange.endDate)}</p>
+                        {starRatingInput}
                     </div>
                 </div>
-                <div>
+                <div className={refStyles.startDate + ' ' + refStyles.date}>
+                    <input type="checkbox"
+                        data-testid="lending-date-checkbox"
+                        checked={startDateMet}
+                        onChange={e => setStartDateMet(!startDateMet)}
+                    />
+                    <p>Book lent on {formatReadableDate(exchange.startDate)}</p>
+                </div>
+                <div className={refStyles.endDate + ' ' + refStyles.date}>
+                    <input type="checkbox"
+                        data-testid="return-date-checkbox"
+                        checked={endDateMet}
+                        onChange={e => setEndDateMet(!endDateMet)}
+                    />
+                    <p>Book returned on {formatReadableDate(exchange.endDate)}</p>
+                </div>
+                <div className={refStyles.requirementsMet}>
                     <h4>Requirements Met:</h4>
                     {requirements}
                 </div>
-                <div>
+                <div className={refStyles.comment}>
                     <h4>Comment:</h4>
                     <textarea
                         placeholder="Enter a comment"
@@ -160,10 +165,12 @@ export const RateExchangeForm: React.FC<RateExchangeFormProps> = ({
             <button
                 data-testid="confirm-button"
                 onClick={() => dialogRef.current?.showModal()}
-                disabled={starRating === 0 ? true : false}>
+                disabled={starRating === 0 ? true : false}
+                className={refStyles.confirm}
+            >
                     Confirm Rating
             </button>
-            {starRating === 0 ? <p>Star rating is required</p> : null}
+            <p className={refStyles.error}>{starRating === 0 ? "Error: Overall rating is required" : null}</p>
             <dialog data-testid="confirm-dialog" ref={dialogRef}>
                 <p>Are you sure you would like to submit this rating?</p>
                 <button data-testid="cancel-button"
