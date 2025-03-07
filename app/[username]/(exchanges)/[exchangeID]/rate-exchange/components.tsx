@@ -1,5 +1,6 @@
 'use client'
 
+import { formatReadableDate } from "@/app/shared_components";
 import { ExchangeType } from "@/app/types";
 import { useRef, useState } from "react";
 import { addRatingType } from "./requests";
@@ -133,7 +134,7 @@ export const RateExchangeForm: React.FC<RateExchangeFormProps> = ({
                             checked={startDateMet}
                             onChange={e => setStartDateMet(!startDateMet)}
                         />
-                        <p>Book lent on {exchange.startDate}</p>
+                        <p>Book lent on {formatReadableDate(exchange.startDate)}</p>
                     </div>
                     <div>
                         <input type="checkbox"
@@ -141,7 +142,7 @@ export const RateExchangeForm: React.FC<RateExchangeFormProps> = ({
                             checked={endDateMet}
                             onChange={e => setEndDateMet(!endDateMet)}
                         />
-                        <p>Book returned on {exchange.endDate}</p>
+                        <p>Book returned on {formatReadableDate(exchange.endDate)}</p>
                     </div>
                 </div>
                 <div>
