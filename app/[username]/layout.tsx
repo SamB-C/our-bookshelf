@@ -16,11 +16,11 @@ export default async function LoggedInLayout({
   }
 
   return (
-    <html lang="en">
-      <body className={styles.grid}>
+    <div>
+      <div className={styles.grid}>
         <Navbar user={cookie.value} />
         {children}
-      </body>
-    </html>
+      </div>
+    </div>
   );
 }
