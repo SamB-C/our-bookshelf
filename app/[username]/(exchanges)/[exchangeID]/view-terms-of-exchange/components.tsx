@@ -2,12 +2,13 @@
 
 import { ExchangeType } from "@/app/types";
 import React, { JSX, useEffect, useState } from "react";
+import { getExchangeType } from "../../requests";
 
 // Define VariableExchangeDetailsDispaly's Props
 interface VariableExchangeDetailsDisplayProps {
     user: string,
     exchangeId: number,
-    getExchange: (exchangeId: number, user: string) => ExchangeType;
+    getExchange: getExchangeType
 };
 
 /**
@@ -29,14 +30,20 @@ export const VariableExchangeDetailsDisplay: React.FC<VariableExchangeDetailsDis
 
     // Set the exchange on mount
     useEffect(() => {
-        const returnedExchange = getExchange(exchangeId, user);
-        setExchange(returnedExchange);
-        const requirements = returnedExchange.requirements.length !== 0 ?
-            returnedExchange.requirements.map((requirement, index) => {
-                return <p key={index}>{requirement.requirement}</p>
-            })
-            : [<p>No specific requirements</p>];
-        setRequirements(requirements);
+        getExchange(user, exchangeId)
+            .then(res => {
+                if (typeof res === 'string') {
+                    console.error(res)
+                } else {
+                    setExchange(res)
+                    const requirements = res.requirements.length !== 0 ?
+                        res.requirements.map((requirement, index) => {
+                            return <p key={index}>{requirement.requirement}</p>
+                        })
+                        : [<p>No specific requirements</p>];
+                    setRequirements(requirements);
+                }
+            });
     }, []);
 
 
