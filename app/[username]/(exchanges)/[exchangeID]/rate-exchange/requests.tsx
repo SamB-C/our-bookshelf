@@ -1,11 +1,11 @@
 'use server';
 
-import { RatingType } from "@/app/(exchanges)/rate-exchange/components";
 import CreateTransactions from "@/app/(transactions)/CreateTransactions";
 import ReadTransactions from "@/app/(transactions)/ReadTransactions";
 import { checkLogin } from "@/app/helpers";
+import { RatingType } from "./components";
 
-type addRatingType = (
+export type addRatingType = (
     user: string,
     exchangeId: number,
     rating: RatingType

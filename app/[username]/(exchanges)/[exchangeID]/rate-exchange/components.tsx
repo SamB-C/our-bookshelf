@@ -2,6 +2,7 @@
 
 import { ExchangeType } from "@/app/types";
 import { useRef, useState } from "react";
+import { addRatingType } from "./requests";
 
 // Define RequirementMet type
 interface RequirementMet {
@@ -23,11 +24,7 @@ export interface RatingType {
 interface RateExchangeFormProps {
     user: string,
     exchange: ExchangeType,
-    addRating: (
-        user: string,
-        exchangeId: number,
-        rating: RatingType
-    ) => void;
+    addRating: addRatingType
 };
 
 /**
@@ -116,8 +113,8 @@ export const RateExchangeForm: React.FC<RateExchangeFormProps> = ({
             requirementsMet: requirementsMet,
             comment: comment
         };
-        addRating(user, exchange.exchangeId, rating);
-        dialogRef.current?.close();
+        addRating(user, exchange.exchangeId, rating)
+            .then(res => dialogRef.current?.close());
     }
 
     return (
