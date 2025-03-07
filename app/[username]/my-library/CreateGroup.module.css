@@ -1,0 +1,13 @@
+.grid {
+    display: grid;
+    grid-template-rows: 3fr 2fr 2fr;
+    padding: 20;
+    border: 1px solid black;
+    margin: 20;
+}
+
+.button {
+    width: 50%;
+    height: 50%;
+    place-self: center;
+}

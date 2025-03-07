@@ -1,0 +1,148 @@
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    grid-template-areas: 
+        "inputs inputs"
+        "delete agree";
+}
+
+.inputsGrid {
+    grid-area: inputs;
+    display: grid;
+    grid-template-columns: 2fr 2fr 1fr;
+    grid-template-areas:
+        "StartDate    EndDate      Confirmed"
+        "Requirements Requirements Requirements";
+    border: 1px solid black;
+    margin: 5;
+    padding: 10;
+    background: rgb(236, 236, 237);
+}
+
+
+
+/* Create styling for Dates */
+
+.startDate {
+    grid-area: StartDate;
+}
+
+.endDate {
+    grid-area: EndDate;
+}
+
+.date {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    place-content: center;
+}
+
+.date input {
+    height: fit-content;
+    padding: 10;
+}
+
+.date label {
+    margin-top: 5;
+    text-align: center;
+}
+
+
+/* Create styling for confirmed box */
+
+.confirmed {
+    grid-area: Confirmed;
+    border: 1px solid black;
+    padding: 10;
+    border-radius: 3;
+    background: rgba(79, 79, 79, 0.2);
+}
+
+.confirmed h4 {
+    margin: 0 0 5 0;
+}
+
+.confirmed span {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+}
+
+.confirmed span p {
+    margin: 0;
+}
+
+
+/* Create styling for Requirements */
+
+.requirements {
+    grid-area: Requirements;
+}
+
+.requirements h4 {
+    margin: 0;
+    margin-bottom: 5;
+}
+
+.requirements p {
+    margin: 0;
+}
+
+.requirement {
+    display: grid;
+    grid-template-columns: 8fr 1fr;
+    background: rgba(220, 220, 220, 0.9);
+    margin-bottom: 2;
+}
+
+.requirement button {
+    width: 80%;
+    height: fit-content;
+    margin: 10%;
+}
+
+.requirement p {
+    align-self: center;
+    margin-left: 10;
+}
+
+.addRequirement {
+    width: 60%;
+    display: grid;
+    grid-template-columns: 4fr 1fr;
+    column-gap: 8;
+    padding: 5;
+    padding-left: 0;
+}
+
+.addRequirement input {
+    padding: 4;
+}
+
+
+/* Create Styling for delete and agree buttons */
+
+.delete {
+    grid-area: delete;
+}
+
+.agree {
+    grid-area: agree;
+}
+
+.delete button, .agree button {
+    width: 100%;
+    padding: 4;
+}
+
+.delete button {
+    background: rgb(243, 120, 120);
+}
+
+.agree button {
+    background: rgb(160, 236, 160);
+}
+
+.delete, .agree {
+    padding: 2 5;
+}

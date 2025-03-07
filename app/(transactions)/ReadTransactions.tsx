@@ -1,4 +1,3 @@
-'use server';
 import { TransactionErrors } from "@/app/(transactions)/Enums";
 import { prisma } from "@/src/lib/prisma";
 import { BookType } from "../types";
@@ -126,6 +125,24 @@ const getUserGroupsT = async (userId: number) => {
     return groups.map(group => group.GroupID);
 }
 
+/**
+ * Gets the group ID of the "My Books" group for a user
+ * @params userId ID of user to get ID for.
+ * @returns The group ID
+ */
+const getMyBooksGroupIdT = async (userId: number) => {
+    const group = await prisma.groups.findFirst({
+        select: {
+            GroupID: true
+        },
+        where: {
+            UserID: userId,
+            Name: "My Books"
+        }
+    });
+    return group?.GroupID;
+}
+
 
 /**
  * Finds the date of user's last log in. Must be called
@@ -187,7 +204,8 @@ const getBooksT = async (userId: number) => {
             },
             Users: {
                 select: {
-                    Location: true
+                    Location: true,
+                    Username: true
                 }
             }
         }
@@ -314,7 +332,8 @@ const getBooksFromIdsT = async (bookIds: Array<number>) => {
                             select: {
                                 Users: {
                                     select: {
-                                        Location: true
+                                        Location: true,
+                                        Username: true
                                     }
                                 }
                             }
@@ -333,7 +352,8 @@ const getBooksFromIdsT = async (bookIds: Array<number>) => {
             title: book.Title,
             author: book.Author,
             tags: book.TagsInBook.map(tag => tag.Tags.Tag),
-            location: book.BooksInGroup[0].Groups.Users.Location
+            location: book.BooksInGroup[0].Groups.Users.Location,
+            user: book.BooksInGroup[0].Groups.Users.Username
         });
     }
     return books;
@@ -459,6 +479,7 @@ const ReadTransactions = {
     getUserIdT,
     getUserLocationT,
     getUserGroupsT,
+    getMyBooksGroupIdT,
     getLastLoginT,
     getBooksT,
     getBooksWithTitleT,

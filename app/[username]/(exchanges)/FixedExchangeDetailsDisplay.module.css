@@ -1,0 +1,48 @@
+.container {
+    border: 1px solid black;
+    margin: 10;
+    padding: 7;
+    border-radius: 5;
+    background: rgb(216, 215, 215);
+}
+
+.header {
+    margin-bottom: 0.8em;
+}
+
+.username {
+    display: flex;
+}
+
+.yellow_banner,.purple_banner {
+    width: 5%;
+    height: 60;
+}
+
+.yellow_banner {
+    background: #bbbb02;
+}
+.purple_banner {
+    background: #7400a6;
+}
+
+.usernameLink {
+    margin-left: 10;
+    height: fit-content;
+    align-self: center;
+}
+
+.usernameLink h2 {
+    margin: 0;
+}
+
+.tags {
+    display: flex;
+}
+
+.tag {
+    padding: 3;
+    border: 1px solid black;
+    border-radius: 2;
+    margin: 3;
+}

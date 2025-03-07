@@ -1,0 +1,42 @@
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 5fr 1fr;
+    grid-template-rows: fit-content fit-content fit-content;
+    grid-template-areas: 
+        "SearchBar SearchBar SearchBar SearchButton"
+        "TagInput  TagButton Tags      SearchButton"
+        "Results   Results   Results   Results";
+}
+
+.searchBar {
+    grid-area: SearchBar;
+    width: 90%;
+    place-self: center;
+    padding: 10;
+    margin: 10;
+}
+
+.searchButton {
+    grid-area: SearchButton;
+    margin: 10;
+}
+
+.tagInput {
+    grid-area: TagInput;
+    margin: 5;
+    padding: 5;
+}
+
+.tagButton {
+    grid-area: TagButton;
+    margin: 5;
+}
+
+.tags {
+    grid-area: Tags;
+    display: flexbox;
+}
+
+.results {
+    grid-area: Results;
+}

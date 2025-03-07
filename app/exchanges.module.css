@@ -1,0 +1,92 @@
+/* Create structure of container */
+.container {
+    width: 100%;
+    height: 100;
+    display: flex;
+    align-items: center;
+    border: 1px solid black;
+}
+
+/* Indicate that exchanges can be clicked on */
+.container:hover {
+    background: rgb(226, 226, 226);
+    cursor: pointer;
+}
+
+/* Create yellow and purple banners */
+.yellow_banner,.purple_banner {
+    width: 2.5%;
+    height: 100;
+}
+
+.yellow_banner {
+    background: #bbbb02;
+}
+.purple_banner {
+    background: #7400a6;
+}
+
+/* Create book title */
+.title {
+    width: 30%;
+    margin: 0 20;
+}
+
+/* Structure the role */
+.role {
+    display: grid;
+    grid-template-rows: 3fr 2fr;
+    grid-template-areas: 
+        "role"
+        "user";
+    width: 17.5%;
+    height: inherit;
+}
+
+.roleHeader {
+    grid-area: role;
+    margin: 0;
+    text-align: center;
+    place-content: center;
+}
+
+.user {
+    grid-area: user;
+    display: flex;
+    justify-content: center;
+}
+
+.user p {
+    margin: 0 4;
+}
+
+/* Structure the middle section */
+.middle {
+    width: 25%;
+    overflow: scroll;
+    height: 100%;
+    text-align: center;
+}
+
+.middle p {
+    margin: 4 0;
+}
+
+/* Remove scrollbar */
+.middle::-webkit-scrollbar {
+    display: none;
+}
+
+
+/* Structure end section */
+.end {
+    width: 25%;
+    height: 100%;
+    display: grid;
+    place-content: center;
+}
+
+.end div h2, .end div p {
+    margin: 4 0;
+    text-align: center;
+}

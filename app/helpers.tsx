@@ -1,4 +1,3 @@
-'use server';
 
 
 import ReadTransactions from "@/app/(transactions)/ReadTransactions";

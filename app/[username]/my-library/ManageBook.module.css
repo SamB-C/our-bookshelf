@@ -1,0 +1,11 @@
+.grid {
+    display: grid;
+    grid-template-columns: 8fr 1fr 1fr;
+    place-content: center;
+}
+
+.button {
+    width: fit-content;
+    height: fit-content;
+    place-self: center;
+}

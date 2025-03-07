@@ -1,0 +1,53 @@
+.container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: 
+        "StartDate    EndDate"
+        "Requirements Requirements";
+    border: 1px solid black;
+    margin: 5;
+    padding: 10;
+    background: rgb(236, 236, 237);
+}
+
+.startDate, .endDate {
+    display: grid;
+    place-content: center;
+}
+
+.startDate p, .endDate p, .startDate h4, .endDate h4 {
+    margin: 0;
+    padding: 5;
+}
+
+.startDate p, .endDate p {
+    text-align: center;
+    padding-bottom: 10;
+}
+
+.startDate {
+    grid-area: StartDate;
+}
+
+.endDate {
+    grid-area: EndDate;
+}
+
+
+
+.requirements {
+    grid-area: Requirements;
+}
+
+.requirements h4 {
+    margin: 0;
+    margin-bottom: 5;
+}
+
+.requirement {
+    margin: 0;
+    background: rgba(220, 220, 220, 0.9);
+    margin-bottom: 5;
+    padding: 3;
+    padding-left: 10;
+}

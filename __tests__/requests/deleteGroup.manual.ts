@@ -1,4 +1,4 @@
-import { deleteGroup } from "@/app/my-library/requests";
+import { deleteGroup } from "@/app/[username]/my-library/requests";
 import { resetDatabase } from "@/src/lib/setupTestData";
 
 

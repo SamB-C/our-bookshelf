@@ -1,0 +1,46 @@
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr 2fr;
+    grid-template-rows: 1fr 1fr;
+    grid-template-areas: 
+        "Title Author Location"
+        "Title Tags   Tags";
+    border: 1px solid black;
+    align-content: center;
+}
+
+/* Indicate that books can be clicked on */
+.grid:hover {
+    background: rgb(226, 226, 226);
+    cursor: pointer;
+}
+
+.title {
+    grid-area: Title;
+    margin-left: 5;
+    align-self: center;
+}
+
+.author {
+    grid-area: Author;
+}
+
+.location {
+    grid-area: Location;
+}
+
+.tags {
+    grid-area: Tags;
+    display: flex;
+    align-items: center;
+}
+
+.tags p {
+    margin-right: 13;
+}
+
+.tag {
+    border: 1px solid black;
+    border-radius: 5;
+    padding: 2 4
+}

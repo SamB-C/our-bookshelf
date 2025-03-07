@@ -1,0 +1,12 @@
+.checked, .unchecked {
+    font-size: x-large;
+    padding-right: 2;
+}
+
+.checked {
+    color: rgb(255, 255, 67);
+}
+
+.unchecked {
+    color: gray;
+}

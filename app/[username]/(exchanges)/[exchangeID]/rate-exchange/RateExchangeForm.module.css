@@ -1,0 +1,119 @@
+.grid {
+    display: grid;
+}
+
+.inputsGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+        "OverallRating   OverallRating"
+        "StartDate       EndDate"
+        "RequirementsMet RequirementsMet"
+        "Comment         Comment";
+    border: 1px solid black;
+    margin: 5;
+    padding: 10;
+    background: rgb(236, 236, 237);
+}
+
+
+.overallRating {
+    grid-area: OverallRating;
+    display: flex;
+    padding: 10;
+}
+
+.overallRating h4 {
+    margin: 0;
+    padding-right: 10;
+}
+
+/* Create styling for Dates */
+
+.startDate {
+    grid-area: StartDate;
+}
+
+.endDate {
+    grid-area: EndDate;
+}
+
+.date {
+    display: grid;
+    grid-template-columns: 1fr 6fr;
+    place-content: center;
+}
+
+.date input {
+    width: 2vmin;
+    height: 2vmin;
+    place-self: center;
+}
+
+
+
+/* Create styling for Requirements */
+
+.requirementsMet {
+    grid-area: RequirementsMet;
+}
+
+.requirementsMet h4 {
+    margin: 10 0 5 0;
+}
+
+.requirementsMet p {
+    margin: 0;
+}
+
+.requirementMet {
+    display: flex;
+    background: rgba(220, 220, 220, 0.9);
+    margin-bottom: 2;
+    padding: 5;
+}
+
+.requirementMet p {
+    align-self: center;
+    margin-left: 10;
+}
+
+.requirementMet input {
+    place-self: center;
+    width: 2vmin;
+    height: 2vmin;
+}
+
+
+.comment {
+    grid-area: Comment;
+    display: flex;
+    margin-top: 15;
+}
+
+.comment h4 {
+    margin-right: 10;
+}
+
+.comment textarea {
+    width: 100%;
+    height: 80%;
+    align-self: center;
+}
+
+
+.confirm {
+    width: 90%;
+    padding: 4;
+    background: rgb(160, 236, 160);
+    margin: 4 8;
+    place-self: center;
+}
+
+.confirm {
+    padding: 6 5;
+}
+
+.error {
+    text-align: center;
+}

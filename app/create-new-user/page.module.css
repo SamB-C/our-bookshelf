@@ -1,0 +1,24 @@
+.grid {
+    display: grid;
+    grid-template-columns: 5fr 1fr;
+    grid-template-rows: 1fr 5fr;
+    height: 70vh;
+    width: 100vw;
+    grid-template-areas: 
+        "ignore logo"
+        "create-new-user create-new-user"
+}
+
+.logo {
+    grid-area: logo;
+}
+
+.create_new_user {
+    grid-area: create-new-user;
+    display: grid;
+    place-content: center;
+}
+
+.content {
+    text-align: center;
+}

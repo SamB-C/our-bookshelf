@@ -3,8 +3,13 @@
 // Components that are shared across the app
 
 // Imports
+import Image from "next/image";
 import Link from "next/link";
-import React, { useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import React, { MouseEvent, useRef, useState } from "react";
+import bookStyles from './books.module.css';
+import exchangeStyles from './exchanges.module.css';
+import navbarStyles from './navbar.module.css';
 
 // Types
 import { BookType, ExchangeType } from "./types";
@@ -14,11 +19,16 @@ import { BookType, ExchangeType } from "./types";
  * Clicking on the logo will redirect the user to the home page.
  * @returns Logo component
  */
-export const Logo: React.FC = () => {
+export const Logo: React.FC<{width: number, height: number}> = ({width, height}) => {
     return (
         <div id="Logo">
             <Link href="/">
-                <img src="/logo-color.svg" alt="Logo" />
+                <Image 
+                    src="/logo-color.svg"
+                    alt="Logo"
+                    width={width}
+                    height={height}
+                />
             </Link>
         </div>
     )
@@ -29,15 +39,15 @@ export const Logo: React.FC = () => {
  * Library, Recommendations, Search, and Account Page.
  * @returns Navbar component
  */
-export const Navbar: React.FC = () => {
+export const Navbar: React.FC<{user: string}> = ({user}) => {
     return (
-        <div id="Navbar">
-            <Logo />
-            <Link href="/">My Transactions</Link>
-            <Link href="/my-library">My Library</Link>
-            <Link href="/recommendations">Recommendations</Link>
-            <Link href="/search">Search</Link>
-            <Link href="/account-page">Profile</Link>
+        <div id="Navbar" className={navbarStyles.container}>
+            <Logo width={100} height={100}/>
+            <Link href={`/${user}/current-exchanges`} className={navbarStyles.link}>My Exchanges</Link>
+            <Link href={`/${user}/my-library`} className={navbarStyles.link}>My Library</Link>
+            <Link href={`/${user}/recommendations`} className={navbarStyles.link}>Recommendations</Link>
+            <Link href={`/${user}/search`} className={navbarStyles.link}>Search</Link>
+            <Link href={`/${user}/account-page`} className={navbarStyles.profile_link}>Profile</Link>
         </div>
     )
 };
@@ -50,13 +60,14 @@ export const Navbar: React.FC = () => {
 export const UsernameLink: React.FC<{user:string}> = ({ user }) => {
     return (
         <div data-testid="username-link">
-            <Link href="/account-page">{user}</Link>
+            <Link href={`/${user}/account-page`}>{user}</Link>
         </div>
     )
 };
 
 /**
  * Displays a book with title, author, location, and tags. If the tags are empty, it will display "No tags".
+ * On click, redirects the user to the account page of the user who owns the book.
  * @param book 
  * @returns A React Component
  */
@@ -66,19 +77,32 @@ export const Book: React.FC<{book: BookType}> = ({ book }) => {
     if (book.tags.length > 0) {
         // If there are tags, create a list of tags
         tags = book.tags.map((tag, index) => {
-            return <p key={index}>{tag}</p>
+            return <p key={index} className={bookStyles.tag}>{tag}</p>
         })
+    }
+    
+    const router = useRouter();
+    /**
+     * Redirects user to account page of user who owns this book
+     */
+    const redirectToUser = () => {
+        router.push(`/${book.user}/account-page`);
     }
 
     return (
-        <div id="Book" data-testid="book">
-            <h3>{book.title}</h3>
-            <p>{book.author}</p>
-            <p>{book.location}</p>
-            <p>Tags:</p>
-            <span id="tags">
+        <div 
+            id="Book" 
+            data-testid="book" 
+            className={bookStyles.grid}
+            onClick={redirectToUser}
+        >
+            <h3 className={bookStyles.title}>{book.title}</h3>
+            <p className={bookStyles.author}>Author: {book.author}</p>
+            <p className={bookStyles.location}>Book Location: {book.location}</p>
+            <div className={bookStyles.tags}>
+                <p>Tags:</p>
                 {book.tags.length > 0 ? tags : <p>No tags</p>}
-            </span>
+            </div>
         </div>
     )
 }
@@ -177,18 +201,18 @@ export const MultiSelect: React.FC<MultiSelectProps> = ({options, buttonText, su
                 /**
                  * Toggles whether the option is selected or not in state.
                  */
-                const toggleOption = () => {
+                const toggleOption = (e: React.ChangeEvent<HTMLInputElement>) => {
                     setSelectedOptions({
                         ...selectedOptions,
-                        [option]: !selectedOptions[option]
+                        [option]: e.target.checked
                     });
                 };
                 // Create textbox and label for each option
                 return (
                     <div key={index}>
                         <input type="checkbox" data-testid={`option-${index + 1}`} 
-                                name={option} checked={options[option]} 
-                                onClick={toggleOption} />
+                                name={option} defaultChecked={options[option]} 
+                                onChange={toggleOption}/>
                         <label htmlFor={option}>{option}</label>
                     </div>
                 )
@@ -221,16 +245,16 @@ export const MultiSelect: React.FC<MultiSelectProps> = ({options, buttonText, su
 
 
     // If there are options, display the submit button. Otherwise, display the cancel button.
-    const closeButton = optionsExist ? 
-        <button data-testid="submit-button" onClick={handleSubmitClick}>Submit</button>
-        : <button data-testid="cancel-button" onClick={closeDialog}>Close</button>;
+    const submitButton = <button data-testid="submit-button" onClick={handleSubmitClick}>Submit</button>
+    const cancelButton = <button data-testid="cancel-button" onClick={closeDialog}>Close</button>
     
     return (
         <div id="MultiSelect" data-testid="multi-select">
             <button onClick={openDialog} data-testid="multi-select-button">{buttonText}</button>
             <dialog ref={ref} data-testid="multi-select-dialog">
                 {checkboxOptions}
-                {closeButton}
+                {optionsExist ? submitButton: null}
+                {cancelButton}
             </dialog>
         </div>
     )
@@ -264,7 +288,16 @@ export const BookList: React.FC<BookListProps> = ({ books }) => {
     )
 };
 
-
+/**
+ * Takes a date in ISOS format and changes it to dd/mm/yyyy
+ * @param dateISOS date in ISOS format
+ * @returns date in dd/mm/yyyy format
+ */
+export const formatReadableDate: (dateISOS: string) => string = (dateISOS) => {
+    const date = dateISOS.split('T')[0];
+    const dateSplit = date.split('-');
+    return `${dateSplit[2]}/${dateSplit[1]}/${dateSplit[0]}`;
+}
 
 // Define Exchange's props
 interface ExchangeProps {
@@ -294,6 +327,24 @@ export const Exchange: React.FC<ExchangeProps> = ({
     deleteContent,
     deleteRequest
 }) => {
+    // Create router to redirect user onclick
+    const router = useRouter();
+
+    /**
+     * Function called when exchange is clicked on to take
+     * user to correct page.
+     */
+    const exchangeRedirect = () => {
+        const URLstart = `/${user}/${exchange.exchangeId}/`
+        if (exchange.state === 'pending') {
+            router.push(URLstart + 'create-terms-of-exchange');
+        } else if (exchange.state === 'current') {
+            router.push(URLstart + 'view-terms-of-exchange');
+        } else if (exchange.state === 'complete') {
+            router.push(URLstart + 'rate-exchange');
+        }
+    }
+
     // Determine the role of the logged in user in the exchange
     const role = exchange.users.borrowing === user ? "borrowing" : "lending";
 
@@ -352,15 +403,18 @@ export const Exchange: React.FC<ExchangeProps> = ({
     //      - If the exchange is complete, display "Rating Incomplete"
     switch (exchange.state) {
         case "pending":
-            middleAndEndContent.push((<div><DeleteButton 
-                deleteRequest={deleteRequest} 
-                deleteContent={deleteContent} 
-                warningMessage="Warning: Deleting an exchange is permanent. Do you wish to proceed?"/></div>))
+            middleAndEndContent.push((
+                <div onClick={e => e.stopPropagation()}>
+                    <DeleteButton 
+                        deleteRequest={deleteRequest} 
+                        deleteContent={deleteContent} 
+                        warningMessage="Warning: Deleting an exchange is permanent. Do you wish to proceed?"/>
+                </div>))
             break;
         case "current":
             middleAndEndContent.push((
                 <div>
-                    <h2>{exchange.endDate}</h2>
+                    <h2>{formatReadableDate(exchange.endDate)}</h2>
                     <p>End Date</p>
                 </div>
             ));
@@ -375,19 +429,33 @@ export const Exchange: React.FC<ExchangeProps> = ({
     }
 
 
+    const bannerClassStyle = bannerClass === "purple-banner" ?
+        exchangeStyles.purple_banner : exchangeStyles.yellow_banner
+
     return (
-        <div id="Exchange" data-testid="exchange">
-            <div data-testid="banner" className={bannerClass}></div>
-            <h2>{exchange.book.title}</h2>
-            <div>
-                <h2>{leadingText[0]}</h2>
-                <span>
+        <div 
+            id="Exchange" 
+            data-testid="exchange" 
+            className={exchangeStyles.container} 
+            onClick={(e) => exchangeRedirect()}
+        >
+            <div data-testid="banner" className={bannerClassStyle}></div>
+            <h2 className={exchangeStyles.title}>{exchange.book.title}</h2>
+            <div className={exchangeStyles.role}>
+                <h2 className={exchangeStyles.roleHeader}>{leadingText[0]}</h2>
+                <div className={exchangeStyles.user}>
                     <p>{leadingText[1]}</p>
-                    <UsernameLink user={otherUser} />
-                </span>
+                    <span onClick={e => e.stopPropagation()}>
+                        <UsernameLink user={otherUser} />
+                    </span>
+                </div>
             </div>
-            {middleAndEndContent[0]}
-            {middleAndEndContent[1]}
+            <div className={exchangeStyles.middle}>
+                {middleAndEndContent[0]}
+            </div>
+            <div className={exchangeStyles.end}>
+                {middleAndEndContent[1]}
+            </div>
         </div>
     )
 };

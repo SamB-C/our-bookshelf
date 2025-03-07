@@ -1,6 +1,5 @@
-'use server'
 
-import { NewUserData } from "@/app/(accounts)/account-details/requests";
+import { NewUserData } from "@/app/[username]/(accounts)/account-details/requests";
 import { prisma } from "@/src/lib/prisma";
 
 // Define queries that update entries in the database
