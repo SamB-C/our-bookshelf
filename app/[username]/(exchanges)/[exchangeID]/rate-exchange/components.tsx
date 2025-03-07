@@ -3,6 +3,7 @@
 import { formatReadableDate } from "@/app/shared_components";
 import { ExchangeType } from "@/app/types";
 import { useRef, useState } from "react";
+import starStyles from '../../../(accounts)/account-page/StarRating.module.css';
 import { addRatingType } from "./requests";
 
 // Define RequirementMet type
@@ -66,7 +67,7 @@ export const RateExchangeForm: React.FC<RateExchangeFormProps> = ({
     const starRatingInput = [1, 2, 3, 4, 5].map(value => {
         // Determine test id and class depending on if star is filled
         const starTestId = value <= starRating ? "filled-star" : "unfilled-star";
-        const starClass = value <= starRating ? "fa fa-star checked" : "fa fa-star";
+        const starClass = value <= starRating ? `fa fa-star checked ${starStyles.checked}` : `fa fa-star ${starStyles.unchecked}`;
         // Return the star with event handler to set rating
         return (
             <span key={value} data-testid={starTestId} 
@@ -120,8 +121,7 @@ export const RateExchangeForm: React.FC<RateExchangeFormProps> = ({
 
     return (
         <div id="RateExchangeForm" data-testid="rate-exchange-form">
-            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome
-            /4.7.0/css/font-awesome.min.css"></link>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"></link>
             <div>
                 <div>
                     <h4>Overall Rating</h4>
