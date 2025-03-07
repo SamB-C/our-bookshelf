@@ -1,5 +1,6 @@
 'use client'
 
+import { formatReadableDate } from "@/app/shared_components";
 import { ExchangeType } from "@/app/types";
 import React, { JSX, useEffect, useState } from "react";
 import { getExchangeType } from "../../requests";
@@ -24,9 +25,11 @@ export const VariableExchangeDetailsDisplay: React.FC<VariableExchangeDetailsDis
     exchangeId,
     getExchange
 }) => {
+    const loading = <p>Loading...</p>
+
     // Define the state of the component to store the exchange object
     const [exchange, setExchange] = useState<ExchangeType>();
-    const [requirements, setRequirements] = useState<JSX.Element[]>([<p>Loading...</p>]);
+    const [requirements, setRequirements] = useState<JSX.Element[]>([loading]);
 
     // Set the exchange on mount
     useEffect(() => {
@@ -51,11 +54,11 @@ export const VariableExchangeDetailsDisplay: React.FC<VariableExchangeDetailsDis
         <div id="VariableExchangeDetailsDisplay" data-testid="variable-exchange-details-display">
             <div>
                 <h4>Lending Date:</h4>
-                <p>{exchange?.startDate}</p>
+                <p>{exchange === undefined ? loading : formatReadableDate(exchange.startDate)}</p>
             </div>
             <div>
                 <h4>Return Date:</h4>
-                <p>{exchange?.endDate}</p>
+                <p>{exchange === undefined ? loading : formatReadableDate(exchange.endDate)}</p>
             </div>
             <div>
                 <h4>Specific Requirements:</h4>

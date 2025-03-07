@@ -293,7 +293,7 @@ export const BookList: React.FC<BookListProps> = ({ books }) => {
  * @param dateISOS date in ISOS format
  * @returns date in dd/mm/yyyy format
  */
-const formatReadableDate: (dateISOS: string) => string = (dateISOS) => {
+export const formatReadableDate: (dateISOS: string) => string = (dateISOS) => {
     const date = dateISOS.split('T')[0];
     const dateSplit = date.split('-');
     return `${dateSplit[2]}/${dateSplit[1]}/${dateSplit[0]}`;
