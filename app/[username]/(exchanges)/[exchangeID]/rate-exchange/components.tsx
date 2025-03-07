@@ -2,6 +2,7 @@
 
 import { formatReadableDate } from "@/app/shared_components";
 import { ExchangeType } from "@/app/types";
+import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import starStyles from '../../../(accounts)/account-page/StarRating.module.css';
 import refStyles from './RateExchangeForm.module.css';
@@ -107,6 +108,7 @@ export const RateExchangeForm: React.FC<RateExchangeFormProps> = ({
     }) 
     : <p>No specific requirements</p>;
 
+    const router = useRouter();
     // Define event handler to submit rating
     const submitRating = () => {
         const rating: RatingType = {
@@ -117,7 +119,10 @@ export const RateExchangeForm: React.FC<RateExchangeFormProps> = ({
             comment: comment
         };
         addRating(user, exchange.exchangeId, rating)
-            .then(res => dialogRef.current?.close());
+            .then(res => {
+                dialogRef.current?.close();
+                router.push(`/${user}/current-exchanges`);
+            });
     }
 
     return (
