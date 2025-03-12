@@ -5,6 +5,7 @@
 // Imports
 import { hashPassword } from "@/app/login/components";
 import React, { useEffect, useState } from "react";
+import styles from './CreateNewUser.module.css';
 
 // Define types for CreateNewUser's props
 type CreateNewUserProps = {
@@ -153,7 +154,7 @@ export const CreateNewUser: React.FC<CreateNewUserProps> = ({ submissionRequest 
     };
 
     return (
-        <div id="CreateNewUser">
+        <div id="CreateNewUser" className={styles.container}>
             <h2>Username</h2>
             <p>Input a unique username. This will be your handle on the website, that other people will view.</p>
             <input type="text" id="username" placeholder="Enter Username" onChange={ e => setUsername(e.target.value) }/>
@@ -174,8 +175,10 @@ export const CreateNewUser: React.FC<CreateNewUserProps> = ({ submissionRequest 
             <p>Re-enter your password to confirm it is correct.</p>
             <input type="password" id="username" placeholder="Confirm Password" onChange={ e => setConfirmPassword(e.target.value)}/>
             <p>{confirmPasswordErrorMessage}</p>
-            <input type="checkbox" id="terms" onClick={e => setDisclaimerStatus(!disclaimerStatus)}/>
-            <p>I agree that <i>Our Bookshelf</i> is in no way responsible for any damages caused to books lent through their website.</p>
+            <span className={styles.disclaimer}>
+                <input type="checkbox" id="terms" onClick={e => setDisclaimerStatus(!disclaimerStatus)}/>
+                <p>I agree that <i>Our Bookshelf</i> is in no way responsible for any damages caused to books lent through their website.</p>
+            </span>
             <input type="submit" disabled={submitDisabled} onPointerUp={handleSubmit}/>
         </div>
     );

@@ -21,4 +21,9 @@
 
 .content {
     text-align: center;
+    width: 50%;
+    place-self: center;
+    background: rgb(236, 236, 237);
+    padding: 20;
+    margin-bottom: 40;
 }
