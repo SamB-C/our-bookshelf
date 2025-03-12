@@ -80,6 +80,7 @@ export const FixedExchangeDetailsDisplay: React.FC<FixedExchangeDetailsDisplayPr
             data-testid="fixed-exchange-details-display"
             className={feddStyles.container}
         >
+            <h1 className={feddStyles.title}>Exchange Details</h1>
             <h2>{exchange.book.title}</h2>
             <h4 className={feddStyles.header}>Lent to:</h4>
             <div className={feddStyles.username}>

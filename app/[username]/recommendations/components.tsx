@@ -4,6 +4,10 @@ import { BookList } from "@/app/shared_components";
 import React, { useEffect, useState } from "react";
 import { Recommendations, getRecommendationType } from "./requests";
 
+// Define text to explain recommendations
+const explaination = `This page shows recommendations based off of the groups in your
+library. Recommendations are displayed for each group, and are based off of other user's
+groups that share the most books with that group.`
 
 // Define RecommedationsList's props
 interface RecommendationsListProps {
@@ -46,6 +50,7 @@ export const RecommendationsList: React.FC<RecommendationsListProps> = ({ user, 
     return (
         <div id="RecommendationsList" data-testid="recommendations-list">
             <h1>Recommendations</h1>
+            <p>{explaination}</p>
             {content}
         </div>
     )

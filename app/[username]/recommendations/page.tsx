@@ -9,6 +9,7 @@ export const metadata: Metadata = {
     description: "Recommends your next book to read.",
 };
 
+
 /**
  * Page content when displaying account page for the logged in user
  */

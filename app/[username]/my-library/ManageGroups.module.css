@@ -17,3 +17,16 @@
 .select:hover {
     border: 1px solid black;
 }
+
+.delete {
+    display: grid;
+    grid-template-columns: max-content min-content;
+}
+
+.delete p {
+    margin-right: 6;
+}
+
+.delete div {
+    place-self: center;
+}

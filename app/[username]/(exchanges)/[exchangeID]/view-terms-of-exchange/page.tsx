@@ -10,11 +10,14 @@ export const metadata: Metadata = {
     description: "View the details about a current exchange",
 };
 
+const pageExplanation = `This page shows the agreed upon details of the exchange. Once the Return Date has passed, the exchange
+will become complete, and both users will rate the other user's adherence to these terms.`;
 
 const PageComponent: React.FC<{user: string, exchangeID: number}> = ({ user, exchangeID }) => {
     return (
         <div className={styles.grid}>
             <h1>Terms of Exchange</h1>
+            <p className={styles.explanation}>{pageExplanation}</p>
             <div className={styles.details}>
                 <VariableExchangeDetailsDisplay 
                     user={user}

@@ -12,6 +12,14 @@ export const metadata: Metadata = {
     description: "View your current exchanges",
 };
 
+const exchangeExplaination = `Use this page to manage any exchanges you have made. Exchanges
+are created when you borrow a book from a user. Exchanges with a purple banner
+indicate that you are lending that book to another user, while exchanges with yellow banners indicate
+ that you are borrowing a book from another user.`;
+const createExchangeExplaination = `To find a book to borrow, click on a book in the search page or 
+recommendations page. This takes you to the page of the user who owns the book, where an option to create
+and exchange for that book is provided.`
+
 const PageComponent: React.FC<{
     user: string,
     otherUser: string | null
@@ -22,6 +30,8 @@ const PageComponent: React.FC<{
     return (
         <div>
             {title}
+            <p>{exchangeExplaination}</p>
+            <p>{createExchangeExplaination}</p>
             <Exchanges 
                 user={user}
                 otherUser={otherUser}

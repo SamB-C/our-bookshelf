@@ -11,6 +11,9 @@ export const metadata: Metadata = {
     description: "Rate how the exchange went",
 };
 
+const pageExplanation = `Fill in the form below to create a rating for the other user in this exchange. Your rating will
+be anonymous, and will be visible on the account page of the user you are rating. Please be as accurate as possible as these
+ratings may influence this user's future interactions on the website.`;
 
 const PageComponent: React.FC<{user: string, exchangeID: number}> = async ({ user, exchangeID }) => {
     const exchange = await getExchange(user, exchangeID);
@@ -21,6 +24,7 @@ const PageComponent: React.FC<{user: string, exchangeID: number}> = async ({ use
     return (
         <div className={styles.grid}>
             <h1>Rate Exchange</h1>
+            <p className={styles.explanation}>{pageExplanation}</p>
             <div>
                 <RateExchangeForm 
                     user={user}

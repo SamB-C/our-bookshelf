@@ -9,10 +9,15 @@ export const metadata: Metadata = {
     description: "Search for a book.",
 };
 
+const explanation = `Use this page to search for a book to borrow. To get search results
+add a title to the search bar, and add tags to filter by, then click search. Results with 
+the same location as you appear first.`
 
 const PageComponent: React.FC<{user: string}> = ({ user }) => {
     return (
         <div>
+            <h1>Search for Book</h1>
+            <p>{explanation}</p>
             <Search 
                 user={user}
                 getSearchResults={getSearchResults}

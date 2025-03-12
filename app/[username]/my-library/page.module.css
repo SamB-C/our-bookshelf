@@ -3,8 +3,13 @@
     grid-template-columns: 7fr 3fr;
     grid-template-rows: min-content min-content;
     grid-template-areas: 
-        "manageGroups createGroup"
-        "manageGroups addBook    ";
+        "title        title"
+        "manageGroups createGroup    "
+        "manageGroups addBook";
+}
+
+.title {
+    grid-area: title;
 }
 
 .manageGroups {

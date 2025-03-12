@@ -282,11 +282,14 @@ export const ManageGroups: React.FC<ManageGroupsProps> = ({
     }
 
     const deleteGroupButton = (
-        <DeleteButton 
-            deleteRequest={() => deleteGroup(user, currentGroup)}
-            deleteContent={() => deleteContent(currentGroup)}
-            warningMessage="Warning: deleting a group is permanent, you will not be able to undo this action. Do you wish to proceed?"
-        />
+        <div className={manageGroupsStyles.delete}>
+            <p>Click to delete this group: </p>
+            <DeleteButton 
+                deleteRequest={() => deleteGroup(user, currentGroup)}
+                deleteContent={() => deleteContent(currentGroup)}
+                warningMessage="Warning: deleting a group is permanent, you will not be able to undo this action. Do you wish to proceed?"
+            />
+        </div>
     )
 
     return (
@@ -315,6 +318,10 @@ export const ManageGroups: React.FC<ManageGroupsProps> = ({
 }
 
 
+// Text for create group
+const createGroupDescription = `Groups are used to provide better recommendations.
+Create a group of similiar books to get recommended other books that would fit in that
+group.`;
 
 // Define type for CreateGroup's props
 interface CreateGroupProps {
@@ -355,6 +362,7 @@ export const CreateGroup: React.FC<CreateGroupProps> = ({user, createGroup, upda
     return (
         <div id="CreateGroup" data-testid="create-group" className={createGroupStyles.grid}>
             <h2>Create Group</h2>
+            <p>{createGroupDescription}</p>
             <input type="text" id="groupName" data-testid="group-name" 
                 placeholder="Group Name" onChange={(e) => setGroupName(e.target.value)}/>
             <button 
@@ -371,6 +379,14 @@ export const CreateGroup: React.FC<CreateGroupProps> = ({user, createGroup, upda
     )
 };
 
+
+
+// Define text for add book
+const addBookDescription = `Books added to your library will be open for other users 
+to request to borrow.`;
+const tagDescription = `Use tags to add information about a book. This may be information about
+the physical book, or about the content of the book. Examples include "Paperback", "Sci-Fi" or 
+"Mint condition".`;
 
 
 // Define type for AddBook's props
@@ -444,6 +460,7 @@ export const AddBook: React.FC<AddBookProps> = ({user, addBook, updateManageGrou
     return (
         <div id="AddBook" data-testid="add-book" className={addBookStyles.grid}>
             <h2>Add Book</h2>
+            <p>{addBookDescription}</p>
             <div className={addBookStyles.input}>
                 <label htmlFor="title">Title</label>
                 <input type="text" id="title" placeholder="Title" value={title}
@@ -455,6 +472,7 @@ export const AddBook: React.FC<AddBookProps> = ({user, addBook, updateManageGrou
                     onChange={e => setAuthor(e.target.value)}/>
             </div>
             <div className={addBookStyles.tags}>
+                <p className={addBookStyles.text}>{tagDescription}</p>
                 <h4>Tags:</h4>
                 {tagElements}
             </div>

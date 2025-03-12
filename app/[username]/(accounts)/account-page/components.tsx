@@ -241,6 +241,7 @@ interface CombinedRatingsDisplayProps {
     getData: getCombinedRatingsType;
 };
 
+
 /**
  * Helper function to generate the default state for an individual rating display, while we wait for the data to load.
  * @param role The role of the ratings to generate the default state for
@@ -293,6 +294,7 @@ export const CombinedRatingsDisplay: React.FC<CombinedRatingsDisplayProps> = ({ 
             id="CombinedRatingsDisplay"
             className={combinedRatingsDisplayStyles.grid}
         >
+
             <IndividualRatingsDisplay role="Borrowing" ratings={borrowingRatings.ratings} />
             <IndividualRatingsDisplay role="Lending" ratings={lendingRatings.ratings} />
         </div>
@@ -315,7 +317,7 @@ interface CurrentExchangeLinkProps {
 export const CurrentExchangeLink: React.FC<CurrentExchangeLinkProps> = ({ user, otherUser }) => {
     return (
         <div data-testid="current-exchange-link" id="CurrentExchangeLink">
-            <Link href="current-exchanges">Current Exchange</Link>
+            <Link href="current-exchanges">Current Exchanges with {otherUser}</Link>
         </div>
     )
 }
@@ -344,7 +346,8 @@ export const LocationDisplay: React.FC<LocationDisplayProps> = ({ userToGetLocat
 
     return (
         <div id="LocationDisplay" data-testid="location-display">
-            <h4>Location: {location}</h4>
+            <h2>Location</h2>
+            <h4>This user lives in {location}</h4>
         </div>
     )
 };

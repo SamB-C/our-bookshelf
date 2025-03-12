@@ -4,6 +4,12 @@
     padding: 7;
     border-radius: 5;
     background: rgb(216, 215, 215);
+    height: max-content;
+    padding-bottom: 20;
+}
+
+.title {
+    text-align: center;
 }
 
 .header {

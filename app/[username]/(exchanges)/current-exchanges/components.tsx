@@ -8,6 +8,14 @@ import { getExchangesType } from "@/app/[username]/(exchanges)/current-exchanges
 import { redirect } from "next/navigation";
 import React, { useEffect, useState } from "react";
 
+// Define text
+const pendingText = `Pending exchanges are exchanges whose terms have not yet been finalised.
+Click on one of these exchanges to alter the terms for that exchange.`;
+const currentText = `Current exchanges are exchanges where both users have agreed on the terms.
+Click on one of these exchanges to view the agreed upon terms of the exchange.`
+const completeText = `Complete exchanges are exchanges that have finished, but where you haven't
+yet made a rating. Click on one of these exchanges to rate the exchange.`
+
 // Define ExchangeList's Props
 interface ExchangeListProps {
     exchanges: ExchangeType[];
@@ -109,10 +117,13 @@ export const Exchanges: React.FC<ExchangesProps> = ({ user, otherUser, getExchan
     return (
         <div id="Exchanges" data-testid="exchanges">
             <h2>Pending</h2>
+            <p>{pendingText}</p>
             <ExchangeList user={user} exchanges={exchanges.pending} deleteExchange={deleteExchange} />
             <h2>Current</h2>
+            <p>{currentText}</p>
             <ExchangeList user={user} exchanges={exchanges.current} deleteExchange={deleteExchange} />
             <h2>Complete</h2>
+            <p>{completeText}</p>
             <ExchangeList user={user} exchanges={exchanges.complete} deleteExchange={deleteExchange} />
         </div>
     )
