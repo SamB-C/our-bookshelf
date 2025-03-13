@@ -270,7 +270,7 @@ export const TermsInputForm: React.FC<TermsInputFormProps> = ({
                         id="end-date"
                         data-testid="end-date"
                         name="end-date"
-                        value={exchange === undefined ? "0000-00-00" : convertToDateInputFormat(exchange.startDate)}
+                        value={exchange === undefined ? "0000-00-00" : convertToDateInputFormat(exchange.endDate)}
                         onChange={handleEndDateChange}
                     />
                     <p>{endDateError}</p>
