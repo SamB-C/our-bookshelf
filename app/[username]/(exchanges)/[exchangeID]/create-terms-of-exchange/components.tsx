@@ -1,6 +1,6 @@
 'use client';
 
-import { DeleteButton } from "@/app/shared_components";
+import { ModalButton, deleteStyles } from "@/app/shared_components";
 import { ExchangeType } from "@/app/types";
 // Components that are shared across the app
 
@@ -103,10 +103,9 @@ export const TermsInputForm: React.FC<TermsInputFormProps> = ({
         return (
             <div key={index} className={tifStyles.requirement}>
                 <p>{requirement.requirement}</p>
-                <DeleteButton 
-                    warningMessage={warningMessage}
-                    deleteContent={() => {}}
-                    deleteRequest={() => {
+                <ModalButton 
+                    message={warningMessage}
+                    confirmFunction={() => {
                         deleteRequirement(user, exchangeId, requirement.id)
                             .then(res => {
                                 if (typeof res === 'string') {
@@ -117,6 +116,7 @@ export const TermsInputForm: React.FC<TermsInputFormProps> = ({
                             });
                         }
                     }
+                    style={deleteStyles}
                 />
             </div>
         )
@@ -311,10 +311,10 @@ export const TermsInputForm: React.FC<TermsInputFormProps> = ({
                 </div>
             </div>
             <div className={tifStyles.delete}>
-                <DeleteButton 
-                    warningMessage={deleteExchangeWarning}
-                    deleteContent={() => {}}
-                    deleteRequest={deleteExchangeHandler}
+                <ModalButton 
+                    message={deleteExchangeWarning}
+                    confirmFunction={deleteExchangeHandler}
+                    style={deleteStyles}
                 />
             </div>
             <div className={tifStyles.agree}>

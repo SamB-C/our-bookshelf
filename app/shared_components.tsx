@@ -108,28 +108,45 @@ export const Book: React.FC<{book: BookType}> = ({ book }) => {
     )
 }
 
-// Define DeleteButton's props
-interface DeleteButtonProps {
-    deleteRequest: Function,
-    deleteContent: Function,
-    warningMessage: string
+// Define ModalButton's props
+interface ModalButtonProps {
+    confirmFunction: Function,
+    message: string,
+    style: {
+        button: string,
+        cancel: string,
+        confirm: string
+    }
+}
+
+export const deleteStyles = {
+    button: deleteButtonStyles.delete,
+    cancel: deleteButtonStyles.agree,
+    confirm: deleteButtonStyles.delete
+}
+
+export const agreeStyles = {
+    button: deleteButtonStyles.agree,
+    cancel: deleteButtonStyles.delete,
+    confirm: deleteButtonStyles.agree
 }
 
 /**
- * Displays a delete buttton. When button clicked, a modal dialog will appear with a warning message. User can select cancel
- * to cancel the deletion, or confirm. On confirm, the deleteRequest function will be called, and the deleteContent function
- * will be called. The modal dialog will close.
- * @param param0 
- * @returns 
+ * Displays a buttton. When button clicked, a modal dialog will appear with a warning message. User can select cancel
+ * to cancel the action, or confirm. On confirm, the request function will be called. The modal dialog will close.
+ * @param confirmFunction Function called when user confirms.
+ * @param message Message to display inside the modal.
+ * @param style classname of style to display (i.e. delete or agree)
+ * @returns A button that displays a model once clicked.
  */
-export const DeleteButton: React.FC<DeleteButtonProps> = ({ deleteRequest, deleteContent, warningMessage}) => {
+export const ModalButton: React.FC<ModalButtonProps> = ({ confirmFunction, message, style}) => {
     // Create reference used to get the dialog element
     const ref = useRef<HTMLDialogElement>(null);
 
     /**
-     * Shows the modal dialog when the deletion button is clicked.
+     * Shows the modal dialog when the button is clicked.
      */
-    const handleDeletionClick = () => {
+    const handleClick = () => {
         ref.current?.showModal();
     };
 
@@ -141,21 +158,20 @@ export const DeleteButton: React.FC<DeleteButtonProps> = ({ deleteRequest, delet
     };
 
     /**
-     * Sends a deletion request to the server, fires the deleteContent function, and closes the modal dialog.
+     * Calls the function on confirmation
      */
     const handleConfirmClick = () => {
-        deleteRequest();
-        deleteContent();
+        confirmFunction();
         ref.current?.close();
     };
 
     return (
-        <div className="DeleteButton" data-testid="delete-button">
-            <button data-testid="deletion-button" onClick={handleDeletionClick} className={deleteButtonStyles.delete}>Delete</button>
+        <div className="ModalButton" data-testid="modal-button">
+            <button data-testid="modal-open-button" onClick={handleClick} className={style.button}>Delete</button>
             <dialog ref={ref}>
-                <p>{warningMessage}</p>
-                <button onClick={handleCancelClick} data-testid="cancel-button">Cancel</button>
-                <button onClick={handleConfirmClick} data-testid="confirm-button" className={deleteButtonStyles.delete}>Confirm</button>
+                <p>{message}</p>
+                <button onClick={handleCancelClick} data-testid="cancel-button" className={style.cancel}>Cancel</button>
+                <button onClick={handleConfirmClick} data-testid="confirm-button" className={style.confirm}>Confirm</button>
             </dialog>
         </div>
     )
@@ -406,10 +422,11 @@ export const Exchange: React.FC<ExchangeProps> = ({
         case "pending":
             middleAndEndContent.push((
                 <div onClick={e => e.stopPropagation()}>
-                    <DeleteButton 
-                        deleteRequest={deleteRequest} 
-                        deleteContent={deleteContent} 
-                        warningMessage="Warning: Deleting an exchange is permanent. Do you wish to proceed?"/>
+                    <ModalButton 
+                        confirmFunction={() => {deleteContent();deleteRequest();}}
+                        message="Warning: Deleting an exchange is permanent. Do you wish to proceed?"
+                        style={deleteStyles}
+                    />
                 </div>))
             break;
         case "current":

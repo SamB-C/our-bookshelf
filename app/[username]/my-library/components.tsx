@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import bookStyles from '../../books.module.css';
-import { Book, DeleteButton, MultiSelect } from "../../shared_components";
+import { Book, ModalButton, MultiSelect, deleteStyles } from "../../shared_components";
 import { BookType } from "../../types";
 import addBookStyles from './AddBook.module.css';
 import createGroupStyles from './CreateGroup.module.css';
@@ -76,10 +76,10 @@ export const ManageBook: React.FC<ManageBookProps> = ({
                 />
             </div>
             <div className={manageBookStyles.button}>
-                <DeleteButton 
-                    deleteRequest={deleteRequest}
-                    deleteContent={removeContent}
-                    warningMessage="Warning: You cannot undo this action. Deleting a book is permanent. Do you wish to proceed?"
+                <ModalButton 
+                    confirmFunction={() => {deleteRequest();removeContent();}}
+                    message="Warning: You cannot undo this action. Deleting a book is permanent. Do you wish to proceed?"
+                    style={deleteStyles}
                 />
             </div>
         </div>
@@ -284,10 +284,13 @@ export const ManageGroups: React.FC<ManageGroupsProps> = ({
     const deleteGroupButton = (
         <div className={manageGroupsStyles.delete}>
             <p>Click to delete this group: </p>
-            <DeleteButton 
-                deleteRequest={() => deleteGroup(user, currentGroup)}
-                deleteContent={() => deleteContent(currentGroup)}
-                warningMessage="Warning: deleting a group is permanent, you will not be able to undo this action. Do you wish to proceed?"
+            <ModalButton 
+                confirmFunction={() => {
+                    deleteGroup(user, currentGroup);
+                    deleteContent(currentGroup);
+                }}
+                message="Warning: deleting a group is permanent, you will not be able to undo this action. Do you wish to proceed?"
+                style={deleteStyles}
             />
         </div>
     )

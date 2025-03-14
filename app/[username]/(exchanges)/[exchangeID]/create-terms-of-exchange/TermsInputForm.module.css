@@ -91,7 +91,7 @@
 
 .requirement {
     display: grid;
-    grid-template-columns: 8fr 1fr;
+    grid-template-columns: 4fr 1fr;
     background: rgba(220, 220, 220, 0.9);
     margin-bottom: 2;
 }
@@ -99,7 +99,7 @@
 .requirement button {
     width: 80%;
     height: fit-content;
-    margin: 10%;
+    margin: 1em 2em;
 }
 
 .requirement p {
@@ -136,10 +136,6 @@
     padding: 4;
 }
 
-
-.agree button {
-    background: rgb(160, 236, 160);
-}
 
 .delete, .agree {
     padding: 2 5;
