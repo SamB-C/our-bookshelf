@@ -111,6 +111,7 @@ export const Book: React.FC<{book: BookType}> = ({ book }) => {
 // Define ModalButton's props
 interface ModalButtonProps {
     confirmFunction: Function,
+    text: string,
     message: string,
     style: {
         button: string,
@@ -127,7 +128,7 @@ export const deleteStyles = {
 
 export const agreeStyles = {
     button: deleteButtonStyles.agree,
-    cancel: deleteButtonStyles.delete,
+    cancel: '',
     confirm: deleteButtonStyles.agree
 }
 
@@ -139,7 +140,7 @@ export const agreeStyles = {
  * @param style classname of style to display (i.e. delete or agree)
  * @returns A button that displays a model once clicked.
  */
-export const ModalButton: React.FC<ModalButtonProps> = ({ confirmFunction, message, style}) => {
+export const ModalButton: React.FC<ModalButtonProps> = ({ confirmFunction, text, message, style}) => {
     // Create reference used to get the dialog element
     const ref = useRef<HTMLDialogElement>(null);
 
@@ -167,7 +168,7 @@ export const ModalButton: React.FC<ModalButtonProps> = ({ confirmFunction, messa
 
     return (
         <div className="ModalButton" data-testid="modal-button">
-            <button data-testid="modal-open-button" onClick={handleClick} className={style.button}>Delete</button>
+            <button data-testid="modal-open-button" onClick={handleClick} className={style.button}>{text}</button>
             <dialog ref={ref}>
                 <p>{message}</p>
                 <button onClick={handleCancelClick} data-testid="cancel-button" className={style.cancel}>Cancel</button>
@@ -423,6 +424,7 @@ export const Exchange: React.FC<ExchangeProps> = ({
             middleAndEndContent.push((
                 <div onClick={e => e.stopPropagation()}>
                     <ModalButton 
+                        text="Delete"
                         confirmFunction={() => {deleteContent();deleteRequest();}}
                         message="Warning: Deleting an exchange is permanent. Do you wish to proceed?"
                         style={deleteStyles}

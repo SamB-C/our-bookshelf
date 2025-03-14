@@ -1,6 +1,6 @@
 'use client';
 
-import { ModalButton, deleteStyles } from "@/app/shared_components";
+import { ModalButton, agreeStyles, deleteStyles } from "@/app/shared_components";
 import { ExchangeType } from "@/app/types";
 // Components that are shared across the app
 
@@ -104,6 +104,7 @@ export const TermsInputForm: React.FC<TermsInputFormProps> = ({
             <div key={index} className={tifStyles.requirement}>
                 <p>{requirement.requirement}</p>
                 <ModalButton 
+                    text="Delete"
                     message={warningMessage}
                     confirmFunction={() => {
                         deleteRequirement(user, exchangeId, requirement.id)
@@ -312,24 +313,20 @@ export const TermsInputForm: React.FC<TermsInputFormProps> = ({
             </div>
             <div className={tifStyles.delete}>
                 <ModalButton 
+                    text="Delete"
                     message={deleteExchangeWarning}
                     confirmFunction={deleteExchangeHandler}
                     style={deleteStyles}
                 />
             </div>
             <div className={tifStyles.agree}>
-                <button data-testid="agree-button" onClick={() => agreeDialog.current?.showModal()}
-                    disabled={agreeDisabled}>
-                    Agree
-                </button>
-                <dialog data-testid="agree-dialog" ref={agreeDialog}>
-                    <p>Are you sure you wish to agree to these terms? Once both users have agreed,
-                        the exchange will be finalised.</p>
-                    <button data-testid="cancel-agree-button" 
-                        onClick={() => agreeDialog.current?.close()}>Cancel</button>
-                    <button data-testid="confirm-agree-button" 
-                        onClick={agreeToExchangeHandler}>Confirm</button>
-                </dialog>
+                <ModalButton 
+                    text="Agree"
+                    message={`Are you sure you wish to agree to these terms? Once both users have agreed,
+the exchange will be finalised.`}
+                    confirmFunction={agreeToExchangeHandler}
+                    style={agreeStyles}
+                />
             </div>
         </div>
     )

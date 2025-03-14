@@ -77,6 +77,7 @@ export const ManageBook: React.FC<ManageBookProps> = ({
             </div>
             <div className={manageBookStyles.button}>
                 <ModalButton 
+                    text="Delete"
                     confirmFunction={() => {deleteRequest();removeContent();}}
                     message="Warning: You cannot undo this action. Deleting a book is permanent. Do you wish to proceed?"
                     style={deleteStyles}
@@ -285,6 +286,7 @@ export const ManageGroups: React.FC<ManageGroupsProps> = ({
         <div className={manageGroupsStyles.delete}>
             <p>Click to delete this group: </p>
             <ModalButton 
+                text="Delete"
                 confirmFunction={() => {
                     deleteGroup(user, currentGroup);
                     deleteContent(currentGroup);
