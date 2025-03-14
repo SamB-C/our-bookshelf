@@ -25,6 +25,13 @@
     box-shadow: 0 0 10px var(--success-dark);
 }
 
+.agree:disabled, .delete:disabled {
+    box-shadow: none;
+    background: darkgrey;
+    cursor: auto;
+}
+
+
 .modalButtonsGrid {
     display: grid;
     grid-template-columns: 2fr 3fr;
