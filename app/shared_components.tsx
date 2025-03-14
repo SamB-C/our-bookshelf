@@ -21,16 +21,21 @@ import { BookType, ExchangeType } from "./types";
  * @returns Logo component
  */
 export const Logo: React.FC<{width: number, height: number}> = ({width, height}) => {
+    // Route user to login when image clicked.
+    const router = useRouter();
+    const onImageClick = () => {
+        router.push('/')
+    }
+    
     return (
         <div id="Logo">
-            <Link href="/">
-                <Image 
-                    src="/logo-color.svg"
-                    alt="Logo"
-                    width={width}
-                    height={height}
-                />
-            </Link>
+            <Image 
+                src="/logo-color.svg"
+                alt="Logo"
+                width={width}
+                height={height}
+                onClick={onImageClick}
+            />
         </div>
     )
 }
@@ -43,7 +48,7 @@ export const Logo: React.FC<{width: number, height: number}> = ({width, height})
 export const Navbar: React.FC<{user: string}> = ({user}) => {
     return (
         <div id="Navbar" className={navbarStyles.container}>
-            <Logo width={100} height={100}/>
+            <Logo width={95} height={100}/>
             <Link href={`/${user}/current-exchanges`} className={navbarStyles.link}>My Exchanges</Link>
             <Link href={`/${user}/my-library`} className={navbarStyles.link}>My Library</Link>
             <Link href={`/${user}/recommendations`} className={navbarStyles.link}>Recommendations</Link>
