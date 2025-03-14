@@ -1,3 +1,11 @@
+
+.container {
+    box-shadow: 0 -5px 5px var(--light);
+    padding: 4;
+    outline: 3px solid white;
+    margin-top: 10;
+}
+
 .selectContainer {
     width: 100%;
     display: grid;
@@ -7,15 +15,15 @@
 .select {
     width: 100%;
     border: 1px solid transparent;
-    background: white;
     color: black;
     font-size: xx-large;
     padding: 10;
-    border-radius: 5;
+    margin-bottom: 7;
+    transition: box-shadow 0.3s ease-out;
 }
 
 .select:hover {
-    border: 1px solid black;
+    box-shadow: 0 0 3px var(--middle);
 }
 
 .delete {

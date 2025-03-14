@@ -5,7 +5,6 @@
     grid-template-areas: 
         "Title Author Location"
         "Title Tags   Tags";
-    border: 1px solid black;
     align-content: center;
 }
 
@@ -40,7 +39,7 @@
 }
 
 .tag {
-    border: 1px solid black;
-    border-radius: 5;
-    padding: 2 4
+    background: var(--dark);
+    box-shadow: 0 0 3px var(--dark);
+    padding: 5 8;
 }

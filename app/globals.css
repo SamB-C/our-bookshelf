@@ -1,6 +1,6 @@
 html {
     box-sizing: border-box;
-    --dark: #114c5f84;
+    --dark: rgba(43, 148, 183, 0.156);
     --middle: #02809060 ;
     --light: #5b5f6126;
     --success: #77DD77;

@@ -298,7 +298,7 @@ export const ManageGroups: React.FC<ManageGroupsProps> = ({
     )
 
     return (
-        <div id="ManageGroups" data-testid="manage-groups">
+        <div id="ManageGroups" data-testid="manage-groups" className={manageGroupsStyles.container}>
             <div className={manageGroupsStyles.selectContainer}>
                 <select 
                     data-testid="select" 
@@ -388,7 +388,7 @@ export const CreateGroup: React.FC<CreateGroupProps> = ({user, createGroup, upda
 
 // Define text for add book
 const addBookDescription = `Books added to your library will be open for other users 
-to request to borrow.`;
+to request to borrow. Fill in the form below to add a book to your library.`;
 const tagDescription = `Use tags to add information about a book. This may be information about
 the physical book, or about the content of the book. Examples include "Paperback", "Sci-Fi" or 
 "Mint condition".`;
@@ -422,7 +422,7 @@ export const AddBook: React.FC<AddBookProps> = ({user, addBook, updateManageGrou
     // Define html for rendering tags
     const tagElements = tags.length !== 0 ? tags.map((tag, index) => {
         return (<p key={index} className={bookStyles.tag}>{tag}</p>);
-    }) : <p><i>Add a tag</i></p>;
+    }) : undefined;
 
     /**
      * Adds a tag to the list of tags
@@ -467,26 +467,21 @@ export const AddBook: React.FC<AddBookProps> = ({user, addBook, updateManageGrou
             <h2>Add Book</h2>
             <p>{addBookDescription}</p>
             <div className={addBookStyles.input}>
-                <label htmlFor="title">Title</label>
                 <input type="text" id="title" placeholder="Title" value={title}
                     onChange={e => setTitle(e.target.value)}/>
             </div>
             <div className={addBookStyles.input}>
-                <label htmlFor="author">Author</label>
                 <input type="text" id="author" placeholder="Author" value={author}
                     onChange={e => setAuthor(e.target.value)}/>
             </div>
-            <div className={addBookStyles.tags}>
+            <div>
                 <p className={addBookStyles.text}>{tagDescription}</p>
-                <h4>Tags:</h4>
-                {tagElements}
             </div>
             <div className={addBookStyles.tagInput}>
-                <label htmlFor="tag" className={addBookStyles.label}>Tag</label>
                 <input 
                     type="text" 
                     id="tag" 
-                    placeholder="Tag" 
+                    placeholder="Input Tag" 
                     value={tagInput}
                     onChange={e => setTagInput(e.target.value)}
                     className={addBookStyles.tagTextInput}
@@ -500,6 +495,9 @@ export const AddBook: React.FC<AddBookProps> = ({user, addBook, updateManageGrou
                 >
                     Add Tag
                 </button>
+            </div>
+            <div className={addBookStyles.tags}>
+                {tagElements}
             </div>
             <button 
                 type="submit" 
