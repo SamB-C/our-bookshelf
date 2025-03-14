@@ -50,11 +50,21 @@ export const Navbar: React.FC<{user: string}> = ({user}) => {
     return (
         <div id="Navbar" className={navbarStyles.container}>
             <Logo width={95} height={100}/>
-            <Link href={`/${user}/current-exchanges`} className={navbarStyles.link}>My Exchanges</Link>
-            <Link href={`/${user}/my-library`} className={navbarStyles.link}>My Library</Link>
-            <Link href={`/${user}/recommendations`} className={navbarStyles.link}>Recommendations</Link>
-            <Link href={`/${user}/search`} className={navbarStyles.link}>Search</Link>
-            <Link href={`/${user}/account-page`} className={navbarStyles.profile_link}>Profile</Link>
+            <span className={navbarStyles.linkContainer}>
+                <Link href={`/${user}/current-exchanges`} className={navbarStyles.link}>My Exchanges</Link>
+            </span>
+            <span className={navbarStyles.linkContainer}>
+                <Link href={`/${user}/my-library`} className={navbarStyles.link}>My Library</Link>
+            </span>
+            <span className={navbarStyles.linkContainer}>
+                <Link href={`/${user}/recommendations`} className={navbarStyles.link}>Recommendations</Link>
+            </span>
+            <span className={navbarStyles.linkContainer}>
+                <Link href={`/${user}/search`} className={navbarStyles.link}>Search</Link>
+            </span>
+            <span className={navbarStyles.profileLinkContainer}>
+                <Link href={`/${user}/account-page`} className={navbarStyles.link}>Profile</Link>
+            </span>
         </div>
     )
 };

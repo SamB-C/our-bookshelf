@@ -8,16 +8,24 @@
     background: white;
 }
 
-.link, .profile_link {
-    align-content: center;
+.linkContainer {
+    display: grid;
+    place-content: center;
 }
+
+.profileLinkContainer {
+    display: grid;
+    align-content: center;
+    justify-content: right;
+    padding-right: 10%;
+}
+
 
 .link {
-    text-align: center;
     text-decoration: none;
+    transition: text-shadow 0.3s ease-in-out;
 }
 
-.profile_link {
-    text-align: right;
-    margin-right: 10%
+.link:hover {
+    text-shadow: 1px 1px 2px var(--middle);
 }
