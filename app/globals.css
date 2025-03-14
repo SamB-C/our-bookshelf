@@ -7,6 +7,24 @@ html {
     --warning: #F45B69;
 }
 
+input[type=text], 
+input[type=password], 
+input[type=username],
+textarea {
+    border-radius: 0;
+    padding: 10;
+    border: none;
+    box-sizing: content-box;
+    background: var(--light);
+}
+
+input[type=text]:hover, 
+input[type=password]:hover, 
+input[type=username]:hover,
+textarea:hover {
+    outline: 1px solid var(--dark);
+}
+
 a {
   color: inherit;
 }
