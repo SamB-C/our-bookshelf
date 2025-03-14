@@ -6,6 +6,7 @@
 import { getUserSaltT, loginAttemptType } from "@/app/login/requests";
 import Link from "next/link";
 import React, { useState } from "react";
+import sjcl from 'sjcl';
 
 // Define types for Login's props
 type LoginProps = {
@@ -19,20 +20,9 @@ type LoginProps = {
  * @param salt Salt to prepend
  * @returns Hashed password
  */
-export const hashPassword = async (password: string, salt: string) => {
-    // Hash password
-    const hashedPasswordBytes = await crypto.subtle.digest(
-        'SHA-256', 
-        new TextEncoder().encode(salt + password)
-    );
-
-    // Convert to hex
-    const hexes = []
-    const view = new DataView(hashedPasswordBytes);
-    for (let i = 0; i < view.byteLength; i += 4) {
-        hexes.push(('00000000' + view.getUint32(i).toString(16)).slice(-8))
-    }
-    return hexes.join('');
+export const hashPassword = (password: string, salt: string) => {
+    const hashedPasswordBytes = sjcl.hash.sha256.hash(salt + password);
+    return sjcl.codec.hex.fromBits(hashedPasswordBytes)
 }
 
 
