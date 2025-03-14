@@ -7,6 +7,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import React, { MouseEvent, useRef, useState } from "react";
+import bookListStyles from './booklist.module.css';
 import bookStyles from './books.module.css';
 import deleteButtonStyles from './deleteButton.module.css';
 import exchangeStyles from './exchanges.module.css';
@@ -71,13 +72,21 @@ export const UsernameLink: React.FC<{user:string}> = ({ user }) => {
     )
 };
 
+interface BookProps {
+    book: BookType,
+    clickable?:boolean,
+    background?: boolean
+}
+
 /**
  * Displays a book with title, author, location, and tags. If the tags are empty, it will display "No tags".
  * On click, redirects the user to the account page of the user who owns the book.
- * @param book 
+ * @param book The book to render
+ * @param clickable Whether the book can be clicked on
+ * @param background Whether the background should be set as default or be transparent
  * @returns A React Component
  */
-export const Book: React.FC<{book: BookType}> = ({ book }) => {
+export const Book: React.FC<BookProps> = ({ book, clickable, background }) => {
     // Define tags content
     let tags;
     if (book.tags.length > 0) {
@@ -95,12 +104,21 @@ export const Book: React.FC<{book: BookType}> = ({ book }) => {
         router.push(`/${book.user}/account-page`);
     }
 
+    const containerClassList = [bookStyles.grid];
+    // Determine if the component is clickable - no argument passed in assumes it
+    // is clickable
+    const isClickable = clickable === true || clickable === undefined;
+    if (isClickable) {containerClassList.push(bookStyles.hover)}
+    if (background === true || background === undefined) {
+        containerClassList.push(bookStyles.background)
+    }
+
     return (
         <div 
             id="Book" 
             data-testid="book" 
-            className={bookStyles.grid}
-            onClick={redirectToUser}
+            className={containerClassList.join(' ')}
+            onClick={isClickable ? redirectToUser : undefined}
         >
             <h3 className={bookStyles.title}>{book.title}</h3>
             <p className={bookStyles.author}>Author: {book.author}</p>
@@ -329,7 +347,7 @@ export const BookList: React.FC<BookListProps> = ({ books }) => {
     }) : <p>No books to display</p>;
     
     return (
-        <div id="BookList" data-testid="book-list">
+        <div id="BookList" data-testid="book-list" className={bookListStyles.container}>
             {content}
         </div>
     )

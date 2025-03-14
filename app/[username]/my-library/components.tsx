@@ -66,7 +66,7 @@ export const ManageBook: React.FC<ManageBookProps> = ({
             data-testid="manage-book"
             className={manageBookStyles.grid}
         >
-            <Book book={book} />
+            <Book book={book} clickable={false} background={false}/>
             <div className={manageBookStyles.button}>
                 <MultiSelect 
                     options={options} 
