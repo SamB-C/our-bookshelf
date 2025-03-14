@@ -1,9 +1,9 @@
 'use client'
 
-import { formatReadableDate } from "@/app/shared_components";
+import { ModalButton, agreeStyles, formatReadableDate } from "@/app/shared_components";
 import { ExchangeType } from "@/app/types";
 import { useRouter } from "next/navigation";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import starStyles from '../../../(accounts)/account-page/StarRating.module.css';
 import refStyles from './RateExchangeForm.module.css';
 import { addRatingType } from "./requests";
@@ -62,9 +62,6 @@ export const RateExchangeForm: React.FC<RateExchangeFormProps> = ({
     );
     const [comment, setComment] = useState<string>("");
 
-    // Create a ref for the dialog element
-    const dialogRef = useRef<HTMLDialogElement>(null);
-
     // Create set of elements that form star rating input
     const starRatingInput = [1, 2, 3, 4, 5].map(value => {
         // Determine test id and class depending on if star is filled
@@ -120,7 +117,6 @@ export const RateExchangeForm: React.FC<RateExchangeFormProps> = ({
         };
         addRating(user, exchange.exchangeId, rating)
             .then(res => {
-                dialogRef.current?.close();
                 router.push(`/${user}/current-exchanges`);
             });
     }
@@ -167,26 +163,16 @@ export const RateExchangeForm: React.FC<RateExchangeFormProps> = ({
                     />
                 </div>
             </div>
-            <button
-                data-testid="confirm-button"
-                onClick={() => dialogRef.current?.showModal()}
-                disabled={starRating === 0 ? true : false}
-                className={refStyles.confirm}
-            >
-                    Confirm Rating
-            </button>
+            <div className={refStyles.confirm}>
+                <ModalButton
+                    text="Confirm Rating"
+                    confirmFunction={submitRating}
+                    style={agreeStyles}
+                    message="Are you sure you would like to submit this rating?"
+                    isDisabled={starRating === 0}
+                />
+            </div>
             <p className={refStyles.error}>{starRating === 0 ? "Error: Overall rating is required" : null}</p>
-            <dialog data-testid="confirm-dialog" ref={dialogRef}>
-                <p>Are you sure you would like to submit this rating?</p>
-                <button data-testid="cancel-button"
-                    onClick={e => dialogRef.current?.close()} >
-                    No
-                </button>
-                <button data-testid="confirm-dialog-button"
-                    onClick={e => submitRating()}>
-                    Yes
-                </button>
-            </dialog>
         </div>
     )
 }

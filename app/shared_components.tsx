@@ -117,7 +117,8 @@ interface ModalButtonProps {
         button: string,
         cancel: string,
         confirm: string
-    }
+    },
+    isDisabled?: boolean
 }
 
 export const deleteStyles = {
@@ -136,11 +137,13 @@ export const agreeStyles = {
  * Displays a buttton. When button clicked, a modal dialog will appear with a warning message. User can select cancel
  * to cancel the action, or confirm. On confirm, the request function will be called. The modal dialog will close.
  * @param confirmFunction Function called when user confirms.
+ * @param text Text to display on button.
  * @param message Message to display inside the modal.
- * @param style classname of style to display (i.e. delete or agree)
+ * @param style Class of style to display (i.e. delete or agree)
+ * @param isDisabled Whether the button should be disabled or not. Default=false.
  * @returns A button that displays a model once clicked.
  */
-export const ModalButton: React.FC<ModalButtonProps> = ({ confirmFunction, text, message, style}) => {
+export const ModalButton: React.FC<ModalButtonProps> = ({ confirmFunction, text, message, style, isDisabled}) => {
     // Create reference used to get the dialog element
     const ref = useRef<HTMLDialogElement>(null);
 
@@ -168,7 +171,14 @@ export const ModalButton: React.FC<ModalButtonProps> = ({ confirmFunction, text,
 
     return (
         <div className="ModalButton" data-testid="modal-button">
-            <button data-testid="modal-open-button" onClick={handleClick} className={style.button}>{text}</button>
+            <button 
+                data-testid="modal-open-button" 
+                onClick={handleClick} 
+                className={style.button}
+                disabled={isDisabled || false}
+            >
+                {text}
+            </button>
             <dialog ref={ref}>
                 <p>{message}</p>
                 <div className={deleteButtonStyles.modalButtonsGrid}>

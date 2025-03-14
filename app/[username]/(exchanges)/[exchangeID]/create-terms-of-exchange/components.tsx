@@ -67,9 +67,6 @@ export const TermsInputForm: React.FC<TermsInputFormProps> = ({
     const [requirementInput, setRequirementInput] = useState<string>("");
     const [startDateError, setStartDateError] = useState<string>("");
     const [endDateError, setEndDateError] = useState<string>("");
-
-    // Create reference to agree dialog
-    const agreeDialog = useRef<HTMLDialogElement>(null);
     
     // Create lender and borrower checkboxes
     const lenderCheck = <input type="checkbox" 
@@ -136,7 +133,6 @@ export const TermsInputForm: React.FC<TermsInputFormProps> = ({
                 } else {
                     setExchange(res);
                 }
-                agreeDialog.current?.close();
             });
     }
 
@@ -326,6 +322,7 @@ export const TermsInputForm: React.FC<TermsInputFormProps> = ({
 the exchange will be finalised.`}
                     confirmFunction={agreeToExchangeHandler}
                     style={agreeStyles}
+                    isDisabled={agreeDisabled}
                 />
             </div>
         </div>

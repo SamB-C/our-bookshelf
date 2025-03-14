@@ -105,13 +105,12 @@
 
 .confirm {
     width: 90%;
-    padding: 4;
     margin: 4 8;
     place-self: center;
 }
 
-.confirm {
-    padding: 6 5;
+.confirm button {
+    width: 100%;
 }
 
 .error {
