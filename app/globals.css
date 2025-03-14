@@ -25,6 +25,28 @@ textarea:hover {
     outline: 1px solid var(--dark);
 }
 
+button {
+    border-radius: 0;
+    background-color: var(--light);
+    padding: 10;
+    border: none;
+    min-width: 10vw;
+    transition: 
+      background 0.5s ease-out,
+      outline 0.5s ease-in-out;
+    margin: 5;
+}
+
+button:hover {
+  cursor: pointer;
+  background: var(--middle);
+}
+
+button:disabled {
+  background: darkgrey;
+  cursor: auto;
+}
+
 a {
   color: inherit;
 }
