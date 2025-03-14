@@ -8,6 +8,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import React, { MouseEvent, useRef, useState } from "react";
 import bookStyles from './books.module.css';
+import deleteButtonStyles from './deleteButton.module.css';
 import exchangeStyles from './exchanges.module.css';
 import navbarStyles from './navbar.module.css';
 
@@ -150,11 +151,11 @@ export const DeleteButton: React.FC<DeleteButtonProps> = ({ deleteRequest, delet
 
     return (
         <div className="DeleteButton" data-testid="delete-button">
-            <button data-testid="deletion-button" onClick={handleDeletionClick}>Delete</button>
+            <button data-testid="deletion-button" onClick={handleDeletionClick} className={deleteButtonStyles.delete}>Delete</button>
             <dialog ref={ref}>
                 <p>{warningMessage}</p>
                 <button onClick={handleCancelClick} data-testid="cancel-button">Cancel</button>
-                <button onClick={handleConfirmClick} data-testid="confirm-button">Confirm</button>
+                <button onClick={handleConfirmClick} data-testid="confirm-button" className={deleteButtonStyles.delete}>Confirm</button>
             </dialog>
         </div>
     )

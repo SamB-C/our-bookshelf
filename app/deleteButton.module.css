@@ -1,0 +1,14 @@
+.delete {
+    background: var(--warning);
+    transition: 
+        box-shadow 0.5s ease-out,
+        background 0.3s linear,
+        color 0.2s linear;
+    color: whitesmoke;
+}
+
+.delete:hover {
+    background: var(--warning-dark);
+    box-shadow: 0 0 10px var(--warning-dark);
+    color: white;
+}

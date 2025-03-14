@@ -5,6 +5,7 @@ html {
     --light: #5b5f6126;
     --success: #77DD77;
     --warning: #F45B69;
+    --warning-dark: #fb4c5b;
 }
 
 input[type=text], 
