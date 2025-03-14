@@ -171,8 +171,22 @@ export const ModalButton: React.FC<ModalButtonProps> = ({ confirmFunction, text,
             <button data-testid="modal-open-button" onClick={handleClick} className={style.button}>{text}</button>
             <dialog ref={ref}>
                 <p>{message}</p>
-                <button onClick={handleCancelClick} data-testid="cancel-button" className={style.cancel}>Cancel</button>
-                <button onClick={handleConfirmClick} data-testid="confirm-button" className={style.confirm}>Confirm</button>
+                <div className={deleteButtonStyles.modalButtonsGrid}>
+                    <button 
+                        onClick={handleCancelClick} 
+                        data-testid="cancel-button" 
+                        className={style.cancel + ' ' + deleteButtonStyles.cancel}
+                    >
+                        Cancel
+                    </button>
+                    <button 
+                        onClick={handleConfirmClick} 
+                        data-testid="confirm-button" 
+                        className={style.confirm + ' ' + deleteButtonStyles.confirm}
+                    >
+                        Confirm
+                    </button>
+                </div>
             </dialog>
         </div>
     )

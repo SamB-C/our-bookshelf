@@ -24,3 +24,13 @@
     background: var(--success-dark);
     box-shadow: 0 0 10px var(--success-dark);
 }
+
+.modalButtonsGrid {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    column-gap: 5;
+}
+
+.cancel, .confirm {
+    height: 2.5em;
+}
