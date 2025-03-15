@@ -4,6 +4,7 @@ import { ExchangeType } from "@/app/types";
 // Imports
 import { UsernameLink } from "@/app/shared_components";
 import React, { useEffect, useState } from "react";
+import bookStyles from '../../books.module.css';
 import feddStyles from './FixedExchangeDetailsDisplay.module.css';
 import { getExchangeType } from "./requests";
 
@@ -71,7 +72,7 @@ export const FixedExchangeDetailsDisplay: React.FC<FixedExchangeDetailsDisplayPr
 
     // Generate the tags to render
     const tags = exchange.book.tags.length > 0 ? exchange.book.tags.map((tag, index) => {
-        return <p key={index} className={feddStyles.tag}>{tag}</p>;
+        return <p key={index} className={bookStyles.tag}>{tag}</p>;
     }) : <p></p>;
 
     return (
@@ -97,7 +98,7 @@ export const FixedExchangeDetailsDisplay: React.FC<FixedExchangeDetailsDisplayPr
                 </div>
             </div>
             <h3>Tags in Book:</h3>
-            <div className={feddStyles.tags}>
+            <div className={bookStyles.tags}>
                 {tags}
             </div>
         </div>

@@ -47,4 +47,5 @@
     background: var(--dark);
     box-shadow: 0 0 3px var(--dark);
     padding: 5 8;
+    width: max-content;
 }

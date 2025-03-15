@@ -22,10 +22,12 @@ body::-webkit-scrollbar {
   display: none;  /* Safari and Chrome */
 }
 
+
 input[type=text], 
 input[type=password], 
 input[type=username],
-textarea {
+textarea,
+input[type=date] {
     border-radius: 0;
     padding: 10;
     border: none;
@@ -36,8 +38,21 @@ textarea {
 input[type=text]:hover, 
 input[type=password]:hover, 
 input[type=username]:hover,
-textarea:hover {
+textarea:hover,
+input[type=date] {
     outline: 1px solid var(--dark);
+}
+
+input[type=date]:hover {
+    cursor: text;
+    background: var(--middle)
+}
+
+input[type=date],
+button {
+    transition: 
+      background 0.5s ease-out,
+      outline 0.5s ease-in-out;
 }
 
 button {
@@ -46,9 +61,6 @@ button {
     padding: 10;
     border: none;
     min-width: 10vw;
-    transition: 
-      background 0.5s ease-out,
-      outline 0.5s ease-in-out;
     margin: 5;
 }
 

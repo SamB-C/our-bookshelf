@@ -1,11 +1,8 @@
 .container {
-    border: 1px solid black;
     margin: 10;
-    padding: 7;
-    border-radius: 5;
-    background: rgb(216, 215, 215);
+    padding: 7 7 20 10;
+    background: var(--light);
     height: max-content;
-    padding-bottom: 20;
 }
 
 .title {
@@ -26,10 +23,12 @@
 }
 
 .yellow_banner {
-    background: #bbbb02;
+    background: var(--lending);
+    box-shadow: 0 0 2px var(--lending);
 }
 .purple_banner {
-    background: #7400a6;
+    background: var(--borrowing);
+    box-shadow: 0 0 2px var(--borrowing);
 }
 
 .usernameLink {
