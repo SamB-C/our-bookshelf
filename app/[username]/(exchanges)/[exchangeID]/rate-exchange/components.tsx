@@ -66,7 +66,9 @@ export const RateExchangeForm: React.FC<RateExchangeFormProps> = ({
     const starRatingInput = [1, 2, 3, 4, 5].map(value => {
         // Determine test id and class depending on if star is filled
         const starTestId = value <= starRating ? "filled-star" : "unfilled-star";
-        const starClass = value <= starRating ? `fa fa-star checked ${starStyles.checked}` : `fa fa-star ${starStyles.unchecked}`;
+        const starClass = value <= starRating ? 
+            `fa fa-star checked ${starStyles.checked} ${refStyles.clickable}` 
+            : `fa fa-star ${starStyles.unchecked} ${refStyles.clickable}`;
         // Return the star with event handler to set rating
         return (
             <span key={value} data-testid={starTestId} 

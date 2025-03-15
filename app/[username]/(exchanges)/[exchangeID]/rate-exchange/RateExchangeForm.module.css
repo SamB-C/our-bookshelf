@@ -10,10 +10,9 @@
         "StartDate       EndDate"
         "RequirementsMet RequirementsMet"
         "Comment         Comment";
-    border: 1px solid black;
     margin: 5;
     padding: 10;
-    background: rgb(236, 236, 237);
+    background: var(--light);
 }
 
 
@@ -26,6 +25,10 @@
 .overallRating h4 {
     margin: 0;
     padding-right: 10;
+}
+
+.clickable:hover {
+    cursor: pointer
 }
 
 /* Create styling for Dates */
