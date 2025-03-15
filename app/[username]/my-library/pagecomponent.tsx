@@ -41,17 +41,17 @@ export const PageComponent: React.FC<{user: string}> = ({ user }) => {
                     update={update}
                 />
             </div>
-            <div className={styles.createGroup}>
-                <CreateGroup 
-                    user={user}
-                    createGroup={createGroup}
-                    updateManageGroups={updateManageGroup}
-                />
-            </div>
             <div className={styles.addBook}>
                 <AddBook 
                     user={user}
                     addBook={addBook}
+                    updateManageGroups={updateManageGroup}
+                />
+            </div>
+            <div className={styles.createGroup}>
+                <CreateGroup 
+                    user={user}
+                    createGroup={createGroup}
                     updateManageGroups={updateManageGroup}
                 />
             </div>
