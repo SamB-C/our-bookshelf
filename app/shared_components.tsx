@@ -16,6 +16,7 @@ import navbarStyles from './navbar.module.css';
 // Types
 import { BookType, ExchangeType } from "./types";
 
+
 /**
  * Component displaying the logo of the app.
  * Clicking on the logo will redirect the user to the home page.

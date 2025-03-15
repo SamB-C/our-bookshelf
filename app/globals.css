@@ -9,6 +9,7 @@ html {
     --warning-dark: #fb4c5b;
     --lending: #af72b3;
     --borrowing: rgb(224, 224, 93);
+    --yellow: rgb(255, 255, 67)
 }
 
 body {
