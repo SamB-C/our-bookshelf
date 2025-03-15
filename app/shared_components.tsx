@@ -11,6 +11,7 @@ import bookListStyles from './booklist.module.css';
 import bookStyles from './books.module.css';
 import deleteButtonStyles from './deleteButton.module.css';
 import exchangeStyles from './exchanges.module.css';
+import messageStyles from './message.module.css';
 import navbarStyles from './navbar.module.css';
 
 // Types
@@ -537,3 +538,36 @@ export const Exchange: React.FC<ExchangeProps> = ({
         </div>
     )
 };
+
+
+// Type for Message's props
+interface MessageProps {
+    message: string,
+    type: 'Positive' | 'Negative'
+}
+
+/**
+ * Renders text with either the positive or negative styling. If no message is
+ * provided, nothing is rendered.
+ * @param message Message to display.
+ * @param type Whether text is positive or negative.
+ * @returns A react component
+ */
+export const Message: React.FC<MessageProps> = ({
+    message,
+    type
+}) => {
+    if (message === '') {
+        return
+    }
+
+    const className = type === 'Positive'
+        ? messageStyles.positive
+        : messageStyles.negative
+    return (
+        <div className={messageStyles.element}>
+            <p className={className}>{message}</p>
+        </div>
+    )
+
+}

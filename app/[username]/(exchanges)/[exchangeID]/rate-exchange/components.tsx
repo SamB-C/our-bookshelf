@@ -1,6 +1,6 @@
 'use client'
 
-import { ModalButton, agreeStyles, formatReadableDate } from "@/app/shared_components";
+import { Message, ModalButton, agreeStyles, formatReadableDate } from "@/app/shared_components";
 import { ExchangeType } from "@/app/types";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -174,7 +174,7 @@ export const RateExchangeForm: React.FC<RateExchangeFormProps> = ({
                     isDisabled={starRating === 0}
                 />
             </div>
-            <p className={refStyles.error}>{starRating === 0 ? "Error: Overall rating is required" : null}</p>
+            {starRating === 0 ? <Message message={"Error: Overall rating is required"} type="Negative" />: null}
         </div>
     )
 }

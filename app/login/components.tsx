@@ -7,6 +7,8 @@ import { getUserSaltT, loginAttemptType } from "@/app/login/requests";
 import Link from "next/link";
 import React, { useState } from "react";
 import sjcl from 'sjcl';
+import { Message } from "../shared_components";
+import styles from './login.module.css';
 
 // Define types for Login's props
 type LoginProps = {
@@ -84,13 +86,13 @@ export const Login: React.FC<LoginProps> = ({ submissionRequest, getSaltRequest 
 
     // Render the login component
     return (
-        <div id="Login">
+        <div id="Login" className={styles.container}>
             <h2>Username</h2>
             <input type="text" name="Username" placeholder="Enter Username" onChange={handleUsernameChange}/>
             <h2>Password</h2>
-            <input style={{display: "block"}} type="password" name="Password" placeholder="Enter Password" onChange={handlePasswordChange}/>
+            <input type="password" name="Password" placeholder="Enter Password" onChange={handlePasswordChange}/>
             <button type="submit" id="submit_login"  disabled={!(username && password)} onMouseUp={handleSubmit}>Log in</button>
-            <p>{errorMessage}</p>
+            {errorMessage !== '' ? <Message message={errorMessage} type="Negative" /> : undefined}
             <Link href="/create-new-user">Create New User</Link>
         </div>
     );

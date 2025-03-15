@@ -1,6 +1,6 @@
 'use client';
 
-import { ModalButton, agreeStyles, deleteStyles } from "@/app/shared_components";
+import { Message, ModalButton, agreeStyles, deleteStyles } from "@/app/shared_components";
 import { ExchangeType } from "@/app/types";
 // Components that are shared across the app
 
@@ -258,7 +258,7 @@ export const TermsInputForm: React.FC<TermsInputFormProps> = ({
                         value={exchange === undefined ? "0000-00-00" : convertToDateInputFormat(exchange.startDate)}
                         onChange={handleStartDateChange}
                     />
-                    <p>{startDateError}</p>
+                    <Message message={startDateError} type="Negative" />
                 </div>
                 <div className={tifStyles.endDate + ' ' + tifStyles.date}>
                     <label htmlFor="end-date">End Date</label>
@@ -270,7 +270,7 @@ export const TermsInputForm: React.FC<TermsInputFormProps> = ({
                         value={exchange === undefined ? "0000-00-00" : convertToDateInputFormat(exchange.endDate)}
                         onChange={handleEndDateChange}
                     />
-                    <p>{endDateError}</p>
+                    <Message message={endDateError} type="Negative" />
                 </div>
                 <div className={tifStyles.confirmed}>
                     <h4>Confirmed:</h4>

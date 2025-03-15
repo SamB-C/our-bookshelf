@@ -5,6 +5,7 @@
 // Imports
 import { hashPassword } from "@/app/login/components";
 import React, { useEffect, useState } from "react";
+import { Message } from "../shared_components";
 import styles from './CreateNewUser.module.css';
 
 // Define types for CreateNewUser's props
@@ -158,23 +159,23 @@ export const CreateNewUser: React.FC<CreateNewUserProps> = ({ submissionRequest 
             <h2>Username</h2>
             <p>Input a unique username. This will be your handle on the website, that other people will view.</p>
             <input type="text" id="username" placeholder="Enter Username" onChange={ e => setUsername(e.target.value) }/>
-            <p>{usernameErrorMessage}</p>
+            <Message message={usernameErrorMessage} type='Negative'/>
             <h2>Email</h2>
             <p>Input your email address, so that we can contact you about any exchanges.</p>
             <input type="text" id="email" placeholder="Enter Email" onChange={ e => setEmail(e.target.value)}/>
-            <p>{emailErrorMessage}</p>
+            <Message message={emailErrorMessage} type="Negative"/>
             <h2>Location</h2>
             <p>Input your local town, so we can recommend users in your local area.</p>
             <input type="text" id="username" placeholder="Enter Location" onChange={ e => setLocation(e.target.value)}/>
-            <p>{locationErrorMessage}</p>
+            <Message message={locationErrorMessage} type="Negative"/>
             <h2>Password</h2>
             <p>Input a password. Make it secure but memorable, to keep your account safe.</p>
             <input type="password" id="username" placeholder="Enter Password" onChange={ e => setPassword(e.target.value)}/>
-            <p>{passwordErrorMessage}</p>
+            <Message message={passwordErrorMessage} type="Negative"/>
             <h2>Confirm Password</h2>
             <p>Re-enter your password to confirm it is correct.</p>
             <input type="password" id="username" placeholder="Confirm Password" onChange={ e => setConfirmPassword(e.target.value)}/>
-            <p>{confirmPasswordErrorMessage}</p>
+            <Message message={confirmPasswordErrorMessage} type="Negative"/>
             <span className={styles.disclaimer}>
                 <input type="checkbox" id="terms" onClick={e => setDisclaimerStatus(!disclaimerStatus)}/>
                 <p>I agree that <i>Our Bookshelf</i> is in no way responsible for any damages caused to books lent through their website.</p>

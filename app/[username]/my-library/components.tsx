@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import bookStyles from '../../books.module.css';
-import { Book, ModalButton, MultiSelect, deleteStyles } from "../../shared_components";
+import { Book, Message, ModalButton, MultiSelect, deleteStyles } from "../../shared_components";
 import { BookType } from "../../types";
 import addBookStyles from './AddBook.module.css';
 import createGroupStyles from './CreateGroup.module.css';
@@ -364,6 +364,11 @@ export const CreateGroup: React.FC<CreateGroupProps> = ({user, createGroup, upda
     // Validate if the group name is empty or is the default group name
     const isDisabled = groupName === "" || groupName === "My Books";
 
+    // Choose whether message is positive or negative
+    const messageElement = message === 'Created Successfully'
+        ? <Message message={message} type="Positive" />
+        : <Message message={message} type="Negative" />
+
     return (
         <div id="CreateGroup" data-testid="create-group" className={createGroupStyles.grid}>
             <h2>Create Group</h2>
@@ -379,7 +384,7 @@ export const CreateGroup: React.FC<CreateGroupProps> = ({user, createGroup, upda
             >
                 Submit
             </button>
-            <p>{message}</p>
+            {messageElement}
         </div>
     )
 };
@@ -508,7 +513,7 @@ export const AddBook: React.FC<AddBookProps> = ({user, addBook, updateManageGrou
             >
                 Add Book
             </button>
-            <p>{message}</p>
+            <Message message={message} type="Negative" />
         </div>
     )
 };
