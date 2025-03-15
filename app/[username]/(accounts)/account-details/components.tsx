@@ -37,7 +37,7 @@ export const ChangeUsername: React.FC<ChangeUsernameProps> = ({ user, changeUser
 
     return (
         <div id="ChangeUsername" data-testid="change-username">
-            <h4>Change Username:</h4>
+            <h3>Change Username:</h3>
             <input type="text" placeholder="New username" onChange={e => setNewUsername(e.target.value)}/>
             <p id="message">{message}</p>
             <button type="submit" data-testid="submit-button" disabled={newUsername ? false : true} onPointerUp={handleSubmit}>Submit</button>
@@ -99,7 +99,7 @@ export const ChangeEmail: React.FC<ChangeEmailProps> = ({ user, changeEmail }) =
 
     return (
         <div id="ChangeEmail" data-testid="change-email">
-            <h4>Change Email:</h4>
+            <h3>Change Email:</h3>
             <input type="text" placeholder="New email" onChange={handleInputChange}/>
             <p id="changeEmailMessage">{message}</p>
             <button type="submit" data-testid="submit-button-change-email" disabled={!emailValid} onPointerUp={handleSubmit}>Submit</button>
@@ -151,7 +151,7 @@ export const ChangeLocation: React.FC<ChangeLocationProps> = ({ user, changeLoca
 
     return (
         <div id="ChangeLocation" data-testid="change-location">
-            <h4>Change Location:</h4>
+            <h3>Change Location:</h3>
             <input type="text" placeholder="New location" onChange={handleInputChange}/>
             <p id="message">{message}</p>
             <button type="submit" data-testid="submit-button-change-location" disabled={newLocation ? false : true} onPointerUp={handleSubmit}>Submit</button>
@@ -232,12 +232,12 @@ export const ChangePassword: React.FC<ChangePasswordProps> = ({ user, changePass
 
     return (
         <div id="ChangePassword" data-testid="change-password">
-            <h4>Change Password</h4>
-            <h6>Old Password:</h6>
+            <h3>Change Password</h3>
+            <p>Old Password:</p>
             <input type="password" placeholder="Old password" onChange={e => setOldPassword(e.target.value)}/>
-            <h6>New Password:</h6>
+            <p>New Password:</p>
             <input type="password" placeholder="New password" onChange={e => setNewPassword(e.target.value)}/>
-            <h6>Confirm New Password:</h6>
+            <p>Confirm New Password:</p>
             <input type="password" placeholder="Confirm new password" onChange={e => setConfirmPassword(e.target.value)}/>
             <p id="message">{message}</p>
             <button type="submit" data-testid="submit-button-change-password" disabled={disabled} onClick={handleSubmit}>Submit</button>
