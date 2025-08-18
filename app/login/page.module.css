@@ -1,16 +1,24 @@
 .grid {
     display: grid;
     grid-template-columns: 5fr 1fr;
-    grid-template-rows: 1fr 5fr;
+    grid-template-rows: 1fr 1fr 5fr;
     height: 70vh;
     width: 100vw;
     grid-template-areas: 
         "ignore logo"
+        "warning warning"
         "login login"
 }
 
 .logo {
     grid-area: logo;
+}
+
+.warning {
+    grid-area: warning;
+    display: grid;
+    place-content: center;
+    font-size: 1.7rem;
 }
 
 .login {
