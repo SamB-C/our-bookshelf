@@ -1,12 +1,12 @@
 .grid {
     display: grid;
     padding: 20;
-    border: 1px solid black;
     margin: 20;
+    background: var(--light);
+    box-shadow: 0 0 5px var(--light);
 }
 
 .grid input {
-    height: 8vh;
     margin-bottom: 10;
 }
 

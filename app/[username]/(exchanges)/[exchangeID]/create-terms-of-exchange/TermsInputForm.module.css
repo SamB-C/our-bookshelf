@@ -14,10 +14,9 @@
     grid-template-areas:
         "StartDate    EndDate      Confirmed"
         "Requirements Requirements Requirements";
-    border: 1px solid black;
     margin: 5;
     padding: 10;
-    background: rgb(236, 236, 237);
+    background: var(--light);
 }
 
 
@@ -53,10 +52,8 @@
 
 .confirmed {
     grid-area: Confirmed;
-    border: 1px solid black;
     padding: 10;
-    border-radius: 3;
-    background: rgba(79, 79, 79, 0.2);
+    background: var(--light);
 }
 
 .confirmed h4 {
@@ -91,7 +88,7 @@
 
 .requirement {
     display: grid;
-    grid-template-columns: 8fr 1fr;
+    grid-template-columns: 4fr 1fr;
     background: rgba(220, 220, 220, 0.9);
     margin-bottom: 2;
 }
@@ -99,7 +96,7 @@
 .requirement button {
     width: 80%;
     height: fit-content;
-    margin: 10%;
+    margin: 1em 2em;
 }
 
 .requirement p {
@@ -133,16 +130,8 @@
 
 .delete button, .agree button {
     width: 100%;
-    padding: 4;
 }
 
-.delete button {
-    background: rgb(243, 120, 120);
-}
-
-.agree button {
-    background: rgb(160, 236, 160);
-}
 
 .delete, .agree {
     padding: 2 5;

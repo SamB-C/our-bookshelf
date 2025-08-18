@@ -6,6 +6,7 @@ import React, { JSX, useEffect, useState } from "react";
 import accountPageBooksDisplayStyles from './AccountPageBooksDisplay.module.css';
 import combinedRatingsDisplayStyles from './CombinedRatingsDisplay.module.css';
 import createExchangeLinkStyles from './CreateExchangeLink.module.css';
+import individualRatingsDisplayStyles from './IndividualRatingsDisplay.module.css';
 import overallRatingStyles from './OverallRating.module.css';
 import recentRatingStyles from './RecentRating.module.css';
 import starRatingStyles from './StarRating.module.css';
@@ -15,10 +16,15 @@ import starRatingStyles from './StarRating.module.css';
  * @returns A React Component with the link to the account details page
  */
 export const AccountDetailsLink: React.FC<{user: string}> = ({user}) => {
+    const router = useRouter();
+    
     return (
-        <div id="AccountDetailsLink">
-            <Link href={`/${user}/account-details`}>Alter Account Information</Link>
-        </div>
+        <button 
+            id="AccountDetailsLink" 
+            onClick={() => router.push(`/${user}/account-details`)}
+        >
+            Alter Account Information
+        </button>
     );
 }
 
@@ -123,10 +129,12 @@ export const RecentRating: React.FC<RecentRatingProps> = ({ recentRating }) => {
             let checkOrCross: JSX.Element | undefined;
             if (requirement.met) {
                 //checkOrCross = <span className="fa fa-solid fa-square-check" style={{color: "#e4fce1"}}></span>;
-                checkOrCross = <span className={recentRatingStyles.met}>&#9745;</span>
+                const classes = [recentRatingStyles.met, recentRatingStyles.metTrue].join(' ')
+                checkOrCross = <span className={classes}>&#9745;</span>
             } else {
                 //checkOrCross = <span className="fa fa-solid fa-square-xmark" style={{color: "#f45b69"}}></span>
-                checkOrCross = <span className={recentRatingStyles.met}>&#9746;</span>
+                const classes = [recentRatingStyles.met, recentRatingStyles.metFalse].join(' ')
+                checkOrCross = <span className={classes}>&#9746;</span>
             }
             // Return the requirement and the check or cross
             return (
@@ -138,10 +146,19 @@ export const RecentRating: React.FC<RecentRatingProps> = ({ recentRating }) => {
         });
     };
 
+    // Define how styles change when compacted vs expanded
+    const compactedSectionClasses = ['Compact', recentRatingStyles.compacted_section];
+    expanded ? 
+        compactedSectionClasses.push(recentRatingStyles.expand)
+        : compactedSectionClasses.push(recentRatingStyles.compact);
+    
+    const expandedSectionClasses = ['Expanded', recentRatingStyles.expanded]
+    expanded ? expandedSectionClasses.push(recentRatingStyles.show_expanded): null;
+
     return (
         <div data-testid="recent-rating" id="RecentRating">
             <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"></link>
-            <div className={`Compact ${recentRatingStyles.compacted_section}`}>
+            <div className={compactedSectionClasses.join(' ')}>
                 <div className={recentRatingStyles.rating}>
                     <h2>Rating:</h2>
                     <StarRating stars={recentRating.starRating} />
@@ -155,9 +172,8 @@ export const RecentRating: React.FC<RecentRatingProps> = ({ recentRating }) => {
                 </p>
             </div>
             <div 
-                className={`Expanded ${recentRatingStyles.expanded}`}
+                className={expandedSectionClasses.join(' ')}
                 data-testid="expanded-view" 
-                style={{display: expanded ? 'grid' : 'none'}}
             >
                 <div className={recentRatingStyles.headers}>
                     <h2>Specific Requirements</h2>
@@ -211,12 +227,18 @@ export interface IndividualRatingDisplayProps {
  * @returns A React Component displaying the overall rating and recent ratings of a user for that role
  */
 export const IndividualRatingsDisplay: React.FC<IndividualRatingDisplayProps> = ({ role, ratings }) => {
+    const headerClasses = [individualRatingsDisplayStyles.header];
+    role === 'Borrowing' ? 
+        headerClasses.push(individualRatingsDisplayStyles.headerBorrowing)
+        : headerClasses.push(individualRatingsDisplayStyles.headerLending);
+    const header = <h1 className={headerClasses.join(' ')}>{role}</h1>
+
     // Check if there are no past ratings
     if (ratings.pastRatings.length === 0) {
         // Return a simpler component with the role and a message saying there are no past ratings
         return (
             <div data-testid="individual-ratings-display" id="IndividualRatingsDisplay">
-                <h1>{role}</h1>
+                {header}
                 <p>No past ratings</p>
             </div>
         )
@@ -225,7 +247,7 @@ export const IndividualRatingsDisplay: React.FC<IndividualRatingDisplayProps> = 
     // Return the component with the role, overall rating, and recent ratings
     return (
         <div data-testid="individual-ratings-display" id="IndividualRatingsDisplay">
-            <h1>{role}</h1>
+            {header}
             <OverallRating overallRating={ratings.overallRating} />
             {ratings.pastRatings.map((rating, index) => {
                 return <RecentRating key={index} recentRating={rating} />
@@ -315,10 +337,16 @@ interface CurrentExchangeLinkProps {
  * @returns A react component with a link to the current exchange page
  */
 export const CurrentExchangeLink: React.FC<CurrentExchangeLinkProps> = ({ user, otherUser }) => {
+    const router = useRouter();
+    
     return (
-        <div data-testid="current-exchange-link" id="CurrentExchangeLink">
-            <Link href="current-exchanges">Current Exchanges with {otherUser}</Link>
-        </div>
+        <button 
+            data-testid="current-exchange-link"
+            id="CurrentExchangeLink"
+            onClick={() => router.push(`/${otherUser}/current-exchanges`)}
+        >
+            Current Exchanges with {otherUser}
+        </button>
     )
 }
 
@@ -392,6 +420,7 @@ export const CreateExchangeLink: React.FC<CreateExchangeLinkProps> = ({
 // Imports required for AccountPageBooksDisplay
 import { Book } from "@/app/shared_components";
 import { BookType } from "@/app/types";
+import { useRouter } from "next/navigation";
 import { createExchangeType, getBooksType, getCombinedRatingsType, getLocationType } from "./requests";
 
 // Define AccountPageBooksDisplay's props
@@ -440,7 +469,7 @@ export const AccountPageBooksDisplay: React.FC<AccountPageBooksDisplayProps> = (
                     key={`AccountPageBook${book.bookID}`} 
                     className={`AccountPageBook ${accountPageBooksDisplayStyles.grid}`}
                 >
-                    <Book book={book} />
+                    <Book book={book} background={false} clickable={false}/>
                     <CreateExchangeLink user={user} otherUser={otherUser} bookId={book.bookID} createExchange={createExchange}/>
                 </div>
             )

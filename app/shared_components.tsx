@@ -7,12 +7,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import React, { MouseEvent, useRef, useState } from "react";
+import bookListStyles from './booklist.module.css';
 import bookStyles from './books.module.css';
+import deleteButtonStyles from './deleteButton.module.css';
 import exchangeStyles from './exchanges.module.css';
+import messageStyles from './message.module.css';
 import navbarStyles from './navbar.module.css';
 
 // Types
 import { BookType, ExchangeType } from "./types";
+
 
 /**
  * Component displaying the logo of the app.
@@ -20,16 +24,21 @@ import { BookType, ExchangeType } from "./types";
  * @returns Logo component
  */
 export const Logo: React.FC<{width: number, height: number}> = ({width, height}) => {
+    // Route user to login when image clicked.
+    const router = useRouter();
+    const onImageClick = () => {
+        router.push('/')
+    }
+    
     return (
         <div id="Logo">
-            <Link href="/">
-                <Image 
-                    src="/logo-color.svg"
-                    alt="Logo"
-                    width={width}
-                    height={height}
-                />
-            </Link>
+            <Image 
+                src="/logo-color.svg"
+                alt="Logo"
+                width={width}
+                height={height}
+                onClick={onImageClick}
+            />
         </div>
     )
 }
@@ -42,12 +51,22 @@ export const Logo: React.FC<{width: number, height: number}> = ({width, height})
 export const Navbar: React.FC<{user: string}> = ({user}) => {
     return (
         <div id="Navbar" className={navbarStyles.container}>
-            <Logo width={100} height={100}/>
-            <Link href={`/${user}/current-exchanges`} className={navbarStyles.link}>My Exchanges</Link>
-            <Link href={`/${user}/my-library`} className={navbarStyles.link}>My Library</Link>
-            <Link href={`/${user}/recommendations`} className={navbarStyles.link}>Recommendations</Link>
-            <Link href={`/${user}/search`} className={navbarStyles.link}>Search</Link>
-            <Link href={`/${user}/account-page`} className={navbarStyles.profile_link}>Profile</Link>
+            <Logo width={95} height={100}/>
+            <span className={navbarStyles.linkContainer}>
+                <Link href={`/${user}/current-exchanges`} className={navbarStyles.link}>My Exchanges</Link>
+            </span>
+            <span className={navbarStyles.linkContainer}>
+                <Link href={`/${user}/my-library`} className={navbarStyles.link}>My Library</Link>
+            </span>
+            <span className={navbarStyles.linkContainer}>
+                <Link href={`/${user}/recommendations`} className={navbarStyles.link}>Recommendations</Link>
+            </span>
+            <span className={navbarStyles.linkContainer}>
+                <Link href={`/${user}/search`} className={navbarStyles.link}>Search</Link>
+            </span>
+            <span className={navbarStyles.profileLinkContainer}>
+                <Link href={`/${user}/account-page`} className={navbarStyles.link}>Profile</Link>
+            </span>
         </div>
     )
 };
@@ -59,19 +78,27 @@ export const Navbar: React.FC<{user: string}> = ({user}) => {
  */
 export const UsernameLink: React.FC<{user:string}> = ({ user }) => {
     return (
-        <div data-testid="username-link">
+        <div data-testid="username-link" title={`Navigate to ${user}'s account page`}>
             <Link href={`/${user}/account-page`}>{user}</Link>
         </div>
     )
 };
 
+interface BookProps {
+    book: BookType,
+    clickable?:boolean,
+    background?: boolean
+}
+
 /**
  * Displays a book with title, author, location, and tags. If the tags are empty, it will display "No tags".
  * On click, redirects the user to the account page of the user who owns the book.
- * @param book 
+ * @param book The book to render
+ * @param clickable Whether the book can be clicked on
+ * @param background Whether the background should be set as default or be transparent
  * @returns A React Component
  */
-export const Book: React.FC<{book: BookType}> = ({ book }) => {
+export const Book: React.FC<BookProps> = ({ book, clickable, background }) => {
     // Define tags content
     let tags;
     if (book.tags.length > 0) {
@@ -89,12 +116,21 @@ export const Book: React.FC<{book: BookType}> = ({ book }) => {
         router.push(`/${book.user}/account-page`);
     }
 
+    const containerClassList = [bookStyles.grid];
+    // Determine if the component is clickable - no argument passed in assumes it
+    // is clickable
+    const isClickable = clickable === true || clickable === undefined;
+    if (isClickable) {containerClassList.push(bookStyles.hover)}
+    if (background === true || background === undefined) {
+        containerClassList.push(bookStyles.background)
+    }
+
     return (
         <div 
             id="Book" 
             data-testid="book" 
-            className={bookStyles.grid}
-            onClick={redirectToUser}
+            className={containerClassList.join(' ')}
+            onClick={isClickable ? redirectToUser : undefined}
         >
             <h3 className={bookStyles.title}>{book.title}</h3>
             <p className={bookStyles.author}>Author: {book.author}</p>
@@ -107,28 +143,49 @@ export const Book: React.FC<{book: BookType}> = ({ book }) => {
     )
 }
 
-// Define DeleteButton's props
-interface DeleteButtonProps {
-    deleteRequest: Function,
-    deleteContent: Function,
-    warningMessage: string
+// Define ModalButton's props
+interface ModalButtonProps {
+    confirmFunction: Function,
+    text: string,
+    message: string,
+    style: {
+        button: string,
+        cancel: string,
+        confirm: string
+    },
+    isDisabled?: boolean
+}
+
+export const deleteStyles = {
+    button: deleteButtonStyles.delete,
+    cancel: deleteButtonStyles.agree,
+    confirm: deleteButtonStyles.delete
+}
+
+export const agreeStyles = {
+    button: deleteButtonStyles.agree,
+    cancel: '',
+    confirm: deleteButtonStyles.agree
 }
 
 /**
- * Displays a delete buttton. When button clicked, a modal dialog will appear with a warning message. User can select cancel
- * to cancel the deletion, or confirm. On confirm, the deleteRequest function will be called, and the deleteContent function
- * will be called. The modal dialog will close.
- * @param param0 
- * @returns 
+ * Displays a buttton. When button clicked, a modal dialog will appear with a warning message. User can select cancel
+ * to cancel the action, or confirm. On confirm, the request function will be called. The modal dialog will close.
+ * @param confirmFunction Function called when user confirms.
+ * @param text Text to display on button.
+ * @param message Message to display inside the modal.
+ * @param style Class of style to display (i.e. delete or agree)
+ * @param isDisabled Whether the button should be disabled or not. Default=false.
+ * @returns A button that displays a model once clicked.
  */
-export const DeleteButton: React.FC<DeleteButtonProps> = ({ deleteRequest, deleteContent, warningMessage}) => {
+export const ModalButton: React.FC<ModalButtonProps> = ({ confirmFunction, text, message, style, isDisabled}) => {
     // Create reference used to get the dialog element
     const ref = useRef<HTMLDialogElement>(null);
 
     /**
-     * Shows the modal dialog when the deletion button is clicked.
+     * Shows the modal dialog when the button is clicked.
      */
-    const handleDeletionClick = () => {
+    const handleClick = () => {
         ref.current?.showModal();
     };
 
@@ -140,21 +197,41 @@ export const DeleteButton: React.FC<DeleteButtonProps> = ({ deleteRequest, delet
     };
 
     /**
-     * Sends a deletion request to the server, fires the deleteContent function, and closes the modal dialog.
+     * Calls the function on confirmation
      */
     const handleConfirmClick = () => {
-        deleteRequest();
-        deleteContent();
+        confirmFunction();
         ref.current?.close();
     };
 
     return (
-        <div className="DeleteButton" data-testid="delete-button">
-            <button data-testid="deletion-button" onClick={handleDeletionClick}>Delete</button>
+        <div className="ModalButton" data-testid="modal-button">
+            <button 
+                data-testid="modal-open-button" 
+                onClick={handleClick} 
+                className={style.button}
+                disabled={isDisabled || false}
+            >
+                {text}
+            </button>
             <dialog ref={ref}>
-                <p>{warningMessage}</p>
-                <button onClick={handleCancelClick} data-testid="cancel-button">Cancel</button>
-                <button onClick={handleConfirmClick} data-testid="confirm-button">Confirm</button>
+                <p>{message}</p>
+                <div className={deleteButtonStyles.modalButtonsGrid}>
+                    <button 
+                        onClick={handleCancelClick} 
+                        data-testid="cancel-button" 
+                        className={style.cancel + ' ' + deleteButtonStyles.cancel}
+                    >
+                        Cancel
+                    </button>
+                    <button 
+                        onClick={handleConfirmClick} 
+                        data-testid="confirm-button" 
+                        className={style.confirm + ' ' + deleteButtonStyles.confirm}
+                    >
+                        Confirm
+                    </button>
+                </div>
             </dialog>
         </div>
     )
@@ -282,7 +359,7 @@ export const BookList: React.FC<BookListProps> = ({ books }) => {
     }) : <p>No books to display</p>;
     
     return (
-        <div id="BookList" data-testid="book-list">
+        <div id="BookList" data-testid="book-list" className={bookListStyles.container}>
             {content}
         </div>
     )
@@ -405,10 +482,12 @@ export const Exchange: React.FC<ExchangeProps> = ({
         case "pending":
             middleAndEndContent.push((
                 <div onClick={e => e.stopPropagation()}>
-                    <DeleteButton 
-                        deleteRequest={deleteRequest} 
-                        deleteContent={deleteContent} 
-                        warningMessage="Warning: Deleting an exchange is permanent. Do you wish to proceed?"/>
+                    <ModalButton 
+                        text="Delete"
+                        confirmFunction={() => {deleteContent();deleteRequest();}}
+                        message="Warning: Deleting an exchange is permanent. Do you wish to proceed?"
+                        style={deleteStyles}
+                    />
                 </div>))
             break;
         case "current":
@@ -459,3 +538,36 @@ export const Exchange: React.FC<ExchangeProps> = ({
         </div>
     )
 };
+
+
+// Type for Message's props
+interface MessageProps {
+    message: string,
+    type: 'Positive' | 'Negative'
+}
+
+/**
+ * Renders text with either the positive or negative styling. If no message is
+ * provided, nothing is rendered.
+ * @param message Message to display.
+ * @param type Whether text is positive or negative.
+ * @returns A react component
+ */
+export const Message: React.FC<MessageProps> = ({
+    message,
+    type
+}) => {
+    if (message === '') {
+        return
+    }
+
+    const className = type === 'Positive'
+        ? messageStyles.positive
+        : messageStyles.negative
+    return (
+        <div className={messageStyles.element}>
+            <p className={className}>{message}</p>
+        </div>
+    )
+
+}

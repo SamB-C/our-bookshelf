@@ -2,7 +2,9 @@
 
 import { hashPassword } from "@/app/login/components";
 import { getUserSalt } from "@/app/login/requests";
+import { Message } from "@/app/shared_components";
 import { useState } from "react";
+import styles from './changeDetail.module.css';
 import { changeEmailType, changeLocationType, changePasswordType, changeUsernameType } from "./requests";
 
 // Define the type for ChangeUsername's Props
@@ -35,10 +37,13 @@ export const ChangeUsername: React.FC<ChangeUsernameProps> = ({ user, changeUser
         setMessage('Username changed successfully.');
     };
 
+    const messageType = message === 'Username changed successfully.' ? "Positive" : "Negative";
+
     return (
-        <div id="ChangeUsername" data-testid="change-username">
-            <h4>Change Username:</h4>
+        <div id="ChangeUsername" data-testid="change-username" className={styles.container}>
+            <h3>Change Username:</h3>
             <input type="text" placeholder="New username" onChange={e => setNewUsername(e.target.value)}/>
+            <Message message={message} type={messageType} />
             <p id="message">{message}</p>
             <button type="submit" data-testid="submit-button" disabled={newUsername ? false : true} onPointerUp={handleSubmit}>Submit</button>
         </div>
@@ -97,11 +102,13 @@ export const ChangeEmail: React.FC<ChangeEmailProps> = ({ user, changeEmail }) =
         }
     }
 
+    const messageType = message === 'Email successfully changed.' ? "Positive" : "Negative";
+
     return (
-        <div id="ChangeEmail" data-testid="change-email">
-            <h4>Change Email:</h4>
+        <div id="ChangeEmail" data-testid="change-email" className={styles.container}>
+            <h3>Change Email:</h3>
             <input type="text" placeholder="New email" onChange={handleInputChange}/>
-            <p id="changeEmailMessage">{message}</p>
+            <Message message={message} type={messageType} />
             <button type="submit" data-testid="submit-button-change-email" disabled={!emailValid} onPointerUp={handleSubmit}>Submit</button>
         </div>
     )
@@ -149,11 +156,13 @@ export const ChangeLocation: React.FC<ChangeLocationProps> = ({ user, changeLoca
         setMessage('');
     };
 
+    const messageType = message === 'Location changed successfully.' ? "Positive" : "Negative";
+
     return (
-        <div id="ChangeLocation" data-testid="change-location">
-            <h4>Change Location:</h4>
+        <div id="ChangeLocation" data-testid="change-location" className={styles.container}>
+            <h3>Change Location:</h3>
             <input type="text" placeholder="New location" onChange={handleInputChange}/>
-            <p id="message">{message}</p>
+            <Message message={message} type={messageType} />
             <button type="submit" data-testid="submit-button-change-location" disabled={newLocation ? false : true} onPointerUp={handleSubmit}>Submit</button>
         </div>
     )
@@ -230,16 +239,18 @@ export const ChangePassword: React.FC<ChangePasswordProps> = ({ user, changePass
         setMessage(res)
     };
 
+    const messageType = message === 'Success' ? "Positive" : "Negative";
+
     return (
-        <div id="ChangePassword" data-testid="change-password">
-            <h4>Change Password</h4>
-            <h6>Old Password:</h6>
+        <div id="ChangePassword" data-testid="change-password" className={styles.container}>
+            <h3>Change Password</h3>
+            <p>Old Password:</p>
             <input type="password" placeholder="Old password" onChange={e => setOldPassword(e.target.value)}/>
-            <h6>New Password:</h6>
+            <p>New Password:</p>
             <input type="password" placeholder="New password" onChange={e => setNewPassword(e.target.value)}/>
-            <h6>Confirm New Password:</h6>
+            <p>Confirm New Password:</p>
             <input type="password" placeholder="Confirm new password" onChange={e => setConfirmPassword(e.target.value)}/>
-            <p id="message">{message}</p>
+            <Message message={message} type={messageType} />
             <button type="submit" data-testid="submit-button-change-password" disabled={disabled} onClick={handleSubmit}>Submit</button>
         </div>
     )

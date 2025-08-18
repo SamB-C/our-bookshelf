@@ -1,9 +1,17 @@
 
 .compacted_section {
     display: grid;
-    grid-template-columns: 80% 20%;
+    grid-template-columns: 75% 25%;
     align-items: center;
-    border: 1px solid black;
+    transition: background-color 1s ease-out;
+    padding: 5;
+}
+
+.compact {
+    background-color: var(--light);
+}
+.expand {
+    background-color: var(--dark);
 }
 
 .rating {
@@ -17,18 +25,31 @@
 
 .compact_expand {
     text-align: center;
+    background-color: transparent;
+    transition: background-color 0.5s ease-out;
+    padding: 5;
+    margin-right: 5;
 }
 
 .compact_expand:hover {
     cursor: pointer;
+    background-color: var(--middle);
 }
 
 .expanded {
-    display: grid;
+    max-height: 0;
     grid-template-rows: 10vh;
     grid-auto-rows: 6vh;
     align-items: center;
-    border: 1px solid rgb(83, 83, 83);
+    margin: 4px;
+    background-color: var(--light);
+    outline: 4px solid var(--dark);
+    overflow: hidden;
+    transition: max-height 1s ease-out;
+}
+
+.show_expanded {
+    max-height: 50vh;
 }
 
 .requirement, .headers {
@@ -41,5 +62,15 @@
 }
 
 .met {
-    font-size: xx-large;
+    font-size: 2rem;
+}
+
+.metTrue {
+    color: var(--success);
+    text-shadow: 0 0 1px var(--success);
+}
+
+.metFalse {
+    color: var(--warning);
+    text-shadow: 0 0 1px var(--warning);
 }

@@ -4,7 +4,8 @@
 }
 
 .checked {
-    color: rgb(255, 255, 67);
+    color: var(--yellow);
+    text-shadow: 0 0 2.5px var(--yellow);
 }
 
 .unchecked {

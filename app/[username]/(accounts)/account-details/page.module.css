@@ -1,0 +1,37 @@
+.grid {
+    display: grid;
+    grid-template-areas: 
+        "Header         Header        "
+        "ChangeUsername ChangePassword"
+        "ChangeEmail    ChangePassword"
+        "ChangeLocation ChangePassword";
+    grid-template-columns: 1fr 1fr;
+}
+
+.header {
+    grid-area: Header;
+    place-self: center;
+}
+
+.changeUsername {
+    grid-area: ChangeUsername;
+}
+
+.changeEmail {
+    grid-area: ChangeEmail;
+}
+
+.changeLocation {
+    grid-area: ChangeLocation;
+}
+
+.changePassword {
+    grid-area: ChangePassword;
+}
+
+.changeUsername, 
+.changeEmail, 
+.changeLocation,
+.changePassword {
+    justify-self: center;
+}

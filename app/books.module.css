@@ -5,13 +5,17 @@
     grid-template-areas: 
         "Title Author Location"
         "Title Tags   Tags";
-    border: 1px solid black;
     align-content: center;
+    transition: background 0.5s ease-out;
+}
+
+.background {
+    background: var(--light);
 }
 
 /* Indicate that books can be clicked on */
-.grid:hover {
-    background: rgb(226, 226, 226);
+.hover:hover {
+    background: var(--middle);
     cursor: pointer;
 }
 
@@ -40,7 +44,8 @@
 }
 
 .tag {
-    border: 1px solid black;
-    border-radius: 5;
-    padding: 2 4
+    background: var(--dark);
+    box-shadow: 0 0 3px var(--dark);
+    padding: 5 8;
+    width: max-content;
 }

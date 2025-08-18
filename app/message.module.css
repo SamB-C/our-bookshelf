@@ -1,0 +1,18 @@
+.element {
+    display: flex;
+    width: 100%;
+    place-content: center;
+
+}
+
+.positive {
+    background-color: var(--success);
+}
+.negative {
+    background-color: var(--warning);
+    color: white;
+}
+
+.positive, .negative {
+    padding: 5;
+}

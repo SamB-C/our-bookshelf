@@ -4,10 +4,9 @@
     grid-template-areas: 
         "StartDate    EndDate"
         "Requirements Requirements";
-    border: 1px solid black;
     margin: 5;
     padding: 10;
-    background: rgb(236, 236, 237);
+    background: var(--light);
 }
 
 .startDate, .endDate {

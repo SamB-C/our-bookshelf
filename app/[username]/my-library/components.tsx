@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import bookStyles from '../../books.module.css';
-import { Book, DeleteButton, MultiSelect } from "../../shared_components";
+import { Book, Message, ModalButton, MultiSelect, deleteStyles } from "../../shared_components";
 import { BookType } from "../../types";
 import addBookStyles from './AddBook.module.css';
 import createGroupStyles from './CreateGroup.module.css';
@@ -66,7 +66,7 @@ export const ManageBook: React.FC<ManageBookProps> = ({
             data-testid="manage-book"
             className={manageBookStyles.grid}
         >
-            <Book book={book} />
+            <Book book={book} clickable={false} background={false}/>
             <div className={manageBookStyles.button}>
                 <MultiSelect 
                     options={options} 
@@ -76,10 +76,11 @@ export const ManageBook: React.FC<ManageBookProps> = ({
                 />
             </div>
             <div className={manageBookStyles.button}>
-                <DeleteButton 
-                    deleteRequest={deleteRequest}
-                    deleteContent={removeContent}
-                    warningMessage="Warning: You cannot undo this action. Deleting a book is permanent. Do you wish to proceed?"
+                <ModalButton 
+                    text="Delete"
+                    confirmFunction={() => {deleteRequest();removeContent();}}
+                    message="Warning: You cannot undo this action. Deleting a book is permanent. Do you wish to proceed?"
+                    style={deleteStyles}
                 />
             </div>
         </div>
@@ -284,16 +285,20 @@ export const ManageGroups: React.FC<ManageGroupsProps> = ({
     const deleteGroupButton = (
         <div className={manageGroupsStyles.delete}>
             <p>Click to delete this group: </p>
-            <DeleteButton 
-                deleteRequest={() => deleteGroup(user, currentGroup)}
-                deleteContent={() => deleteContent(currentGroup)}
-                warningMessage="Warning: deleting a group is permanent, you will not be able to undo this action. Do you wish to proceed?"
+            <ModalButton 
+                text="Delete"
+                confirmFunction={() => {
+                    deleteGroup(user, currentGroup);
+                    deleteContent(currentGroup);
+                }}
+                message="Warning: deleting a group is permanent, you will not be able to undo this action. Do you wish to proceed?"
+                style={deleteStyles}
             />
         </div>
     )
 
     return (
-        <div id="ManageGroups" data-testid="manage-groups">
+        <div id="ManageGroups" data-testid="manage-groups" className={manageGroupsStyles.container}>
             <div className={manageGroupsStyles.selectContainer}>
                 <select 
                     data-testid="select" 
@@ -359,6 +364,11 @@ export const CreateGroup: React.FC<CreateGroupProps> = ({user, createGroup, upda
     // Validate if the group name is empty or is the default group name
     const isDisabled = groupName === "" || groupName === "My Books";
 
+    // Choose whether message is positive or negative
+    const messageElement = message === 'Created Successfully'
+        ? <Message message={message} type="Positive" />
+        : <Message message={message} type="Negative" />
+
     return (
         <div id="CreateGroup" data-testid="create-group" className={createGroupStyles.grid}>
             <h2>Create Group</h2>
@@ -374,7 +384,7 @@ export const CreateGroup: React.FC<CreateGroupProps> = ({user, createGroup, upda
             >
                 Submit
             </button>
-            <p>{message}</p>
+            {messageElement}
         </div>
     )
 };
@@ -383,7 +393,7 @@ export const CreateGroup: React.FC<CreateGroupProps> = ({user, createGroup, upda
 
 // Define text for add book
 const addBookDescription = `Books added to your library will be open for other users 
-to request to borrow.`;
+to request to borrow. Fill in the form below to add a book to your library.`;
 const tagDescription = `Use tags to add information about a book. This may be information about
 the physical book, or about the content of the book. Examples include "Paperback", "Sci-Fi" or 
 "Mint condition".`;
@@ -417,7 +427,7 @@ export const AddBook: React.FC<AddBookProps> = ({user, addBook, updateManageGrou
     // Define html for rendering tags
     const tagElements = tags.length !== 0 ? tags.map((tag, index) => {
         return (<p key={index} className={bookStyles.tag}>{tag}</p>);
-    }) : <p><i>Add a tag</i></p>;
+    }) : undefined;
 
     /**
      * Adds a tag to the list of tags
@@ -462,26 +472,21 @@ export const AddBook: React.FC<AddBookProps> = ({user, addBook, updateManageGrou
             <h2>Add Book</h2>
             <p>{addBookDescription}</p>
             <div className={addBookStyles.input}>
-                <label htmlFor="title">Title</label>
                 <input type="text" id="title" placeholder="Title" value={title}
                     onChange={e => setTitle(e.target.value)}/>
             </div>
             <div className={addBookStyles.input}>
-                <label htmlFor="author">Author</label>
                 <input type="text" id="author" placeholder="Author" value={author}
                     onChange={e => setAuthor(e.target.value)}/>
             </div>
-            <div className={addBookStyles.tags}>
+            <div>
                 <p className={addBookStyles.text}>{tagDescription}</p>
-                <h4>Tags:</h4>
-                {tagElements}
             </div>
             <div className={addBookStyles.tagInput}>
-                <label htmlFor="tag" className={addBookStyles.label}>Tag</label>
                 <input 
                     type="text" 
                     id="tag" 
-                    placeholder="Tag" 
+                    placeholder="Input Tag" 
                     value={tagInput}
                     onChange={e => setTagInput(e.target.value)}
                     className={addBookStyles.tagTextInput}
@@ -496,6 +501,9 @@ export const AddBook: React.FC<AddBookProps> = ({user, addBook, updateManageGrou
                     Add Tag
                 </button>
             </div>
+            <div className={addBookStyles.tags}>
+                {tagElements}
+            </div>
             <button 
                 type="submit" 
                 data-testid="add-book-button" 
@@ -505,7 +513,7 @@ export const AddBook: React.FC<AddBookProps> = ({user, addBook, updateManageGrou
             >
                 Add Book
             </button>
-            <p>{message}</p>
+            <Message message={message} type="Negative" />
         </div>
     )
 };

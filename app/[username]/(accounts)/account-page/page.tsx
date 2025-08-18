@@ -76,7 +76,7 @@ const OtherUserAccountPageComponent: React.FC<{
                     getBooks={getBooks}
                 />
             </div>
-            <div>
+            <div className={styles.data}>
                 <h1 className={styles.ratingsHeader}>Ratings</h1>
                 <p>{ratingsExplanation}</p>
                 <CombinedRatingsDisplay getData={getCombinedRatings} user={otherUser}/>

@@ -1,6 +1,6 @@
 'use client';
 
-import { DeleteButton } from "@/app/shared_components";
+import { Message, ModalButton, agreeStyles, deleteStyles } from "@/app/shared_components";
 import { ExchangeType } from "@/app/types";
 // Components that are shared across the app
 
@@ -67,9 +67,6 @@ export const TermsInputForm: React.FC<TermsInputFormProps> = ({
     const [requirementInput, setRequirementInput] = useState<string>("");
     const [startDateError, setStartDateError] = useState<string>("");
     const [endDateError, setEndDateError] = useState<string>("");
-
-    // Create reference to agree dialog
-    const agreeDialog = useRef<HTMLDialogElement>(null);
     
     // Create lender and borrower checkboxes
     const lenderCheck = <input type="checkbox" 
@@ -103,10 +100,10 @@ export const TermsInputForm: React.FC<TermsInputFormProps> = ({
         return (
             <div key={index} className={tifStyles.requirement}>
                 <p>{requirement.requirement}</p>
-                <DeleteButton 
-                    warningMessage={warningMessage}
-                    deleteContent={() => {}}
-                    deleteRequest={() => {
+                <ModalButton 
+                    text="Delete"
+                    message={warningMessage}
+                    confirmFunction={() => {
                         deleteRequirement(user, exchangeId, requirement.id)
                             .then(res => {
                                 if (typeof res === 'string') {
@@ -117,6 +114,7 @@ export const TermsInputForm: React.FC<TermsInputFormProps> = ({
                             });
                         }
                     }
+                    style={deleteStyles}
                 />
             </div>
         )
@@ -135,7 +133,6 @@ export const TermsInputForm: React.FC<TermsInputFormProps> = ({
                 } else {
                     setExchange(res);
                 }
-                agreeDialog.current?.close();
             });
     }
 
@@ -261,7 +258,7 @@ export const TermsInputForm: React.FC<TermsInputFormProps> = ({
                         value={exchange === undefined ? "0000-00-00" : convertToDateInputFormat(exchange.startDate)}
                         onChange={handleStartDateChange}
                     />
-                    <p>{startDateError}</p>
+                    <Message message={startDateError} type="Negative" />
                 </div>
                 <div className={tifStyles.endDate + ' ' + tifStyles.date}>
                     <label htmlFor="end-date">End Date</label>
@@ -273,7 +270,7 @@ export const TermsInputForm: React.FC<TermsInputFormProps> = ({
                         value={exchange === undefined ? "0000-00-00" : convertToDateInputFormat(exchange.endDate)}
                         onChange={handleEndDateChange}
                     />
-                    <p>{endDateError}</p>
+                    <Message message={endDateError} type="Negative" />
                 </div>
                 <div className={tifStyles.confirmed}>
                     <h4>Confirmed:</h4>
@@ -311,25 +308,22 @@ export const TermsInputForm: React.FC<TermsInputFormProps> = ({
                 </div>
             </div>
             <div className={tifStyles.delete}>
-                <DeleteButton 
-                    warningMessage={deleteExchangeWarning}
-                    deleteContent={() => {}}
-                    deleteRequest={deleteExchangeHandler}
+                <ModalButton 
+                    text="Delete"
+                    message={deleteExchangeWarning}
+                    confirmFunction={deleteExchangeHandler}
+                    style={deleteStyles}
                 />
             </div>
             <div className={tifStyles.agree}>
-                <button data-testid="agree-button" onClick={() => agreeDialog.current?.showModal()}
-                    disabled={agreeDisabled}>
-                    Agree
-                </button>
-                <dialog data-testid="agree-dialog" ref={agreeDialog}>
-                    <p>Are you sure you wish to agree to these terms? Once both users have agreed,
-                        the exchange will be finalised.</p>
-                    <button data-testid="cancel-agree-button" 
-                        onClick={() => agreeDialog.current?.close()}>Cancel</button>
-                    <button data-testid="confirm-agree-button" 
-                        onClick={agreeToExchangeHandler}>Confirm</button>
-                </dialog>
+                <ModalButton 
+                    text="Agree"
+                    message={`Are you sure you wish to agree to these terms? Once both users have agreed,
+the exchange will be finalised.`}
+                    confirmFunction={agreeToExchangeHandler}
+                    style={agreeStyles}
+                    isDisabled={agreeDisabled}
+                />
             </div>
         </div>
     )

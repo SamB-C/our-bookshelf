@@ -4,12 +4,13 @@
     height: 100;
     display: flex;
     align-items: center;
-    border: 1px solid black;
+    background: var(--light);
+    transition: background 0.5s ease-out;
 }
 
 /* Indicate that exchanges can be clicked on */
 .container:hover {
-    background: rgb(226, 226, 226);
+    background: var(--middle);
     cursor: pointer;
 }
 
@@ -20,10 +21,13 @@
 }
 
 .yellow_banner {
-    background: #bbbb02;
+    background: var(--borrowing);
+    box-shadow: 0 0 5px var(--borrowing)
+    
 }
 .purple_banner {
-    background: #7400a6;
+    background: var(--lending);
+    box-shadow: 0 0 5px var(--lending)
 }
 
 /* Create book title */

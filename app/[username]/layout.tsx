@@ -19,7 +19,9 @@ export default async function LoggedInLayout({
     <div>
       <div className={styles.grid}>
         <Navbar user={cookie.value} />
-        {children}
+        <div className={styles.children}>
+          {children}
+        </div>
       </div>
     </div>
   );
